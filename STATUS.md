@@ -28,3 +28,7 @@
 - 所有者已設定 Pages 與 Codex Cloud；本次成功讀取 GitHub 四份核心文件及近期 commits。Pages 網址無法透過本次網頁工具讀取，不能判定部署失敗；Codex 執行尚未驗證。
 - 已查核立法院官方資料目錄、開發指南、授權及 LYAPI 首頁，發現現成的立法歷程、資料瀏覽與條文比較工具；詳見 RESEARCH.md。尚未取得 API JSON，不宣稱介接完成。
 - 下一步優先取得官方資料集實際回應與原始授權；目前不新增後端或付費服務。
+
+## 2026-11-30 — 資料關聯設計
+- 已查核官方 ID20、ID46、ID23、ID24 欄位描述及15碼議案編號規則；確認 ID20/46 具有候選關聯鍵 billNo，ID23/24 描述未列該鍵。研究成果已重新讀取驗證：[commit 76720fb](https://github.com/seasu/democratic-risk-engine/commit/76720fb75428bd2f91be3312202d12d8ec3b108c)。
+- JSON 與 Pages 試讀仍受工具限制，未驗證實際資料匹配率、部署或 Codex。下一步優先小樣本資料驗證或獨立制度法源研究；不重複相同試讀。
