@@ -36,3 +36,9 @@
 ## 2026-11-30 — 制度法源研究
 - 已重新核對中選會組織法第3、4、6、7條並保存研究：[commit 34805b1](https://github.com/seasu/democratic-risk-engine/commit/34805b188277ab7057c4d5a987002eea3ad032d9)，寫入後內容一致。
 - 函釋僅取得二手轉載；正式分母規則及現況仍未知。下一步驗證官方函釋或以明示假設的合成資料測試通用門檻運算。未修改網站現況、未新增服務費用。
+
+## 2026-11-30 — 通用門檻算術原型
+- 新增 [threshold.js](prototype/threshold.js)（commit d7e7e17423344eb320b555e1e511c87ca30dfc65）及 [合成測試](prototype/threshold.test.js)（commit e421156363d405034d08106ee85489d512dd7114），兩檔重新讀取逐字比對通過。
+- 在 JavaScript 執行環境以相同函式邏輯實測 12/12 合成案例通過；包含嚴格過半、至少比例、整數進位、缺值、非法輸入及大整數。可用 node prototype/threshold.test.js 重現；本次未直接執行該 Node 測試檔或 CI。
+- 此為通用算術，不是中選會法律規則；分母及比例由呼叫者明示，未確認法源不代入真實資料。來源及限制見 RESEARCH.md 中選會制度條件研究。網站現況仍未知，不修改判定。未新增付費服務。
+- 下一步：補齊邊界測試與證據輸入契約，或確認官方函釋；Pages、Codex 與實際 API 仍未驗證。
