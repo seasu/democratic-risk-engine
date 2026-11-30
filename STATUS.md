@@ -52,3 +52,7 @@
 - 交付 [新版網站](docs/index.html)：制度搜尋、合成門檻模擬器、研究及官方來源入口、動態讀取公開 STATUS.md（純文字渲染及失敗備援連結）。[網站 commit 0abedf2](https://github.com/seasu/democratic-risk-engine/commit/0abedf2e5e8b906a117a2c1aadb533975a02c1c6)。
 - 重新讀取確認網站內容一致；靜態檢查 7/7 通過（核心函式快照一致、原型標記、合成情境標記、純文字進度渲染、失敗備援、來源連結、無外部 script）。尚未實際瀏覽器測試、確認 Pages 部署或執行 Node/CI；不宣稱功能已通過端到端驗收。
 - 下一個產品里程碑：證據輸入契約、具來源與時間的首批制度案例、可查閱的法案與事件時間軸；優先重用現有工具，未知資料不補造。維持成果驅動排程與發布安全界線，新增服務費用 NT$0。
+
+## 2026-12-01 — 證據輸入契約初版
+- 新增 [JSON Schema](prototype/evidence.schema.json)，區分事實、主張、解讀、假設及正式決定；記錄來源、日期、版本、授權、限制、反證及更正關聯。已查核狀態要求來源物件，假設不得標為已查核。未知日期及授權可明示 null。
+- [commit 39b84e4](https://github.com/seasu/democratic-risk-engine/commit/39b84e4b751ad4cdc81f08ce89d0d7609f59dd1d) 寫入後逐字比對及 JSON 解析通過；尚未以 JSON Schema 驗證器執行正反例，格式檢查須啟用，來源存在不代表內容真實或法律結論成立。下一步補合成 fixtures、驗證器測試與首批有來源的研究紀錄，再整合網站。未變更制度現況、未新增費用。
