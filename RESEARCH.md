@@ -29,3 +29,10 @@
 - [LYAPI](https://ly.govapi.tw/v2/) 首頁讀取成功，提供 Swagger、資料集及既有應用：[LawTrace](https://lawtrace.tw/)（立法歷程）、[Dataly](https://dataly.openfun.app/)（資料瀏覽）、[law-diff](https://openfunltd.github.io/)（條文比較；此連結為組織網站，實際應用網址待確認）。這些功能優先評估重用，不直接重建。API JSON 尚未取得；/v2/bill 無法透過本次工具讀取，不代表服務故障或端點有效。
 - [Acta 授權頁](https://acta.tw/guide/license) 讀取成功：該站自述整理資料採 CC BY 4.0，要求標示 Acta、立法院、OpenFun；原始資料及第三方內容另依原授權。其製作單位自述為立委辦公室，故僅作候選衍生來源，不視為獨立官方證據。LYAPI 資料授權仍須從原始資料集核對。
 - 下一步：先驗證官方議案與公報資料集的實際回應、欄位及來源連結，再比較現成工具是否已滿足需求；DRE 優先補足可追溯制度條件與未知狀態，而非複製立法搜尋功能。
+
+## 2026-11-30 — 官方資料關聯鍵查核
+- [議案提案 ID20](https://data.ly.gov.tw/getds.action?id=20)：官方描述列出 billNo、billStatus、pdfUrl、docUrl、term、sessionPeriod 等欄位；目錄顯示 35,785 筆、2026-11-30 04:21:32 更新。此為目錄快照，不是實際下載筆數。
+- [委員會審議之議案 ID46](https://data.ly.gov.tw/getds.action?id=46)：官方描述列出 billNo、meetingNo、term、sessionPeriod。可候選以 billNo 連接提案與委員會紀錄，保留一對多關係；尚未驗證實際唯一性、空值或匹配率。
+- [官方議案編號規則](https://data.ly.gov.tw/BillNo.pdf)：15 碼包含類別、來源、屆別、流水號及兩層子案；應以字串保留前導零與完整子案，不以名稱模糊匹配替代。
+- [報告事項 ID23](https://data.ly.gov.tw/getds.action?id=23) 與 [討論事項決議 ID24](https://data.ly.gov.tw/odw/getds.action?id=24) 的公開欄位描述未列 billNo；不可假設能直接以此鍵連接，須另找官方對照證據。
+- [開發指南](https://data.ly.gov.tw/odw/developer.action) 說明通用 JSON 分頁每頁 1000 筆。ID46 第11屆第1會期第1會次 JSON 試讀（https://data.ly.gov.tw/odw/ID46Action.action?term=11&sessionPeriod=01&sessionTimes=01&meetingTimes=&fileType=json）未能透過網頁工具取得；未驗證 HTTP 狀態或內容。Pages 再次試讀亦不可用，不推定故障。下一步應在已授權且具網路能力的執行環境取得小樣本，檢查 schema、重複鍵、缺值及匹配率；缺少紀錄不等於程序未發生。
