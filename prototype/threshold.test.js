@@ -119,3 +119,11 @@ const cases=[
 ];
 for(const [input,status,required] of cases){assert.deepEqual(threshold(input),required==null?{status}:{status,required});}
 console.log(cases.length+" synthetic cases passed");
+
+// Missing ratios must not be interpreted as a failed threshold.
+assert.deepEqual(threshold({denominator:9,observed:5}),{status:"unknown"});
+assert.deepEqual(threshold({denominator:9,numerator:1,observed:5}),{status:"unknown"});
+// Strictly more than 100% is impossible, including at the safe integer boundary.
+assert.deepEqual(threshold({denominator:Number.MAX_SAFE_INTEGER,numerator:1,divisor:1,strict:true,observed:Number.MAX_SAFE_INTEGER}),{status:"not_met",impossible:true});
+assert.deepEqual(threshold({denominator:9,numerator:1,divisor:1,observed:9}),{status:"met",required:9});
+console.log("4 additional boundary cases passed");
