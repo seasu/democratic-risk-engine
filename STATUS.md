@@ -79,3 +79,8 @@
 - 《洋流》資產與模組已評估，詳見 [研究紀錄](RESEARCH.md)。公開重用權仍待權利人確認，第一章採用原創場景及探索模式。
 - Codex Cloud 實跑 16 個門檻案例、2 項證據結構檢查及 4 項 Chromium 測試。驗收包含 320、390、1440px 完整流程、鍵盤、低動態、無 WebGL、回存、分享備援及資料讀取失敗情境。新增 GitHub Actions 品質檢查。實體 iOS／Android、線上 Pages 與現況資料管線仍待驗證。
 - 可接續工作為確認《洋流》資產授權、將特定議案的適用分母與表決證據接入風控引擎，以及實機與部署驗收。維持無帳號、無政治傾向追蹤、無新增服務費用。
+
+## 2026-12-01 — 第一章公開發布
+
+- [PR #1](https://github.com/seasu/democratic-risk-engine/pull/1) 已合併，`main` 版本 `a775d26` 通過[發布品質檢查](https://github.com/seasu/democratic-risk-engine/actions/runs/46596487727)，[GitHub Pages 部署](https://github.com/seasu/democratic-risk-engine/actions/runs/46596485581)成功。
+- 已核對部署產物包含[第一章](https://seasu.github.io/democratic-risk-engine/journey/)的頁面、遊戲程式、背景與證據資料。Codex Cloud 無法直連公開主機，公開網址的瀏覽器實測仍待確認。
