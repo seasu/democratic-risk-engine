@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>失落的一席｜Civic Journey</title>
+  <link rel="stylesheet" href="journey.css">
+  <script src="../assets/threshold.js" defer></script>
+  <script src="journey.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="masthead">
+    <a class="identity" href="../">DRE <span>／</span> Civic Journey</a>
+    <nav aria-label="主要導覽"><a href="#trail">探索</a><a href="#book">傳承之書</a><a href="#observation">個人觀測台</a><a href="#evidence">公開證據</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="chapter-title">
+      <div class="hero-content">
+        <p class="kicker">CIVIC JOURNEY ／ 第一章</p>
+        <h1 id="chapter-title">失落的一席</h1>
+        <p class="lead">港灣檔案室收到兩份不同版本的會議紀錄。順著線索追查，看看新證據能不能改寫你原本的判斷。</p>
+        <a class="button primary" href="#trail">進入檔案室 <span aria-hidden="true">↗</span></a>
+        <p class="context">虛構情境 · 約 5 分鐘</p>
+      </div>
+    </section>
+
+    <div class="content">
+      <noscript><p class="notice">請啟用 JavaScript 遊玩及保存進度。傳承之書及下方官方來源可直接查閱。</p></noscript>
+      <div class="layout">
+        <section id="trail" aria-labelledby="trail-title">
+          <div class="section-heading">
+            <h2 id="trail-title">探索路線</h2>
+            <p id="progress-text">0 / 3 站完成</p>
+          </div>
+          <progress id="progress" max="3" value="0" aria-labelledby="progress-text"></progress>
+          <p id="save-status" class="muted" role="status">進度保存在此瀏覽器。</p>
+          <ol class="stops">
+            <li>
+              <details open id="stop-1">
+                <summary><span class="step" aria-hidden="true">01</span><span>走進檔案室 <small id="stage-1">待探索</small></span></summary>
+                <div class="stop-body">
+                  <p class="label">虛構會議 · 紀錄 A</p>
+                  <p>桌上有一張沒蓋章的點名表：這場虛構會議明訂以 <strong>8 名應計入者</strong> 為分母，目前紀錄 <strong>4 人出席</strong>。議事規則寫著「出席須嚴格過半」。</p>
+                  <p><a href="#book">翻閱傳承之書的查證札記 ↗</a></p>
+                  <form id="trial">
+                    <fieldset>
+                      <legend>假如這份出席紀錄正確，四人達到門檻了嗎？</legend>
+                      <label class="choice"><input type="radio" name="trial" value="met" required> 已達門檻</label>
+                      <label class="choice"><input type="radio" name="trial" value="not_met"> 尚未達門檻</label>
+                    </fieldset>
+                    <button type="submit">核對門檻</button>
+                  </form>
+                  <p class="feedback" id="trial-feedback" role="status"></p>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details id="stop-2">
+                <summary><span class="step" aria-hidden="true">02</span><span>找回漏登紀錄 <small id="stage-2">待探索</small></span></summary>
+                <div class="stop-body">
+                  <p class="label">虛構會議 · 紀錄 B</p>
+                  <p>檔案夾裡還有一份簽認版。它指出紀錄 A 漏登一名已出席者。適用規則與分母均未改變。</p>
+                  <label class="choice"><input type="checkbox" id="correction"> 採用簽認版的 5 人出席紀錄</label>
+                  <p class="notice" id="comparison" role="status">目前採用紀錄 A。啟用勾選可比較修正結果。</p>
+                  <form id="revision">
+                    <fieldset>
+                      <legend>採用簽認版後，應如何更新判斷？</legend>
+                      <label class="choice"><input type="radio" name="revision" value="keep" required> 保留原判斷，因為先看到紀錄 A</label>
+                      <label class="choice"><input type="radio" name="revision" value="correct"> 更新出席門檻結果，並保留更正前後的紀錄</label>
+                      <label class="choice"><input type="radio" name="revision" value="legal"> 宣告這場會議的所有決議均有效</label>
+                    </fieldset>
+                    <button type="submit">核對更正</button>
+                  </form>
+                  <p class="feedback" id="revision-feedback" role="status"></p>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details id="stop-3">
+                <summary><span class="step" aria-hidden="true">03</span><span>驗證一則新消息 <small id="stage-3">待探索</small></span></summary>
+                <div class="stop-body">
+                  <p class="label">遷移試煉 · 另一場虛構會議</p>
+                  <p>一則轉傳訊息說：「六人出席，所以一定符合出席門檻。」附件沒有規則、適用分母或正式點名紀錄。</p>
+                  <form id="transfer">
+                    <fieldset>
+                      <legend>你會如何登記這則消息？</legend>
+                      <label class="choice"><input type="radio" name="transfer" value="met" required> 已達門檻，因為六人看起來夠多</label>
+                      <label class="choice"><input type="radio" name="transfer" value="unknown"> 暫列未知，查詢適用規則、分母和原始紀錄</label>
+                      <label class="choice"><input type="radio" name="transfer" value="not_met"> 未達門檻，因為沒附正式紀錄</label>
+                    </fieldset>
+                    <button type="submit">完成試煉</button>
+                  </form>
+                  <p class="feedback" id="transfer-feedback" role="status"></p>
+                </div>
+              </details>
+            </li>
+          </ol>
+        </section>
+        <aside id="book" class="book" aria-labelledby="book-title">
+          <p class="kicker">THE BOOK OF LEGACY</p>
+          <h2 id="book-title">傳承之書</h2>
+          <p>查證札記</p>
+          <ol>
+            <li>先找規則與適用分母。嚴格過半指超過一半。</li>
+            <li>比對文件版本，留下更正前後的證據。</li>
+            <li>遇到缺件先標記未知，寫下仍需查證的資料。</li>
+          </ol>
+          <a href="../#about">閱讀公開傳承之書 ↗</a>
+        </aside>
+      </div>
+
+      <section id="observation" class="area" aria-labelledby="observation-title">
+        <h2 id="observation-title">個人觀測台</h2>
+        <p id="locked">完成三站後，可在這裡保存「決議門檻觀測」捷徑並取得成就。</p>
+        <div id="unlocked" hidden>
+          <p class="achievement">成就已取得｜證據追跡者</p>
+          <article class="panel">
+            <h3>決議門檻觀測</h3>
+            <p>查看目前可核對的法源，以及判讀實際會議前仍缺少的資料。</p>
+            <a href="#evidence">開啟證據與限制 →</a>
+          </article>
+        </div>
+        <details class="share">
+          <summary>分享第一章</summary>
+          <p>卡片包含法源及情境限制。分享內容只包含章節資訊。</p>
+          <button id="share" type="button" disabled>分享或複製學習卡</button>
+          <p id="share-status" role="status"></p>
+          <div id="manual-share" hidden>
+            <label for="share-text">選取以下文字，手動複製</label>
+            <textarea id="share-text" rows="6" readonly></textarea>
+          </div>
+        </details>
+      </section>
+
+      <section id="evidence" class="area" aria-labelledby="evidence-title">
+        <h2 id="evidence-title">公開證據｜中選會的會議條件</h2>
+        <p>查閱官方法規、會議規則與第 621 次會議紀錄。</p>
+        <p class="notice"><strong>第 621 次會議的個別表決門檻｜未知</strong><br>公開紀錄列有出席名單。要重算個別議案，仍需核實案件分類、適用分母、表決當下在場及同意人數。</p>
+        <p id="evidence-status" role="status"></p>
+        <div id="evidence-records"></div>
+        <p><a href="evidence.json">下載這批來源紀錄（JSON）</a> · <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0000153">全國法規資料庫</a> · <a href="https://github.com/seasu/democratic-risk-engine/issues">查閱或回報證據更正</a></p>
+        <p><a href="../#lab">公開決議門檻模擬器 →</a></p>
+      </section>
+    </div>
+  </main>
+  <footer>Born in Taiwan. Built for Democracy. · <a href="../">回到制度觀測</a></footer>
+</body>
+</html>

@@ -4,7 +4,7 @@
 
 > 不應該只有國家領導人知道國家運作是否正常，人民也應該有能力知道。
 
-[探索網站](https://seasu.github.io/democratic-risk-engine/) · [開發進度](STATUS.md) · [研究紀錄](RESEARCH.md) · [協作規範](AGENTS.md)
+[探索網站](https://seasu.github.io/democratic-risk-engine/) · [Civic Journey 第一章](docs/journey/index.html) · [開發進度](STATUS.md) · [研究紀錄](RESEARCH.md) · [協作規範](AGENTS.md)
 
 目前為研究與早期原型階段；網站展示及合成情境不等於已驗證的即時制度風險判定。
 
@@ -75,9 +75,9 @@ DRE 是台灣優先的開放公民科技研究專案，長期可擴充至其他�
 | Democracy Observatory | 真實資料探索、證據追溯、個人觀測台 |
 | Democratic Risk Engine | 資料、制度依賴、可重現的風控規則及測試 |
 
-### Learn to Unlock（規劃中）
+### Learn to Unlock
 
-透過 RPG 知識任務逐步理解制度、完成試煉、取得成就並解鎖個人 Dashboard 對應觀測模組，將學習轉化為持續觀測與探索能力。
+首章「失落的一席」可練習判讀決議門檻、用新證據修正結果，以及在缺少資料時保留未知。完成三站後可取得成就並在個人觀測台解鎖「決議門檻觀測」。公開證據包括中選會法規與一筆歷史會議紀錄。
 
 - 所有公開資訊及公開工具維持直接存取，不必先通關。
 - 學習等級僅代表產品內進度，不是公民資格、價值或政治忠誠度；不以政治立場、投票、政黨認同、政治行為或分享次數作為獎勵及解鎖條件。
@@ -105,6 +105,11 @@ DRE 是台灣優先的開放公民科技研究專案，長期可擴充至其他�
 4. 開放協作：依需求與授權決定擴展。
 
 目前進度以 [STATUS.md](STATUS.md) 為準；[RESEARCH.md](RESEARCH.md) 保存全球競品與相鄰方案調查。不宣稱未證實的全球首創、教育效果或部署狀態。
+
+## 驗收
+
+- 使用 Node.js 24。執行 `npm ci`、`npx playwright install chromium`、`npm test`。若使用已安裝的 Chromium，執行 `DRE_CHROMIUM_PATH=/path/to/chromium npm test`。
+- 靜態網站以 `docs/` 為根目錄，經 HTTP 開啟 `/journey/` 可遊玩。依賴套件僅用於品質檢查。
 
 ## 開發與協作｜LazyOS
 

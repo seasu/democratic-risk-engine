@@ -1,0 +1,87 @@
+[
+  {
+    "id": "cec-organisation-seats-and-duties",
+    "kind": "fact",
+    "claim": "組織法第 3 條規定中選會置 9 至 11 名委員，第 4 條訂定主任委員代理機制，第 6 條列出應由委員會議決議的事項。",
+    "asOf": "2026-11-20",
+    "verification": "source_checked",
+    "source": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0000153",
+      "publisher": "法務部全國法規資料庫",
+      "retrievedOn": "2026-12-01",
+      "locator": "中央選舉委員會組織法第 3、4、6 條",
+      "version": "2009-06-10 公布，資料庫整編至 2026-11-20",
+      "publishedOn": "2009-06-10",
+      "license": null
+    },
+    "limitations": [
+      "法定編制與任命規則無法確認個別日期的在任人數或會議適用分母。"
+    ],
+    "counterEvidenceIds": [],
+    "supersedes": null
+  },
+  {
+    "id": "cec-organisation-meeting-thresholds",
+    "kind": "fact",
+    "claim": "組織法第 7 條區分一般會議與重大爭議案件。條文設定不同的出席比例，也分別採用出席委員與委員總額作為同意門檻的計算基礎。",
+    "asOf": "2026-11-20",
+    "verification": "source_checked",
+    "source": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0000153",
+      "publisher": "法務部全國法規資料庫",
+      "retrievedOn": "2026-12-01",
+      "locator": "中央選舉委員會組織法第 7 條第 2 項",
+      "version": "2009-06-10 公布，資料庫整編至 2026-11-20",
+      "publishedOn": "2009-06-10",
+      "license": null
+    },
+    "limitations": [
+      "尚未核實特定會議的案件分類、適用分母、點名或表決紀錄。",
+      "本章虛構會議的規則只適用於遊戲。"
+    ],
+    "counterEvidenceIds": [],
+    "supersedes": null
+  },
+  {
+    "id": "cec-meeting-rules-corrections",
+    "kind": "fact",
+    "claim": "會議規則第 17 條規定會議紀錄應列出出席、列席及請假人員，並規定了紀錄遺漏或錯誤時的更正程序。",
+    "asOf": "2021-06-24",
+    "verification": "source_checked",
+    "source": {
+      "url": "https://law.cec.gov.tw/LawContent.aspx?id=GL000302",
+      "publisher": "中央選舉委員會主管法規共用系統",
+      "retrievedOn": "2026-12-01",
+      "locator": "中央選舉委員會會議規則第 17 條",
+      "version": "2021-06-24 修正，中選秘字第 1103650199 號函",
+      "publishedOn": "2021-06-24",
+      "license": null
+    },
+    "limitations": [
+      "更正須依會議規則處理。遊戲中的簽認版是簡化情境。"
+    ],
+    "counterEvidenceIds": [],
+    "supersedes": null
+  },
+  {
+    "id": "cec-meeting-621-attendance",
+    "kind": "fact",
+    "claim": "2025 年 9 月 19 日召開的中選會第 621 次會議，公開紀錄首頁列有 10 名出席委員。此數字為 DRE 依文件的出席委員欄逐項計數。",
+    "asOf": "2025-09-19",
+    "verification": "source_checked",
+    "source": {
+      "url": "https://web.cec.gov.tw/api/file/abac8f0d-253f-4245-a88e-4d39994efe04.pdf#page=1",
+      "publisher": "中央選舉委員會",
+      "retrievedOn": "2026-12-01",
+      "locator": "第 621 次委員會議紀錄第 1 頁（PDF）",
+      "version": "2025-09-19 會議的公開 PDF 快照",
+      "publishedOn": null,
+      "license": null
+    },
+    "limitations": [
+      "此為歷史紀錄。首頁所列出席人數無法單獨確定個別議案表決當下的在場及同意人數。"
+    ],
+    "counterEvidenceIds": [],
+    "supersedes": null
+  }
+]
