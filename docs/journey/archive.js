@@ -227,18 +227,23 @@ function createArchive({ scene, onInteract }) {
   function movementKey(event) {
     const key = event.key.toLowerCase();
     const direction = keyDirections[key];
-    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.defaultPrevented || event.isComposing || event.altKey || event.metaKey || event.ctrlKey) return;
+    const inGame = game.contains(event.target);
+    const startingMovement = event.target === document.body && direction && key.length === 1 &&
+      ['', '#main', '#trail'].includes(location.hash) && !document.querySelector('dialog[open]');
+    if (!inGame && !startingMovement) return;
     if (key === 'e') {
       event.preventDefault();
       if (!event.repeat) tryInteract();
     }
     if (!direction) return;
     event.preventDefault();
+    if (startingMovement) scene.focus({ preventScroll: true });
     target = null;
     keys.add(direction);
     queue();
   }
-  game.addEventListener('keydown', movementKey);
+  document.addEventListener('keydown', movementKey);
   game.addEventListener('keyup', event => {
     keys.delete(keyDirections[event.key.toLowerCase()]);
   });
