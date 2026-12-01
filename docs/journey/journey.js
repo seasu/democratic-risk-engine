@@ -3,17 +3,25 @@
 const byId = id => document.getElementById(id);
 const storageKey = 'dre.civic-journey.chapter-one.v1';
 const taskIds = ['trial', 'revision', 'transfer'];
-const stops = taskIds.map((_, index) => byId('stop-' + (index + 1)));
 const saveStatus = byId('save-status');
+const dialog = byId('station-dialog');
+const tasks = Array.from(dialog.querySelectorAll('.station-task'));
+const reward = byId('reward');
 const correction = byId('correction');
 let completed = 0;
-
-function showStorageUnavailable() {
-  saveStatus.textContent = '無法使用瀏覽器儲存。進度可用到本頁關閉或重新整理。';
-}
+let openTask = -1;
+let latestReward = -1;
+let checkedSeats = 0;
+let replaying = false;
+let closeTarget = null;
 
 function parseProgress(value) {
-  return /^[0-3]$/.test(value ?? '') ? Number(value) : 0;
+  const limit = archiveStations.length;
+  return /^[0-9]$/.test(value ?? '') && Number(value) <= limit ? Number(value) : 0;
+}
+
+function showStorageUnavailable() {
+  saveStatus.textContent = '無法使用瀏覽器儲存。關閉或重新整理本頁後，進度會消失。';
 }
 
 try {
@@ -22,37 +30,91 @@ try {
   showStorageUnavailable();
 }
 
+const archive = createArchive({ scene: byId('scene'), onInteract: openStation });
+
 function renderProgress() {
-  byId('progress').value = completed;
-  byId('progress-text').textContent = completed + ' / 3 站完成';
-  for (let index = 0; index < stops.length; index++) {
-    const stage = byId('stage-' + (index + 1));
-    stage.textContent = index < completed ? '已完成' : index === completed ? '可挑戰' : '待探索';
+  const total = archiveStations.length;
+  byId('progress-text').textContent = completed + ' / ' + total + ' 件線索';
+  const hasAchievement = completed === total || replaying;
+  byId('locked').hidden = hasAchievement;
+  byId('unlocked').hidden = !hasAchievement;
+  byId('replay').hidden = completed !== total;
+  for (const item of document.querySelectorAll('.item')) {
+    const index = Number(item.dataset.item);
+    const collected = index < completed;
+    item.classList.toggle('collected', collected);
+    item.textContent = (collected ? '✓ ' : '○ ') + archiveStations[index].item;
   }
-  byId('locked').hidden = completed === stops.length;
-  byId('unlocked').hidden = completed !== stops.length;
+  archive.setProgress(completed);
+}
+
+function openStation(index) {
+  openTask = index;
+  byId('station-title').textContent = archiveStations[index].name;
+  tasks.forEach((task, i) => { task.hidden = i !== index; });
+  reward.hidden = true;
+  dialog.showModal();
+  byId('station-title').focus();
+}
+
+dialog.addEventListener('close', () => {
+  if (latestReward >= 0) {
+    archive.celebrate(latestReward);
+    latestReward = -1;
+  }
+  openTask = -1;
+  (closeTarget ?? byId('scene')).focus({ preventScroll: true });
+  closeTarget = null;
+});
+
+for (const link of dialog.querySelectorAll('[data-book]')) {
+  link.addEventListener('click', () => {
+    closeTarget = byId('book');
+    dialog.close();
+  });
 }
 
 function scoreAttendance(observed, denominator) {
   return threshold({ denominator, numerator: 1, divisor: 2, strict: true, observed });
 }
 
-const original = scoreAttendance(4, 8);
+const seats = Array.from(dialog.querySelectorAll('.seat'));
+for (const seat of seats) {
+  seat.dataset.number = seat.textContent;
+  seat.addEventListener('click', () => {
+    if (seat.getAttribute('aria-pressed') === 'true') return;
+    seat.setAttribute('aria-pressed', 'true');
+    seat.textContent = '✓';
+    checkedSeats++;
+    byId('roster-status').textContent = '已核對 ' + checkedSeats + ' 個出席記號。';
+  });
+}
+
+byId('receive').addEventListener('click', event => {
+  event.currentTarget.setAttribute('aria-expanded', 'true');
+  event.currentTarget.textContent = '訊號已接收';
+  byId('incoming').hidden = false;
+  byId('transfer').hidden = false;
+});
+
+const original = scoreAttendance(seats.length, dialog.querySelector('.roster').childElementCount);
 const corrected = scoreAttendance(5, 8);
 const pending = scoreAttendance(6, null);
 const checks = [
-  answer => answer === original.status
-    ? { passed: true, message: '已完成。嚴格過半需要 ' + original.required + ' 人，4 人只等於一半。' }
-    : { message: '再試一次。4 人正好是 8 人的一半，題目的規則要求超過一半。' },
+  answer => checkedSeats < seats.length
+    ? { message: '先點開仍亮著的座位，把出席記號核對完。' }
+    : answer === original.status
+    ? { passed: true, message: '嚴格過半需要 ' + original.required + ' 人。4 人只等於一半。' }
+    : { message: '再試一次。4 人正好是 8 人的一半。規則要求超過一半。' },
   answer => {
-    if (!correction.checked) return { message: '請先勾選簽認版，看看更正對結果有什麼影響。' };
+    if (!correction.checked) return { message: '請先比對簽認版，再登錄更正。' };
     return answer === 'correct'
-      ? { passed: true, message: '已完成。保留原紀錄及更正後紀錄，讓其他人能重現判斷。' }
-      : { message: '再試一次。簽認版可改變出席門檻結果，其他決議條件需要各自的證據。' };
+      ? { passed: true, message: '簽認版補上第 5 名出席者，出席門檻已達。兩份原始紀錄都保留。' }
+      : { message: '再試一次。簽認版可改變出席結果。其他決議條件需要各自的證據。' };
   },
   answer => answer === pending.status
-    ? { passed: true, message: '已完成。缺少資料時保留未知。成就已取得，可前往個人觀測台。' }
-    : { message: '再試一次。只知道出席人數時，先找會議規則、適用分母和原始點名紀錄。' }
+    ? { passed: true, message: '回報已存檔。資料不足，判讀暫列未知。' }
+    : { message: '再試一次。先找會議規則、適用分母和原始點名紀錄。' }
 ];
 
 for (const [index, id] of taskIds.entries()) {
@@ -60,41 +122,81 @@ for (const [index, id] of taskIds.entries()) {
   const feedback = byId(id + '-feedback');
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (index > completed) {
-      feedback.textContent = '請先完成前一站，再提交這一站。';
+    if (openTask !== index || index > completed) return;
+    const result = checks[index](new FormData(form).get(id));
+    if (!result.passed) {
+      feedback.textContent = result.message;
       return;
     }
-    const result = checks[index](new FormData(form).get(id));
-    feedback.textContent = result.message;
-    if (!result.passed || index !== completed) return;
-    completed++;
-    try {
-      completed = Math.max(completed, parseProgress(localStorage.getItem(storageKey)));
-      localStorage.setItem(storageKey, String(completed));
-    } catch {
-      showStorageUnavailable();
+
+    const collected = index === completed;
+    if (collected) {
+      latestReward = index;
+      completed++;
+      if (!replaying) {
+        try {
+          completed = Math.max(completed, parseProgress(localStorage.getItem(storageKey)));
+          localStorage.setItem(storageKey, String(completed));
+        } catch {
+          showStorageUnavailable();
+        }
+      }
+      renderProgress();
     }
-    renderProgress();
-    if (stops[completed]) stops[completed].open = true;
+    feedback.textContent = '';
+    tasks[index].hidden = true;
+    byId('reward-title').textContent = (collected ? '線索入袋｜' : '再次核對｜') + archiveStations[index].item;
+    byId('reward-feedback').textContent = result.message;
+    byId('reward-next').textContent = collected
+      ? (archiveStations[completed]
+          ? archiveStations[completed].name + '的燈亮了。回到地圖繼續探索。'
+          : '成就解鎖｜證據追跡者。個人觀測台已開啟。')
+      : '已收集的線索留在線索袋。';
+    reward.hidden = false;
+    byId('reward-title').focus();
   });
 }
+
 function renderComparison() {
   byId('comparison').textContent = correction.checked
     ? '紀錄 A｜4 人，未達門檻。簽認版 B｜5 人，已達門檻。假設門檻維持 ' + corrected.required + ' 人。'
     : '紀錄 A｜4 人，未達 ' + original.required + ' 人的門檻。勾選簽認版可比較。';
+  byId('comparison').classList.toggle('corrected', correction.checked);
 }
-correction.checked = completed > 1;
+
 correction.addEventListener('change', renderComparison);
 renderComparison();
-stops[0].open = completed === 0;
-if (stops[completed]) stops[completed].open = true;
 renderProgress();
+byId('game').hidden = false;
+
+byId('replay').addEventListener('click', () => {
+  replaying = true;
+  completed = 0;
+  checkedSeats = 0;
+  for (const id of taskIds) {
+    byId(id).reset();
+    byId(id + '-feedback').textContent = '';
+  }
+  for (const seat of seats) {
+    seat.setAttribute('aria-pressed', 'false');
+    seat.textContent = seat.dataset.number;
+  }
+  byId('roster-status').textContent = '已核對 0 個出席記號。';
+  byId('receive').setAttribute('aria-expanded', 'false');
+  byId('receive').textContent = '接收訊號';
+  byId('incoming').hidden = true;
+  byId('transfer').hidden = true;
+  renderComparison();
+  archive.returnToEntrance();
+  renderProgress();
+  byId('scene').focus();
+});
+
 window.addEventListener('storage', event => {
   const saved = parseProgress(event.newValue);
-  if (event.key !== storageKey || saved <= completed) return;
+  if (replaying || event.key !== storageKey || saved <= completed) return;
   completed = saved;
   renderProgress();
-  if (stops[completed]) stops[completed].open = true;
 });
 
 const share = byId('share');

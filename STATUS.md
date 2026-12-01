@@ -84,3 +84,10 @@
 
 - [PR #1](https://github.com/seasu/democratic-risk-engine/pull/1) 已合併，`main` 版本 `a775d26` 通過[發布品質檢查](https://github.com/seasu/democratic-risk-engine/actions/runs/46596487727)，[GitHub Pages 部署](https://github.com/seasu/democratic-risk-engine/actions/runs/46596485581)成功。
 - 已核對部署產物包含[第一章](https://seasu.github.io/democratic-risk-engine/journey/)的頁面、遊戲程式、背景與證據資料。Codex Cloud 無法直連公開主機，公開網址的瀏覽器實測仍待確認。
+
+## 2026-12-01 — 港灣檔案室可操控探索
+
+- [第一章](https://seasu.github.io/democratic-risk-engine/journey/)改從可操控的檔案室地圖開始。觸控或點選場景可移動，鍵盤方向鍵／WASD 移動，E 或「互動」可操作附近物件。
+- 三站分別可檢閱座位記號、疊對紀錄版本及接收訊號。成功時顯示線索入袋、場景閃光和下一站亮燈。沿用原進度與成就，已通關可在同一頁重新探索並保留既有解鎖。
+- 角色與地圖使用 DRE 原創 2D 圖形，沿用原有門檻和公開證據，無第三方素材或新增服務費用。提供無 Canvas 與低動態備援。
+- Codex Cloud 驗收 320、390、1440px 與觸控、鍵盤、互動距離、獎勵、回存、重玩及證據失敗流程。實體手機與教育成效待驗證。
