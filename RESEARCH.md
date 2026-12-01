@@ -41,3 +41,20 @@
 - [中央選舉委員會組織法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0000153)：本次重新讀取官方全文，公布日 2009-06-10，資料庫整編截止 2026-11-20。第3條規範9至11名委員、提名同意任命及補缺例外；第4條規範代理；第6條列出須經委員會議決議的事項；第7條區分普通與重大爭議案件的出席與同意門檻。
 - [法律字第10203512670號函釋轉載](https://lawplayer.com/rule/643ce9a4e800e5f0b940e632)：2013-12-03，二手來源顯示普通會議門檻涉及現有委員數及法定最低人數限制；原始官方函釋及重大爭議案件適用方式尚未確認，不將此解讀編碼為正式法律規則。
 - 設計要求：分離法定編制、實際在任、適用分母、出席、同意、案件類型、代理與資料日期。缺少適用分母或法律解讀時回傳未知；不得把數值門檻測試等同法律效力或整體選務運作判定。未取得現任名冊、會議紀錄及官方函釋，不發布現況結論。
+
+## 2026-12-01 — 全球競品與相鄰方案桌面調查
+方法：2026-12-01 以英文、繁中搜尋 civic education game / gamified civic learning / achievements unlock / real legislative data / democracy risk dashboard / 公民教育遊戲與國會監督，查閱開發者、政府及國際組織公開說明。以「學習任務完成 → 個人真實制度觀測能力解鎖 → 持續觀測 → 新學習」作為待驗證的整合差異。未逐一遊玩、審閱完整程式碼、查專利或窮盡全球非英語與未公開作品；未見某功能不等於不存在。
+| 方案 | 已有能力／公開狀態 | 重用或差異 |
+|---|---|---|
+| [World of Statecraft](https://cosmopolitancoalition.org/world-of-statecraft/) | 2026 公開說明：任務、成就、學習路線、Atlas、立法機構、憲法時鐘、真實人口與地理；pre-alpha，未安全審計及真實治理驗證 | 最接近整合概念；實作其憲政模板而非已確認觀測既有制度風險；宣告 Apache 2.0，待核對 repo 與依賴 |
+| [Forward](https://solve.mit.edu/solutions/74474) | 2017 源於 MIT 研究；地點觸發公民學習、徽章、升級、新挑戰，威斯康辛試點；全美 2026 目標未確認達成 | 洋流式探索及成人學習先例，未確認真實制度風控解鎖 |
+| [iCivics](https://vision.icivics.org/impact/) | 2009 起，公民教育遊戲、課程及原始來源探究；官方自報累計逾兩億遊玩次數 | 教學設計與評估，未確認個人真實制度風控模組解鎖 |
+| [The Civics Game](https://www.civicsgame.com/) | 課堂角色扮演、點數、徽章、學習目標解鎖、長期治理模擬 | 進度與任務機制；未確認真實制度風控 |
+| [MyPolis Citizenship Agents](https://www.coe.int/en/web/portal/-/portuguese-citizenship-agents-project-wins-council-of-europe-s-democracy-innovation-award) | 2025 歐洲理事會民主創新獎；遊戲與社區議題、公共參與 | 學習到現實參與的先例 |
+| [ActionCitizen](https://apps.apple.com/tt/app/actioncitizen/id6447067587) | Indiana University；原始資料分析、主題與小遊戲 | 以原始證據學習的先例 |
+| [Cities in Play](https://oecd-opsi.org/innovations/enhancing-civic-engagement-in-high-school-students-through-online-gamification-the-case-of-cities-in-play/) | 巴西學校治理模擬，OECD OPSI 收錄 | 教育模擬先例 |
+| [International IDEA Democracy Tracker](https://www.idea.int/publications/catalogue/html/democracy-tracker-methodology-and-user-guide-version-3-april-2026) | 173 國、2022-08 起事件資料；2026-04 第三版方法 | 事件、來源與制度影響方法；未確認 RPG 學習解鎖 |
+| [V-Dem](https://www.v-dem.net/about/v-dem-project/) | 多維度民主研究資料 | 研究分類與長期資料，非遊戲學習 |
+| [公督盟國會桌遊](https://ccw.org.tw/news/-1610) / [公民評鑑](https://ivod.ccw.org.tw/) | 2020 集資、2021 上市活動；同一組織兼教育與國會監督 | 台灣重要合作／重用候選；未確認遊戲成就與觀測模組連動；DRE 不採人物評分 |
+| [g0v Summit 2026](https://summit.g0v.tw/2026/nan-tw/agenda/day2/) | LawTrace、開放預算等公開資料工具與韌性研究 | 優先連結及重用，不複製成熟工具 |
+結論：教育遊戲、RPG 成就、真實公民參與、民主監測以及遊戲與治理軟體的結合皆有先例。此次未找到已驗證完全符合上述學習到真實制度風控閉環的產品，但全球首創不能成立為已證實事實，DRE 自身也尚未交付完整閉環。禁止以全球第一作現階段宣傳。下一步優先驗證 World of Statecraft 實際功能／授權，評估教育教材與開放資料重用；如現有產品滿足需求優先合作或貢獻（對外聯繫須另核准）。學習成效以知識增益、來源辨識、延遲保留及新案例遷移評估，使用及分享屬次要指標，不衡量政治立場或投票改變。無新增費用。
