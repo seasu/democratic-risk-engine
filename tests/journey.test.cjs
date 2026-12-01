@@ -59,19 +59,16 @@ async function activate(locator, touch) {
   else await locator.click();
 }
 
-async function goToStation(page, index, touch = false) {
-  const spot = page.locator('[data-station="' + index + '"]');
-  if (touch) await spot.tap();
-  else await spot.click();
-  await page.waitForFunction(index => {
-    return document.querySelector('[data-station="' + index + '"]').classList.contains('nearby');
-  }, index);
+async function goToStation(page, name, touch = false) {
+  await activate(page.getByRole('button', { name: '前往' + name, exact: true }), touch);
+  await page.getByRole('dialog', { name, exact: true }).waitFor();
 }
 
 async function closeReward(page, item) {
   await page.getByRole('heading', { name: '線索入袋｜' + item }).waitFor();
-  await page.getByRole('button', { name: '回到檔案室' }).click();
+  await page.getByRole('button', { name: '繼續探索' }).click();
   await page.locator('#station-dialog').waitFor({ state: 'hidden' });
+  await page.waitForFunction(() => document.activeElement.id === 'scene');
 }
 
 for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
@@ -104,33 +101,34 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
 
     const walker = page.locator('#walker');
     const entrance = await walker.getAttribute('style');
-    if (touch) await page.getByRole('button', { name: '往左' }).tap();
-    else await page.locator('#scene').click({ position: { x: 40, y: 210 } });
+    const scene = page.locator('#scene');
+    const viewport = await scene.boundingBox();
+    const ground = { position: { x: Math.round(viewport.width * .67), y: Math.round(viewport.height * .5) } };
+    if (touch) await scene.tap(ground);
+    else await scene.click(ground);
     await page.waitForFunction(previous => document.querySelector('#walker').getAttribute('style') !== previous, entrance);
-    // Return to the entrance so a locked marker can be tested with the character still.
     await page.reload();
     const initialLocation = await walker.getAttribute('style');
     const locked = page.locator('[data-station="2"]');
     assert.equal(await locked.getAttribute('aria-disabled'), 'true');
-    await locked.click({ force: true });
-    assert.equal(await walker.getAttribute('style'), initialLocation);
     assert.equal(await page.locator('#station-dialog').isVisible(), false);
 
+    const camera = await page.locator('#world').getAttribute('style');
     const guide = page.getByRole('button', { name: '檔案員' });
-    if (touch) await guide.tap();
-    else await guide.click();
-    await page.waitForFunction(() => document.querySelector('#guide-spot').classList.contains('nearby'));
-    await page.getByRole('button', { name: '互動', exact: true }).click();
+    await activate(guide, touch);
+    await page.getByRole('dialog', { name: '檔案員' }).waitFor();
     await page.getByText('我得在潮水漲上來前', { exact: false }).waitFor();
-    await page.getByRole('button', { name: '回到檔案室' }).click();
-    await goToStation(page, 0, touch);
+    await page.getByRole('button', { name: '繼續探索' }).click();
+    await page.waitForFunction(() => document.activeElement.id === 'scene');
+    await goToStation(page, '點名桌', touch);
     assert.notEqual(await walker.getAttribute('style'), initialLocation);
-    if (touch) await page.getByRole('button', { name: '互動', exact: true }).tap();
-    else await page.getByRole('button', { name: '互動', exact: true }).click();
+    assert.notEqual(await page.locator('#world').getAttribute('style'), camera);
+    assert.equal(await page.locator('#location-name').textContent(), '檔案街');
 
     await page.getByRole('link', { name: '翻閱查證札記' }).click();
     assert.equal(new URL(page.url()).hash, '#book');
-    await page.getByRole('button', { name: '互動', exact: true }).click();
+    await page.waitForFunction(() => document.activeElement.id === 'book');
+    await goToStation(page, '點名桌', touch);
     const originalRoster = page.locator('#original-seats');
     assert.equal(await page.locator('#threshold-tool').isVisible(), false);
     const firstSeat = originalRoster.getByRole('button', { name: '核對第 1 席' });
@@ -159,8 +157,8 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     assert.equal(await page.locator('[data-note="0"]').isVisible(), true);
     assert.equal(await page.locator('[data-note="1"]').isVisible(), false);
 
-    await goToStation(page, 1, touch);
-    await page.getByRole('button', { name: '互動', exact: true }).click();
+    await goToStation(page, '更正臺', touch);
+    assert.equal(await page.locator('#location-name').textContent(), '石階廣場');
     const correctSeat = page.getByRole('button', { name: '放到第 7 席' });
     await activate(correctSeat, touch);
     assert.match(await page.locator('#comparison').textContent(), /先拿起/);
@@ -176,8 +174,8 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     await activate(page.locator('#stamp-revision'), touch);
     await closeReward(page, '簽認版');
 
-    await goToStation(page, 2, touch);
-    await page.getByRole('button', { name: '互動', exact: true }).click();
+    await goToStation(page, '收訊臺', touch);
+    assert.equal(await page.locator('#location-name').textContent(), '海岬步道');
     assert.equal(await page.locator('#incoming').isVisible(), false);
     await activate(page.getByRole('button', { name: '接收訊號' }), touch);
     await page.locator('#incoming').waitFor();
@@ -272,12 +270,9 @@ test('keyboard movement and map fallback work with storage and evidence unavaila
   await page.keyboard.down('ArrowLeft');
   await page.waitForFunction(previous => document.querySelector('#walker').getAttribute('style') !== previous, position);
   await page.keyboard.up('ArrowLeft');
-  const spot = page.getByRole('button', { name: '點名桌，可探索' });
-  await spot.focus();
-  await page.keyboard.press('Enter');
-  await page.waitForFunction(() => document.querySelector('[data-station="0"]').classList.contains('nearby'));
-  await page.keyboard.press('e');
-  await page.getByRole('heading', { name: '點名桌' }).waitFor();
+  const waypoint = page.getByRole('button', { name: '前往點名桌' });
+  await waypoint.press('Enter');
+  await page.getByRole('dialog', { name: '點名桌' }).waitFor();
   await page.keyboard.press('Escape');
   await page.locator('#station-dialog').waitFor({ state: 'hidden' });
   await page.waitForFunction(() => document.activeElement.id === 'scene');
@@ -287,7 +282,7 @@ test('keyboard movement and map fallback work with storage and evidence unavaila
   await page.locator('#stamp-original').press('Enter');
   await page.getByRole('heading', { name: '線索入袋｜點名表' }).waitFor();
   assert.match(await page.locator('#save-status').textContent(), /無法使用瀏覽器儲存/);
-  await page.getByRole('button', { name: '回到檔案室' }).press('Enter');
+  await page.getByRole('button', { name: '繼續探索' }).press('Enter');
   // The close handler restores scene focus when it adds the reward effect.
   await page.locator('.burst').waitFor();
   await page.waitForFunction(() => document.activeElement.id === 'scene');
@@ -298,4 +293,26 @@ test('keyboard movement and map fallback work with storage and evidence unavaila
   assert.equal(new URL(page.url()).hash, '#evidence');
   await page.getByText('暫時無法讀取來源紀錄', { exact: false }).waitFor();
   assert.match(await page.getByRole('link', { name: '全國法規資料庫' }).getAttribute('href'), /law\.moj\.gov\.tw/);
+});
+
+test('a mobile joystick drag discovers a landmark without clicking an interaction', async t => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  t.after(() => page.close());
+  await page.goto(url + 'journey/');
+  const joystick = page.locator('#joystick');
+  await joystick.waitFor();
+  const bounds = await joystick.boundingBox();
+  const x = Math.round(bounds.x + bounds.width / 2);
+  const y = Math.round(bounds.y + bounds.height / 2);
+  const client = await page.context().newCDPSession(page);
+  await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+  await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + 32, y }] });
+  await page.getByRole('dialog', { name: '潮汐留言板' }).waitFor();
+  await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await page.getByText('較新的那張補了日期和簽名', { exact: false }).waitFor();
+  assert.match(await page.locator('#progress-text').textContent(), /0 \/ 3/);
+  await page.getByRole('button', { name: '繼續探索' }).tap();
+  await page.waitForFunction(() => document.activeElement.id === 'scene');
+  assert.equal(await page.locator('#station-dialog').isVisible(), false);
+  assert.equal(await page.locator('#walker').evaluate(node => node.classList.contains('walking')), false);
 });
