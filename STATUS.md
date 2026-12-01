@@ -56,3 +56,8 @@
 ## 2026-12-01 — 證據輸入契約初版
 - 新增 [JSON Schema](prototype/evidence.schema.json)，區分事實、主張、解讀、假設及正式決定；記錄來源、日期、版本、授權、限制、反證及更正關聯。已查核狀態要求來源物件，假設不得標為已查核。未知日期及授權可明示 null。
 - [commit 39b84e4](https://github.com/seasu/democratic-risk-engine/commit/39b84e4b751ad4cdc81f08ce89d0d7609f59dd1d) 寫入後逐字比對及 JSON 解析通過；尚未以 JSON Schema 驗證器執行正反例，格式檢查須啟用，來源存在不代表內容真實或法律結論成立。下一步補合成 fixtures、驗證器測試與首批有來源的研究紀錄，再整合網站。未變更制度現況、未新增費用。
+
+## 2026-12-01 — UI/UX 品質改版 v0.2.1
+- [網站改版 commit ed828b1](https://github.com/seasu/democratic-risk-engine/commit/ed828b187af2842a62bd62dabff5b503e32fbf2a)：深藍側欄、響應式導覽、制度總覽、明示展示與未查證數量、研究與工具分區、About、摺疊開發紀錄、鍵盤焦點、減少動態效果偏好支援。原有 JavaScript 未修改。
+- 6/6 靜態檢查通過：頁面確有更新、原有 script 一致、功能所需 ID 保留、手機斷點、未知狀態說明及焦點樣式；提交後逐字讀回一致。尚未完成瀏覽器視覺、互動與無障礙實測或 Pages 線上部署驗證。展示項目數量為現有原型卡片數，並非國家制度統計。
+- UI/UX 已列入 AGENTS.md 持續交付品質門檻；後續優先完成真實資料與證據查詢的可用流程，避免純視覺改版取代資料交付。不新增服務費用。
