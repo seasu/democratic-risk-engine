@@ -38,3 +38,12 @@ Open by Default, Private by Exception。公開不等於第三方素材可任意�
 Make Democracy Observable. Make Civic Literacy Accessible. Build Democratic Resilience.
 
 以知識增益、證據辨識、長期保留與新案例遷移驗證教育成效；遊玩、留存與分享為輔助指標。以不同立場均可使用的共同證據標準、公開資訊自由存取及自願學習為底線。全球競品調查見 RESEARCH.md；不宣稱未證實的全球首創。
+
+## 核心教育哲學（Core Educational Philosophy）
+**Teach How to Think, Not What to Think.** 教人如何思考，而不是教人應該相信什麼。
+
+**有趣而不說教，深入而不艱澀，引導而不操控。**
+
+不需要使用者認同開發者的政治立場，也不需要他們改變原本支持的政黨。我們真正要培養的是一種可以終身使用的能力：無論資訊來自哪個政黨、媒體、網紅，甚至是 AI，都能夠保持好奇、查閱證據、獨立思考。
+
+民主素養，人人可及（Democracy for Everyone）。鼓勵探索不同資訊、檢驗自身假設與質疑 DRE 自身的分析；不以政治認同區分學習者，不以改變政治態度或投票選擇為目的。遊戲中的學習目標與證據來源應公開透明。
