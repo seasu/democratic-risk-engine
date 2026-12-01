@@ -189,6 +189,9 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     await activate(page.locator('[data-file="rumor"]'), touch);
     assert.equal(await page.locator('#file-case').isEnabled(), false);
     await activate(page.locator('[data-source="old-rule"]'), touch);
+    await activate(originalSources, touch);
+    assert.match(await page.locator('#filing-feedback').textContent(), /無法證明本案/);
+    assert.equal(await page.locator('#file-case').isEnabled(), false);
     await activate(page.locator('[data-file="old-rule"]'), touch);
     assert.equal(await originalSources.locator('span').textContent(), '空');
     assert.match(await page.locator('#filing-feedback').textContent(), /規則、適用分母與原始出席紀錄/);
@@ -204,6 +207,7 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     assert.equal(await page.locator('.item.collected').count(), 3);
     assert.equal(await page.locator('#field-notes details:visible').count(), 3);
     await page.locator('[data-note="1"] summary').click();
+    await page.locator('#cec-meeting-rules-corrections').waitFor();
     await page.getByRole('link', { name: '閱讀真實會議紀錄更正規則' }).click();
     assert.equal(new URL(page.url()).hash, '#cec-meeting-rules-corrections');
     await page.getByRole('link', { name: '開啟證據與限制' }).click();
@@ -259,6 +263,12 @@ test('keyboard movement and map fallback work with storage and evidence unavaila
   await page.locator('#stamp-original').press('Enter');
   await page.getByRole('heading', { name: '線索入袋｜點名表' }).waitFor();
   assert.match(await page.locator('#save-status').textContent(), /無法使用瀏覽器儲存/);
+  await page.getByRole('button', { name: '回到檔案室' }).press('Enter');
+  await page.locator('[data-note="0"] summary').press('Enter');
+  const fallback = page.getByRole('link', { name: '對照真實會議法規' });
+  assert.equal(await fallback.getAttribute('href'), '#evidence');
+  await fallback.press('Enter');
+  assert.equal(new URL(page.url()).hash, '#evidence');
   await page.getByText('暫時無法讀取來源紀錄', { exact: false }).waitFor();
   assert.match(await page.getByRole('link', { name: '全國法規資料庫' }).getAttribute('href'), /law\.moj\.gov\.tw/);
 });

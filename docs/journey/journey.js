@@ -203,6 +203,10 @@ async function loadEvidence() {
       return card;
     });
     byId('evidence-records').replaceChildren(...cards);
+    for (const link of document.querySelectorAll('[data-evidence]')) {
+      const recordId = link.dataset.evidence;
+      if (byId(recordId)) link.setAttribute('href', '#' + recordId);
+    }
     status.textContent = cards.length > 0 ? '' : '目前沒有來源紀錄。';
   } catch {
     status.textContent = '暫時無法讀取來源紀錄，可使用下方官方來源連結。';
