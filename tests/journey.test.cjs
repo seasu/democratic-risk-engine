@@ -228,6 +228,30 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
   });
 }
 
+test('WASD moves in all directions when entering the chapter', async t => {
+  const page = await browser.newPage();
+  t.after(() => page.close());
+  await page.goto(url + 'journey/');
+  const walker = page.locator('#walker');
+  for (const [key, axis, sign] of [['a', 'left', -1], ['D', 'left', 1], ['w', 'top', -1], ['S', 'top', 1]]) {
+    const start = await walker.evaluate((node, axis) => parseFloat(node.style[axis]), axis);
+    await page.keyboard.down(key);
+    await page.waitForFunction(({ axis, start, sign }) => {
+      const position = parseFloat(document.getElementById('walker').style[axis]);
+      return (position - start) * sign > 0.5;
+    }, { axis, start, sign });
+    await page.keyboard.up(key);
+    await page.waitForFunction(() => !document.getElementById('walker').classList.contains('walking'));
+  }
+  assert.equal(await page.locator(':focus').getAttribute('id'), 'scene');
+
+  const nav = page.getByRole('link', { name: '公開證據' });
+  await nav.focus();
+  const position = await walker.getAttribute('style');
+  await page.keyboard.press('a');
+  assert.equal(await walker.getAttribute('style'), position);
+});
+
 test('keyboard movement and map fallback work with storage and evidence unavailable', async t => {
   const page = await browser.newPage();
   t.after(() => page.close());
