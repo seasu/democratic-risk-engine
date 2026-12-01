@@ -107,3 +107,7 @@ Cloud only：優先既有 ChatGPT Work、Codex Cloud、GitHub Actions/Pages；�
 
 ### 民主傳承與可反駁性（2026-12-01）
 所有者確認 Build Democratic Resilience 的長期使命包含台灣民主制度維護精神的世代傳承；不以政黨認同為前提。明確教育成功標準：「即使有一天，使用者運用 DRE 所教會他的能力，提出證據反駁 DRE 開發者自己的觀點，我們也應該視為教育的成功，而不是失敗。」教材及分析須容許質疑、反證、未知與更正；對支持與反駁開發者觀點的證據採一致標準。規劃可追溯的異議與更正入口，驗收時包含反例及原結論被證據推翻的情境；不將反對本身視為正確或獎勵條件。維持現有安全、隱私、公開資料自由存取及零新增費用界線。
+
+### Single Source of Truth / Game First（2026-12-01）
+GitHub 是所有者、ChatGPT 與 Codex 的唯一專案事實來源。README 定義願景，AGENTS 定義持久規範，Issues 定義待辦及驗收，PR 保存實作與測試證據，STATUS 保存交接，RESEARCH 保存研究。開始開發或監督前先讀 main 最新文件、開放 Issues、PR 與可取得的 CI；以 commit/issue/PR 及實測為依據，不把聊天記憶或未驗證描述當成專案事實。經所有者確認的新決策先寫入 GitHub；ChatGPT 以唯讀查核為主，將具體驗收差距及後續任務記錄至現有 issue 或必要的新 issue，避免重複，不並行修改程式、不自行派發 Codex 或合併發布。Codex 自行讀取 GitHub 待辦，連結 issue 交付 PR，附測試、截圖、限制及更新 STATUS。所有者仍負責啟動 Codex 任務，無須搬運詳細需求。
+Game First：Civic Journey 是可操控角色、探索場景、觸發機緣、完成知識試煉、累積修為、境界突破、成就收藏及個人觀測能力解鎖的 RPG。不得以靜態背景、表單及選擇題作為主要玩法的替代品；它們可作等價無障礙備援。洋流玩法及經授權的原始資產優先重用，權利阻礙須明示，不假定授權。功能驗收與產品體驗驗收分開。當前優先交付見 [Issue #2](https://github.com/seasu/democratic-risk-engine/issues/2)。保留所有公開資料直接存取、教育中立、證據、隱私、安全及零新增費用限制。此段補充 DRE 專案協作，不修改上游 LazyOS v4.0 原文。
