@@ -23,3 +23,11 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: npm test
+        env:
+          DRE_SCREENSHOT_DIR: artifacts/journey
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: civic-journey-browser-captures
+          path: artifacts/journey/
+          if-no-files-found: error
+          retention-days: 7

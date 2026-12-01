@@ -38,6 +38,10 @@
               <div id="walker" class="walker" aria-hidden="true">
                 <i class="hood"></i><i class="face"></i><i class="coat"></i><i class="satchel"></i><i class="legs"></i>
               </div>
+              <div id="archivist" class="walker archivist" aria-hidden="true">
+                <i class="hood"></i><i class="face"></i><i class="coat"></i><i class="satchel"></i><i class="legs"></i>
+              </div>
+              <button type="button" id="guide-spot" class="spot guide-spot"><span aria-hidden="true">◈</span> 檔案員</button>
               <button type="button" class="spot" data-station="0"><span aria-hidden="true">!</span> 點名桌</button>
               <button type="button" class="spot" data-station="1"><span aria-hidden="true">○</span> 更正臺</button>
               <button type="button" class="spot" data-station="2"><span aria-hidden="true">○</span> 收訊臺</button>
@@ -53,6 +57,11 @@
             </div>
             <p id="objective" class="objective" role="status"></p>
             <p id="controls-hint" class="muted">點選場景前往，或用方向鍵／WASD 移動。靠近後按「互動」或 E。</p>
+            <div class="cultivation" id="cultivation">
+              <span>查證修為</span>
+              <span class="gems" aria-hidden="true"><span>◆</span><span>◆</span><span>◆</span></span>
+              <span id="cultivation-score">0 / 3</span>
+            </div>
             <div class="inventory" aria-label="已收集線索">
               <span>線索袋</span>
               <span data-item="0" class="item">點名表</span>
@@ -132,7 +141,14 @@
                   <p class="feedback" id="transfer-feedback" role="status"></p>
                 </div>
             </div>
+            <div id="guide" class="task-body" hidden>
+              <p class="label">港灣檔案員</p>
+              <p>「我得在潮水漲上來前把今晚的紀錄歸檔。點名桌上留了張沒蓋章的表，幫我看看它寫了什麼？」</p>
+              <p>「核對時，留意每份紀錄的規則和版本。有新線索就記進袋裡。」</p>
+              <form method="dialog"><button type="submit">回到檔案室</button></form>
+            </div>
             <div id="reward" class="reward" hidden>
+              <p class="label" id="breakthrough" hidden>境界突破</p>
               <span class="reward-icon" aria-hidden="true">✦</span>
               <h3 id="reward-title" tabindex="-1"></h3>
               <p id="reward-feedback"></p>

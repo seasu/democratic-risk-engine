@@ -1,6 +1,7 @@
 'use strict';
 
 const archiveSize = { width: 520, height: 320 };
+const archiveGuide = { name: '檔案員', x: 119, y: 252 };
 const archiveStations = [
   { name: '點名桌', item: '點名表', x: 115, y: 152, guidance: '到點名桌找回第一張會議紀錄。' },
   { name: '更正臺', item: '簽認版', x: 377, y: 152, guidance: '到更正臺比對簽認版，追查少掉的那一席。' },
@@ -110,7 +111,8 @@ function paintArchive(canvas, progress) {
 function createArchive({ scene, onInteract }) {
   const canvas = scene.querySelector('canvas');
   const walker = scene.querySelector('.walker');
-  const spots = Array.from(scene.querySelectorAll('.spot'));
+  const spots = Array.from(scene.querySelectorAll('[data-station]'));
+  const guideSpot = scene.querySelector('#guide-spot');
   const game = scene.closest('.game');
   const interact = game.querySelector('#interact');
   const objective = game.querySelector('#objective');
@@ -135,14 +137,16 @@ function createArchive({ scene, onInteract }) {
 
   function locate() {
     const index = archiveStations.findIndex(station => Math.hypot(pointer.x - station.x, pointer.y - station.y) < 23);
-    nearby = index >= 0 && index <= progress ? index : -1;
+    const guideNearby = Math.hypot(pointer.x - archiveGuide.x, pointer.y - archiveGuide.y) < 23;
+    nearby = index >= 0 && index <= progress ? index : guideNearby ? archiveStations.length : -1;
     interact.setAttribute('aria-disabled', String(nearby < 0));
     const active = archiveStations[progress];
     const message = nearby >= 0
-      ? '已到' + archiveStations[nearby].name + '，按「互動」查看。'
+      ? '已到' + (archiveStations[nearby] ?? archiveGuide).name + '旁，按「互動」查看。'
       : active?.guidance ?? '線索已收齊。可以重查紀錄，或前往個人觀測台。';
     if (objective.textContent !== message) objective.textContent = message;
     for (const [i, spot] of spots.entries()) spot.classList.toggle('nearby', i === nearby);
+    guideSpot.classList.toggle('nearby', guideNearby);
   }
 
   function move(x, y) {
@@ -210,6 +214,10 @@ function createArchive({ scene, onInteract }) {
       if (i <= progress) goTo(x, y);
     });
   }
+  place(guideSpot, { x: archiveGuide.x, y: archiveGuide.y - 45 });
+  place(scene.querySelector('#archivist'), { x: archiveGuide.x, y: archiveGuide.y - 11 });
+  guideSpot.addEventListener('click', () => goTo(archiveGuide.x, archiveGuide.y));
+
   scene.addEventListener('click', event => {
     if (event.target.closest('.spot')) return;
     const bounds = scene.getBoundingClientRect();

@@ -7,6 +7,7 @@ const saveStatus = byId('save-status');
 const dialog = byId('station-dialog');
 const tasks = Array.from(dialog.querySelectorAll('.station-task'));
 const reward = byId('reward');
+const guide = byId('guide');
 const correction = byId('correction');
 let completed = 0;
 let openTask = -1;
@@ -39,6 +40,8 @@ function renderProgress() {
   byId('locked').hidden = hasAchievement;
   byId('unlocked').hidden = !hasAchievement;
   byId('replay').hidden = completed !== total;
+  byId('cultivation').dataset.level = String(completed);
+  byId('cultivation-score').textContent = completed + ' / ' + total;
   for (const item of document.querySelectorAll('.item')) {
     const index = Number(item.dataset.item);
     const collected = index < completed;
@@ -50,7 +53,9 @@ function renderProgress() {
 
 function openStation(index) {
   openTask = index;
-  byId('station-title').textContent = archiveStations[index].name;
+  const talking = index === archiveStations.length;
+  byId('station-title').textContent = talking ? archiveGuide.name : archiveStations[index].name;
+  guide.hidden = !talking;
   tasks.forEach((task, i) => { task.hidden = i !== index; });
   reward.hidden = true;
   dialog.showModal();
@@ -152,6 +157,9 @@ for (const [index, id] of taskIds.entries()) {
           ? archiveStations[completed].name + '的燈亮了。回到地圖繼續探索。'
           : '成就解鎖｜證據追跡者。個人觀測台已開啟。')
       : '已收集的線索留在線索袋。';
+    const reachedBreakthrough = collected && completed === archiveStations.length;
+    reward.classList.toggle('breakthrough', reachedBreakthrough);
+    byId('breakthrough').hidden = !reachedBreakthrough;
     reward.hidden = false;
     byId('reward-title').focus();
   });

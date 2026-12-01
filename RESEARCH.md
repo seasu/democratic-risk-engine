@@ -66,3 +66,8 @@
 - 重新核對[組織法第 3、4、6、7 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0000153)及[會議規則第 5、15–18 條](https://law.cec.gov.tw/LawContent.aspx?id=GL000302)。規則第 17 條涵蓋會議紀錄更正，第 15 條涉及表決時的在場人數。第 7 條的一般出席比例包含等於二分之一，與本章虛構的嚴格過半假設有別。
 - [中選會第 621 次會議公開 PDF](https://web.cec.gov.tw/api/file/abac8f0d-253f-4245-a88e-4d39994efe04.pdf#page=1) 首頁日期為 2025-09-19，「出席委員」欄列 10 人。產品只保存計數、日期、來源位置及限制，未收錄個人姓名與議案指控。僅憑首頁不能重建個別案件的適用分母、表決當下在場與同意人數，故保留未知。來源版本、取得日與限制已寫入 [來源紀錄](docs/journey/evidence.json)。
 - 立法院官方 ID20／ID46 目錄仍可讀，均於 2026-12-01 更新。ID46 JSON 在網頁與雲端網路環境仍無法取得，連線結果不足以判斷服務狀態或資料涵蓋率。
+
+### 遊戲化改版的重用查核
+
+- 比對同一快照的 [src/main.js](https://github.com/seasu/ocean-flow/blob/5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7/src/main.js)、[src/world.js](https://github.com/seasu/ocean-flow/blob/5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7/src/world.js) 與 [src/ascend.js](https://github.com/seasu/ocean-flow/blob/5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7/src/ascend.js)。玩法優先借鏡接近觸發、收藏與突破演出。原地圖依賴 gl.js 與 math.js，主場景還接上地理定位及其他模組。原突破演出另依賴角色、WebGL、音效、多語及境界圖示。
+- 後續直接重用前，需權利人確認阿流、阿汐角色設定及幾何、avatar2.js、math.js、gl.js、realmicon.js、ascend.js 與任何擬散布音效、圖示的公開散布及改作範圍。DRE 目前使用獨立 2D 圖像與動畫驗證互動流程，未匯入上述程式或素材。待辦與體驗驗收留在 [Issue #2](https://github.com/seasu/democratic-risk-engine/issues/2)。

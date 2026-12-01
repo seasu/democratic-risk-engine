@@ -117,6 +117,13 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     assert.equal(await walker.getAttribute('style'), initialLocation);
     assert.equal(await page.locator('#station-dialog').isVisible(), false);
 
+    const guide = page.getByRole('button', { name: '檔案員' });
+    if (touch) await guide.tap();
+    else await guide.click();
+    await page.waitForFunction(() => document.querySelector('#guide-spot').classList.contains('nearby'));
+    await page.getByRole('button', { name: '互動', exact: true }).click();
+    await page.getByText('我得在潮水漲上來前', { exact: false }).waitFor();
+    await page.getByRole('button', { name: '回到檔案室' }).click();
     await goToStation(page, 0, touch);
     assert.notEqual(await walker.getAttribute('style'), initialLocation);
     if (touch) await page.getByRole('button', { name: '互動', exact: true }).tap();
@@ -157,6 +164,8 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     await page.getByRole('button', { name: '接收訊號' }).click();
     await page.locator('#incoming').waitFor();
     await answer(page, 'transfer', 'unknown');
+    await page.getByText('境界突破', { exact: true }).waitFor();
+    assert.equal(await page.locator('#cultivation-score').textContent(), '3 / 3');
     await closeReward(page, '查證章');
     await page.getByText('成就已取得｜證據追跡者').waitFor();
     await noOverflow(page);
