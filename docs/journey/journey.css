@@ -165,11 +165,6 @@ dialog::backdrop { background: #091411bb; }
 .reward h3 { color: var(--accent); font-size: 1.35rem; }
 .corrected { background: #2d4735; }
 summary { cursor: pointer; min-height: 44px; }
-fieldset { border: 0; margin: .85rem 0; min-inline-size: 0; padding: 0; }
-legend { font-weight: 750; margin-bottom: .3rem; padding: 0; }
-.choice { display: flex; gap: .65rem; align-items: center; min-height: 46px; padding: .45rem .6rem; margin-bottom: .35rem; border: 1px solid var(--line); border-radius: .3rem; cursor: pointer; }
-.choice:has(input:checked) { border-color: var(--mint); background: #263f36; }
-.choice input { flex: 0 0 auto; accent-color: var(--mint); width: 1.1rem; height: 1.1rem; margin: 0; }
 .feedback:not(:empty) { margin-block: .65rem 0; padding: .5rem .65rem; color: var(--mint); border-inline-start: .2rem solid var(--mint); }
 .book {
   padding: 1.15rem; border-color: #776547;
@@ -197,16 +192,38 @@ footer { border-top: 1px solid var(--line); padding-block: 1rem 1.75rem; color: 
 @media (prefers-reduced-motion: reduce) {
   .walker.walking .legs, .burst, .breakthrough::before { animation: none; }
 }
-.roster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .38rem; max-width: 24rem; margin: .7rem 0 .35rem; }
-.roster > * { min-height: 44px; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.roster, .threshold-ruler {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .38rem; margin: .65rem 0 .35rem;
+}
+.roster > *, .threshold-ruler button { min-height: 44px; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
 .seat, .seat:hover { padding: .15rem; background: #77583a; border-color: #c69e69; }
-.seat[aria-pressed="true"] { background: #283e32; border-color: var(--mint); color: var(--mint); }
+.seat[aria-pressed="true"], .recorded-seat { background: #283e32; border-color: var(--mint); color: var(--mint); }
 .empty-seat { color: var(--muted); border: 1px dashed #758179; border-radius: .35rem; }
-.paper-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin: .7rem 0; }
-.paper-pair > * { background: #e2cea1; color: #312816; padding: .5rem; border: 2px solid #977756; border-radius: .26rem; }
-.paper-pair > label { cursor: pointer; }
-.paper-pair > label:has(input:checked) { border-color: #a7e2ca; background: #c4ddad; }
-.paper-pair span, .paper-pair b { display: block; }
+.empty-seat.recorded-seat { border-style: solid; color: var(--mint); }
+#threshold-tool { margin: .85rem 0; }
+#threshold-tool h3 { color: var(--accent); }
+.threshold-ruler button { position: relative; padding: .3rem .15rem; border-bottom: 3px solid #9ab3a3; }
+.threshold-ruler button[aria-pressed="true"] { border-color: var(--accent); color: #21190e; background: var(--accent); }
+.paper-pair, .source-cards {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin: .7rem 0;
+}
+.paper-pair > *, .document-card {
+  background: #e9d9b4; color: #302416; padding: .55rem; border: 2px solid #a88357; border-radius: .26rem;
+}
+.paper-pair span, .paper-pair b, .document-card span, .document-card strong { display: block; }
 .paper-pair b { font-size: 1.25rem; }
-.paper-pair input { accent-color: #246447; }
-.transmission { padding: .65rem; border: 1px solid #547d64; background: #202f27; margin-top: .65rem; }
+.document-card { display: block; text-align: start; line-height: 1.48; }
+.document-card span { font-size: .8rem; font-weight: 650; margin-bottom: .2rem; }
+.document-card:hover:not(:disabled) { background: #f6e5c1; }
+.document-card[aria-pressed="true"] { background: #f6e5c1; outline: 2px solid var(--mint); outline-offset: 2px; }
+#incoming { margin-top: .7rem; }
+.file-tray { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+.file-tray button { display: block; min-height: 60px; padding: .25rem; font-size: .9rem; line-height: 1.35; letter-spacing: 0; }
+.file-tray span { display: block; font-size: .82rem; color: var(--mint); }
+#stamp-original, #stamp-revision, #file-case { margin-top: .65rem; }
+#field-notes { margin-block: .8rem; padding-top: .65rem; border-top: 1px solid #97805a; }
+#field-notes details { padding: .25rem 0; }
+#field-notes summary { color: var(--accent); }
+@media (min-width: 36rem) {
+  .threshold-ruler { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}

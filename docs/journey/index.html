@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="journey.css">
   <script src="../assets/threshold.js" defer></script>
   <script src="archive.js" defer></script>
+  <script src="archive-puzzles.js" defer></script>
   <script src="journey.js" defer></script>
 </head>
 <body>
@@ -76,70 +77,55 @@
               <h2 id="station-title" tabindex="-1"></h2>
               <form method="dialog"><button type="submit" aria-label="關閉互動">×</button></form>
             </div>
-            <div class="station-task" data-task="0" hidden>
-                <div class="task-body">
-                  <p class="label">虛構會議 · 紀錄 A</p>
-                  <p><strong>掉在桌角的點名表</strong><br>這場虛構會議明訂以 <strong>8 名應計入者</strong> 為分母，請點選桌上亮起的座位，核對點名表。議事規則寫著「出席須嚴格過半」。</p>
-                  <div class="roster" aria-label="八席點名表">
-                    <button type="button" class="seat" aria-label="核對第 1 席" aria-pressed="false">01</button>
-                    <button type="button" class="seat" aria-label="核對第 2 席" aria-pressed="false">02</button>
-                    <span class="empty-seat" aria-label="第 3 席，沒有出席記號">03</span>
-                    <button type="button" class="seat" aria-label="核對第 4 席" aria-pressed="false">04</button>
-                    <span class="empty-seat" aria-label="第 5 席，沒有出席記號">05</span>
-                    <button type="button" class="seat" aria-label="核對第 6 席" aria-pressed="false">06</button>
-                    <span class="empty-seat" aria-label="第 7 席，沒有出席記號">07</span>
-                    <span class="empty-seat" aria-label="第 8 席，沒有出席記號">08</span>
-                  </div>
-                  <p id="roster-status" class="muted" role="status">已核對 0 個出席記號。</p>
-                  <p><a href="#book" data-book>翻閱傳承之書的查證札記 ↗</a></p>
-                  <form id="trial">
-                    <fieldset>
-                      <legend>假如這份出席紀錄正確，四人達到門檻了嗎？</legend>
-                      <label class="choice"><input type="radio" name="trial" value="met" required> 已達門檻</label>
-                      <label class="choice"><input type="radio" name="trial" value="not_met"> 尚未達門檻</label>
-                    </fieldset>
-                    <button type="submit">蓋下判讀章</button>
-                  </form>
-                  <p class="feedback" id="trial-feedback" role="status"></p>
-                </div>
+            <div class="station-task task-body" data-task="0" hidden>
+              <p class="label">虛構會議 · 紀錄 A</p>
+              <p>點名表上有八席，規則要求出席嚴格過半。先翻開有記號的席位。</p>
+              <div id="original-seats" class="roster" role="group" aria-label="紀錄 A 點名表"></div>
+              <p id="roster-status" class="muted" role="status"></p>
+              <div id="threshold-tool" hidden>
+                <h3>設定門檻尺</h3>
+                <p>把標記放在最少需要的出席人數。</p>
+                <div id="threshold-ruler" class="threshold-ruler" role="group" aria-label="選定最低出席人數"></div>
+                <p id="ruler-feedback" class="feedback" role="status"></p>
+                <button type="button" id="stamp-original" disabled>蓋章 · 保存紀錄 A</button>
+              </div>
+              <p><a href="#book" data-book>翻閱查證札記 ↗</a></p>
             </div>
-            <div class="station-task" data-task="1" hidden>
-                <div class="task-body">
-                  <p class="label">虛構會議 · 紀錄 B</p>
-                  <p>檔案夾裡還有一份簽認版。它指出紀錄 A 漏登一名已出席者。適用規則與分母均未改變。</p>
-                  <div class="paper-pair">
-                    <div><span>原始紀錄</span><b>4 人</b></div>
-                    <label><span>簽認版</span><b>5 人</b><span><input type="checkbox" id="correction"> 採用簽認版</span></label>
-                  </div>
-                  <p class="notice" id="comparison" role="status">目前採用紀錄 A。啟用勾選可比較修正結果。</p>
-                  <form id="revision">
-                    <fieldset>
-                      <legend>採用簽認版後，應如何更新判斷？</legend>
-                      <label class="choice"><input type="radio" name="revision" value="keep" required> 保留原判斷，因為先看到紀錄 A</label>
-                      <label class="choice"><input type="radio" name="revision" value="correct"> 更新出席門檻結果，並保留更正前後的紀錄</label>
-                      <label class="choice"><input type="radio" name="revision" value="legal"> 宣告這場會議的所有決議均有效</label>
-                    </fieldset>
-                    <button type="submit">登錄更正版</button>
-                  </form>
-                  <p class="feedback" id="revision-feedback" role="status"></p>
-                </div>
+            <div class="station-task task-body" data-task="1" hidden>
+              <p class="label">虛構會議 · 紀錄 B</p>
+              <p>收到一張簽認補登單。把它放回點名表上對應的空席。</p>
+              <button type="button" id="signed-slip" class="document-card" aria-pressed="false">
+                <span>簽認補登單</span><strong>席號 07 · 已出席</strong>
+              </button>
+              <div id="revision-seats" class="roster" role="group" aria-label="紀錄 B 點名表"></div>
+              <div class="paper-pair">
+                <div><span>原始紀錄 A</span><b id="original-count">4 人</b></div>
+                <div><span>簽認版 B</span><b id="revision-count">待補登</b></div>
+              </div>
+              <p id="comparison" class="feedback" role="status"></p>
+              <button type="button" id="stamp-revision" disabled>並存兩版紀錄</button>
             </div>
-            <div class="station-task" data-task="2" hidden>
-                <div class="task-body">
-                  <p class="label">遷移試煉 · 另一場虛構會議</p>
-                  <button type="button" id="receive" aria-expanded="false" aria-controls="incoming">接收訊號</button>
-                  <div id="incoming" class="transmission" hidden>「六人出席，所以一定符合出席門檻。」<br>附件沒有規則、適用分母或正式點名紀錄。</div>
-                  <form id="transfer" hidden>
-                    <fieldset>
-                      <legend>你會如何登記這則消息？</legend>
-                      <label class="choice"><input type="radio" name="transfer" value="met" required> 已達門檻，因為六人看起來夠多</label>
-                      <label class="choice"><input type="radio" name="transfer" value="unknown"> 暫列未知，查詢適用規則、分母和原始紀錄</label>
-                      <label class="choice"><input type="radio" name="transfer" value="not_met"> 未達門檻，因為沒附正式紀錄</label>
-                    </fieldset>
-                    <button type="submit">送出查證回報</button>
-                  </form>
-                  <p class="feedback" id="transfer-feedback" role="status"></p>
+            <div class="station-task task-body" data-task="2" hidden>
+              <p class="label">收訊臺 · 另一場虛構會議</p>
+              <button type="button" id="receive" aria-expanded="false" aria-controls="incoming">接收訊號</button>
+              <div id="incoming" hidden>
+                <p>選一張資料卡，再放進對應的檔案夾。</p>
+                <div class="source-cards" role="group" aria-label="收到的資料卡">
+                  <button type="button" class="document-card" data-source="rumor" aria-pressed="false">
+                    <span>轉傳訊息 · 本案</span><strong>六人出席，說是已達門檻</strong>
+                  </button>
+                  <button type="button" class="document-card" data-source="old-rule" aria-pressed="false">
+                    <span>舊卷 · 前一場會議</span><strong>八席，出席須嚴格過半</strong>
+                  </button>
                 </div>
+                <div class="file-tray" role="group" aria-label="歸檔位置">
+                  <button type="button" data-file="rumor">待查主張<span>空</span></button>
+                  <button type="button" data-file="old-rule">其他會議<span>空</span></button>
+                  <button type="button" data-file="verified">本案原始證據<span>空</span></button>
+                </div>
+                <p id="filing-feedback" class="feedback" role="status"></p>
+                <button type="button" id="file-case" disabled>歸檔 · 保留未知</button>
+              </div>
             </div>
             <div id="guide" class="task-body" hidden>
               <p class="label">港灣檔案員</p>
@@ -166,6 +152,24 @@
             <li>比對文件版本，留下更正前後的證據。</li>
             <li>遇到缺件先標記未知，寫下仍需查證的資料。</li>
           </ol>
+          <div id="field-notes" hidden>
+            <h3>檔案室收藏</h3>
+            <details data-note="0" hidden>
+              <summary>紀錄 A｜八席，出席四人</summary>
+              <p>虛構規則要求嚴格過半，最少五人。四人剛好是一半。</p>
+              <a href="#evidence" data-evidence="cec-organisation-meeting-thresholds">對照真實會議法規 ↗</a>
+            </details>
+            <details data-note="1" hidden>
+              <summary>紀錄 B｜七號席補登</summary>
+              <p>簽認版的出席人數改為五人，因此達到劇情設定的出席門檻。兩份紀錄一起保存。</p>
+              <a href="#evidence" data-evidence="cec-meeting-rules-corrections">閱讀真實會議紀錄更正規則 ↗</a>
+            </details>
+            <details data-note="2" hidden>
+              <summary>收訊臺｜本案原始證據缺件</summary>
+              <p>轉傳訊息與舊會議規則均有出處限制。仍需本案規則、適用分母與原始出席紀錄。</p>
+              <a href="#evidence" data-evidence="cec-meeting-621-attendance">看看真的會議紀錄有哪些資料 ↗</a>
+            </details>
+          </div>
           <a href="../#about">閱讀公開傳承之書 ↗</a>
         </aside>
       </div>

@@ -2,17 +2,14 @@
 
 const byId = id => document.getElementById(id);
 const storageKey = 'dre.civic-journey.chapter-one.v1';
-const taskIds = ['trial', 'revision', 'transfer'];
 const saveStatus = byId('save-status');
 const dialog = byId('station-dialog');
 const tasks = Array.from(dialog.querySelectorAll('.station-task'));
 const reward = byId('reward');
 const guide = byId('guide');
-const correction = byId('correction');
 let completed = 0;
 let openTask = -1;
 let latestReward = -1;
-let checkedSeats = 0;
 let replaying = false;
 let closeTarget = null;
 
@@ -48,6 +45,12 @@ function renderProgress() {
     item.classList.toggle('collected', collected);
     item.textContent = (collected ? '✓ ' : '○ ') + archiveStations[index].item;
   }
+  const notes = byId('field-notes');
+  const collected = replaying ? total : completed;
+  notes.hidden = collected === 0;
+  for (const note of notes.querySelectorAll('[data-note]')) {
+    note.hidden = Number(note.dataset.note) >= collected;
+  }
   archive.setProgress(completed);
 }
 
@@ -79,122 +82,45 @@ for (const link of dialog.querySelectorAll('[data-book]')) {
   });
 }
 
-function scoreAttendance(observed, denominator) {
-  return threshold({ denominator, numerator: 1, divisor: 2, strict: true, observed });
-}
-
-const seats = Array.from(dialog.querySelectorAll('.seat'));
-for (const seat of seats) {
-  seat.dataset.number = seat.textContent;
-  seat.addEventListener('click', () => {
-    if (seat.getAttribute('aria-pressed') === 'true') return;
-    seat.setAttribute('aria-pressed', 'true');
-    seat.textContent = '✓';
-    checkedSeats++;
-    byId('roster-status').textContent = '已核對 ' + checkedSeats + ' 個出席記號。';
-  });
-}
-
-byId('receive').addEventListener('click', event => {
-  event.currentTarget.setAttribute('aria-expanded', 'true');
-  event.currentTarget.textContent = '訊號已接收';
-  byId('incoming').hidden = false;
-  byId('transfer').hidden = false;
-});
-
-const original = scoreAttendance(seats.length, dialog.querySelector('.roster').childElementCount);
-const corrected = scoreAttendance(5, 8);
-const pending = scoreAttendance(6, null);
-const checks = [
-  answer => checkedSeats < seats.length
-    ? { message: '先點開仍亮著的座位，把出席記號核對完。' }
-    : answer === original.status
-    ? { passed: true, message: '嚴格過半需要 ' + original.required + ' 人。4 人只等於一半。' }
-    : { message: '再試一次。4 人正好是 8 人的一半。規則要求超過一半。' },
-  answer => {
-    if (!correction.checked) return { message: '請先比對簽認版，再登錄更正。' };
-    return answer === 'correct'
-      ? { passed: true, message: '簽認版補上第 5 名出席者，出席門檻已達。兩份原始紀錄都保留。' }
-      : { message: '再試一次。簽認版可改變出席結果。其他決議條件需要各自的證據。' };
-  },
-  answer => answer === pending.status
-    ? { passed: true, message: '回報已存檔。資料不足，判讀暫列未知。' }
-    : { message: '再試一次。先找會議規則、適用分母和原始點名紀錄。' }
-];
-
-for (const [index, id] of taskIds.entries()) {
-  const form = byId(id);
-  const feedback = byId(id + '-feedback');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (openTask !== index || index > completed) return;
-    const result = checks[index](new FormData(form).get(id));
-    if (!result.passed) {
-      feedback.textContent = result.message;
-      return;
-    }
-
-    const collected = index === completed;
-    if (collected) {
-      latestReward = index;
-      completed++;
-      if (!replaying) {
-        try {
-          completed = Math.max(completed, parseProgress(localStorage.getItem(storageKey)));
-          localStorage.setItem(storageKey, String(completed));
-        } catch {
-          showStorageUnavailable();
-        }
+function finishPuzzle(index, message) {
+  if (openTask !== index || index > completed) return;
+  const collected = index === completed;
+  if (collected) {
+    latestReward = index;
+    completed++;
+    if (!replaying) {
+      try {
+        completed = Math.max(completed, parseProgress(localStorage.getItem(storageKey)));
+        localStorage.setItem(storageKey, String(completed));
+      } catch {
+        showStorageUnavailable();
       }
-      renderProgress();
     }
-    feedback.textContent = '';
-    tasks[index].hidden = true;
-    byId('reward-title').textContent = (collected ? '線索入袋｜' : '再次核對｜') + archiveStations[index].item;
-    byId('reward-feedback').textContent = result.message;
-    byId('reward-next').textContent = collected
-      ? (archiveStations[completed]
-          ? archiveStations[completed].name + '的燈亮了。回到地圖繼續探索。'
-          : '成就解鎖｜證據追跡者。個人觀測台已開啟。')
-      : '已收集的線索留在線索袋。';
-    const reachedBreakthrough = collected && completed === archiveStations.length;
-    reward.classList.toggle('breakthrough', reachedBreakthrough);
-    byId('breakthrough').hidden = !reachedBreakthrough;
-    reward.hidden = false;
-    byId('reward-title').focus();
-  });
+    renderProgress();
+  }
+  tasks[index].hidden = true;
+  byId('reward-title').textContent = (collected ? '線索入袋｜' : '再次核對｜') + archiveStations[index].item;
+  byId('reward-feedback').textContent = message;
+  byId('reward-next').textContent = collected
+    ? (archiveStations[completed]
+        ? archiveStations[completed].name + '的燈亮了。回到地圖繼續探索。'
+        : '成就解鎖｜證據追跡者。個人觀測台已開啟。')
+    : '已收集的線索留在線索袋。';
+  const reachedBreakthrough = collected && completed === archiveStations.length;
+  reward.classList.toggle('breakthrough', reachedBreakthrough);
+  byId('breakthrough').hidden = !reachedBreakthrough;
+  reward.hidden = false;
+  byId('reward-title').focus();
 }
 
-function renderComparison() {
-  byId('comparison').textContent = correction.checked
-    ? '紀錄 A｜4 人，未達門檻。簽認版 B｜5 人，已達門檻。假設門檻維持 ' + corrected.required + ' 人。'
-    : '紀錄 A｜4 人，未達 ' + original.required + ' 人的門檻。勾選簽認版可比較。';
-  byId('comparison').classList.toggle('corrected', correction.checked);
-}
-
-correction.addEventListener('change', renderComparison);
-renderComparison();
+const puzzles = createArchivePuzzles(dialog, finishPuzzle);
 renderProgress();
 byId('game').hidden = false;
 
 byId('replay').addEventListener('click', () => {
   replaying = true;
   completed = 0;
-  checkedSeats = 0;
-  for (const id of taskIds) {
-    byId(id).reset();
-    byId(id + '-feedback').textContent = '';
-  }
-  for (const seat of seats) {
-    seat.setAttribute('aria-pressed', 'false');
-    seat.textContent = seat.dataset.number;
-  }
-  byId('roster-status').textContent = '已核對 0 個出席記號。';
-  byId('receive').setAttribute('aria-expanded', 'false');
-  byId('receive').textContent = '接收訊號';
-  byId('incoming').hidden = true;
-  byId('transfer').hidden = true;
-  renderComparison();
+  puzzles.reset();
   archive.returnToEntrance();
   renderProgress();
   byId('scene').focus();
@@ -277,6 +203,10 @@ async function loadEvidence() {
       return card;
     });
     byId('evidence-records').replaceChildren(...cards);
+    for (const link of document.querySelectorAll('[data-evidence]')) {
+      const recordId = link.dataset.evidence;
+      if (byId(recordId)) link.setAttribute('href', '#' + recordId);
+    }
     status.textContent = cards.length > 0 ? '' : '目前沒有來源紀錄。';
   } catch {
     status.textContent = '暫時無法讀取來源紀錄，可使用下方官方來源連結。';
