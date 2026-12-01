@@ -7,6 +7,7 @@
   <title>失落的一席｜Civic Journey</title>
   <link rel="stylesheet" href="journey.css">
   <script src="../assets/threshold.js" defer></script>
+  <script src="archive.js" defer></script>
   <script src="journey.js" defer></script>
 </head>
 <body>
@@ -16,53 +17,100 @@
     <nav aria-label="主要導覽"><a href="#trail">探索</a><a href="#book">傳承之書</a><a href="#observation">個人觀測台</a><a href="#evidence">公開證據</a></nav>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="chapter-title">
-      <div class="hero-content">
-        <p class="kicker">CIVIC JOURNEY ／ 第一章</p>
-        <h1 id="chapter-title">失落的一席</h1>
-        <p class="lead">港灣檔案室收到兩份不同版本的會議紀錄。順著線索追查，看看新證據能不能改寫你原本的判斷。</p>
-        <a class="button primary" href="#trail">進入檔案室 <span aria-hidden="true">↗</span></a>
-        <p class="context">虛構情境 · 約 5 分鐘</p>
-      </div>
-    </section>
-
     <div class="content">
-      <noscript><p class="notice">請啟用 JavaScript 遊玩及保存進度。傳承之書及下方官方來源可直接查閱。</p></noscript>
+      <noscript><p class="notice">請啟用 JavaScript 遊玩。傳承之書及官方來源可直接查閱。</p></noscript>
       <div class="layout">
-        <section id="trail" aria-labelledby="trail-title">
+        <section id="trail" aria-labelledby="chapter-title">
           <div class="section-heading">
-            <h2 id="trail-title">探索路線</h2>
-            <p id="progress-text">0 / 3 站完成</p>
+            <div>
+              <p class="kicker">CIVIC JOURNEY ／ 第一章</p>
+              <h1 id="chapter-title">失落的一席</h1>
+            </div>
+            <p class="fiction">虛構情境</p>
           </div>
-          <progress id="progress" max="3" value="0" aria-labelledby="progress-text"></progress>
+          <div class="game" id="game" hidden>
+            <div class="scene-heading">
+              <h2>港灣檔案室</h2>
+              <p id="progress-text">0 / 3 件線索</p>
+            </div>
+            <div id="scene" class="scene" role="group" aria-label="檔案室地圖" aria-describedby="controls-hint" tabindex="0">
+              <canvas id="map" width="1040" height="640" aria-hidden="true"></canvas>
+              <div id="walker" class="walker" aria-hidden="true">
+                <i class="hood"></i><i class="face"></i><i class="coat"></i><i class="satchel"></i><i class="legs"></i>
+              </div>
+              <div id="archivist" class="walker archivist" aria-hidden="true">
+                <i class="hood"></i><i class="face"></i><i class="coat"></i><i class="satchel"></i><i class="legs"></i>
+              </div>
+              <button type="button" id="guide-spot" class="spot guide-spot"><span aria-hidden="true">◈</span> 檔案員</button>
+              <button type="button" class="spot" data-station="0"><span aria-hidden="true">!</span> 點名桌</button>
+              <button type="button" class="spot" data-station="1"><span aria-hidden="true">○</span> 更正臺</button>
+              <button type="button" class="spot" data-station="2"><span aria-hidden="true">○</span> 收訊臺</button>
+            </div>
+            <div class="game-controls">
+              <div class="direction-pad" role="group" aria-label="角色移動">
+                <button type="button" data-direction="up" aria-label="往上">↑</button>
+                <button type="button" data-direction="left" aria-label="往左">←</button>
+                <button type="button" data-direction="down" aria-label="往下">↓</button>
+                <button type="button" data-direction="right" aria-label="往右">→</button>
+              </div>
+              <button id="interact" class="primary" type="button" aria-disabled="true">互動</button>
+            </div>
+            <p id="objective" class="objective" role="status"></p>
+            <p id="controls-hint" class="muted">點選場景前往，或用方向鍵／WASD 移動。靠近後按「互動」或 E。</p>
+            <div class="cultivation" id="cultivation">
+              <span>查證修為</span>
+              <span class="gems" aria-hidden="true"><span>◆</span><span>◆</span><span>◆</span></span>
+              <span id="cultivation-score">0 / 3</span>
+            </div>
+            <div class="inventory" aria-label="已收集線索">
+              <span>線索袋</span>
+              <span data-item="0" class="item">點名表</span>
+              <span data-item="1" class="item">簽認版</span>
+              <span data-item="2" class="item">查證章</span>
+              <button id="replay" type="button" hidden>重新探索</button>
+            </div>
+          </div>
           <p id="save-status" class="muted" role="status">進度保存在此瀏覽器。</p>
-          <ol class="stops">
-            <li>
-              <details open id="stop-1">
-                <summary><span class="step" aria-hidden="true">01</span><span>走進檔案室 <small id="stage-1">待探索</small></span></summary>
-                <div class="stop-body">
+          <dialog id="station-dialog" aria-labelledby="station-title">
+            <div class="dialog-header">
+              <h2 id="station-title" tabindex="-1"></h2>
+              <form method="dialog"><button type="submit" aria-label="關閉互動">×</button></form>
+            </div>
+            <div class="station-task" data-task="0" hidden>
+                <div class="task-body">
                   <p class="label">虛構會議 · 紀錄 A</p>
-                  <p>桌上有一張沒蓋章的點名表：這場虛構會議明訂以 <strong>8 名應計入者</strong> 為分母，目前紀錄 <strong>4 人出席</strong>。議事規則寫著「出席須嚴格過半」。</p>
-                  <p><a href="#book">翻閱傳承之書的查證札記 ↗</a></p>
+                  <p><strong>掉在桌角的點名表</strong><br>這場虛構會議明訂以 <strong>8 名應計入者</strong> 為分母，請點選桌上亮起的座位，核對點名表。議事規則寫著「出席須嚴格過半」。</p>
+                  <div class="roster" aria-label="八席點名表">
+                    <button type="button" class="seat" aria-label="核對第 1 席" aria-pressed="false">01</button>
+                    <button type="button" class="seat" aria-label="核對第 2 席" aria-pressed="false">02</button>
+                    <span class="empty-seat" aria-label="第 3 席，沒有出席記號">03</span>
+                    <button type="button" class="seat" aria-label="核對第 4 席" aria-pressed="false">04</button>
+                    <span class="empty-seat" aria-label="第 5 席，沒有出席記號">05</span>
+                    <button type="button" class="seat" aria-label="核對第 6 席" aria-pressed="false">06</button>
+                    <span class="empty-seat" aria-label="第 7 席，沒有出席記號">07</span>
+                    <span class="empty-seat" aria-label="第 8 席，沒有出席記號">08</span>
+                  </div>
+                  <p id="roster-status" class="muted" role="status">已核對 0 個出席記號。</p>
+                  <p><a href="#book" data-book>翻閱傳承之書的查證札記 ↗</a></p>
                   <form id="trial">
                     <fieldset>
                       <legend>假如這份出席紀錄正確，四人達到門檻了嗎？</legend>
                       <label class="choice"><input type="radio" name="trial" value="met" required> 已達門檻</label>
                       <label class="choice"><input type="radio" name="trial" value="not_met"> 尚未達門檻</label>
                     </fieldset>
-                    <button type="submit">核對門檻</button>
+                    <button type="submit">蓋下判讀章</button>
                   </form>
                   <p class="feedback" id="trial-feedback" role="status"></p>
                 </div>
-              </details>
-            </li>
-            <li>
-              <details id="stop-2">
-                <summary><span class="step" aria-hidden="true">02</span><span>找回漏登紀錄 <small id="stage-2">待探索</small></span></summary>
-                <div class="stop-body">
+            </div>
+            <div class="station-task" data-task="1" hidden>
+                <div class="task-body">
                   <p class="label">虛構會議 · 紀錄 B</p>
                   <p>檔案夾裡還有一份簽認版。它指出紀錄 A 漏登一名已出席者。適用規則與分母均未改變。</p>
-                  <label class="choice"><input type="checkbox" id="correction"> 採用簽認版的 5 人出席紀錄</label>
+                  <div class="paper-pair">
+                    <div><span>原始紀錄</span><b>4 人</b></div>
+                    <label><span>簽認版</span><b>5 人</b><span><input type="checkbox" id="correction"> 採用簽認版</span></label>
+                  </div>
                   <p class="notice" id="comparison" role="status">目前採用紀錄 A。啟用勾選可比較修正結果。</p>
                   <form id="revision">
                     <fieldset>
@@ -71,34 +119,45 @@
                       <label class="choice"><input type="radio" name="revision" value="correct"> 更新出席門檻結果，並保留更正前後的紀錄</label>
                       <label class="choice"><input type="radio" name="revision" value="legal"> 宣告這場會議的所有決議均有效</label>
                     </fieldset>
-                    <button type="submit">核對更正</button>
+                    <button type="submit">登錄更正版</button>
                   </form>
                   <p class="feedback" id="revision-feedback" role="status"></p>
                 </div>
-              </details>
-            </li>
-            <li>
-              <details id="stop-3">
-                <summary><span class="step" aria-hidden="true">03</span><span>驗證一則新消息 <small id="stage-3">待探索</small></span></summary>
-                <div class="stop-body">
+            </div>
+            <div class="station-task" data-task="2" hidden>
+                <div class="task-body">
                   <p class="label">遷移試煉 · 另一場虛構會議</p>
-                  <p>一則轉傳訊息說：「六人出席，所以一定符合出席門檻。」附件沒有規則、適用分母或正式點名紀錄。</p>
-                  <form id="transfer">
+                  <button type="button" id="receive" aria-expanded="false" aria-controls="incoming">接收訊號</button>
+                  <div id="incoming" class="transmission" hidden>「六人出席，所以一定符合出席門檻。」<br>附件沒有規則、適用分母或正式點名紀錄。</div>
+                  <form id="transfer" hidden>
                     <fieldset>
                       <legend>你會如何登記這則消息？</legend>
                       <label class="choice"><input type="radio" name="transfer" value="met" required> 已達門檻，因為六人看起來夠多</label>
                       <label class="choice"><input type="radio" name="transfer" value="unknown"> 暫列未知，查詢適用規則、分母和原始紀錄</label>
                       <label class="choice"><input type="radio" name="transfer" value="not_met"> 未達門檻，因為沒附正式紀錄</label>
                     </fieldset>
-                    <button type="submit">完成試煉</button>
+                    <button type="submit">送出查證回報</button>
                   </form>
                   <p class="feedback" id="transfer-feedback" role="status"></p>
                 </div>
-              </details>
-            </li>
-          </ol>
+            </div>
+            <div id="guide" class="task-body" hidden>
+              <p class="label">港灣檔案員</p>
+              <p>「我得在潮水漲上來前把今晚的紀錄歸檔。點名桌上留了張沒蓋章的表，幫我看看它寫了什麼？」</p>
+              <p>「核對時，留意每份紀錄的規則和版本。有新線索就記進袋裡。」</p>
+              <form method="dialog"><button type="submit">回到檔案室</button></form>
+            </div>
+            <div id="reward" class="reward" hidden>
+              <p class="label" id="breakthrough" hidden>境界突破</p>
+              <span class="reward-icon" aria-hidden="true">✦</span>
+              <h3 id="reward-title" tabindex="-1"></h3>
+              <p id="reward-feedback"></p>
+              <p id="reward-next"></p>
+              <form method="dialog"><button class="primary" type="submit">回到檔案室</button></form>
+            </div>
+          </dialog>
         </section>
-        <aside id="book" class="book" aria-labelledby="book-title">
+        <aside id="book" class="book" aria-labelledby="book-title" tabindex="-1">
           <p class="kicker">THE BOOK OF LEGACY</p>
           <h2 id="book-title">傳承之書</h2>
           <p>查證札記</p>
@@ -113,7 +172,7 @@
 
       <section id="observation" class="area" aria-labelledby="observation-title">
         <h2 id="observation-title">個人觀測台</h2>
-        <p id="locked">完成三站後，可在這裡保存「決議門檻觀測」捷徑並取得成就。</p>
+        <p id="locked">收齊檔案室的三件線索，即可解鎖「決議門檻觀測」。</p>
         <div id="unlocked" hidden>
           <p class="achievement">成就已取得｜證據追跡者</p>
           <article class="panel">
