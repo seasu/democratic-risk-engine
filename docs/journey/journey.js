@@ -57,7 +57,10 @@ function renderProgress() {
 function openStation(index) {
   openTask = index;
   const talking = index === archiveStations.length;
-  byId('station-title').textContent = talking ? archiveGuide.name : archiveStations[index].name;
+  const landmark = harborLandmarks[index - archiveStations.length - 1];
+  byId('station-title').textContent = landmark?.name ?? (talking ? archiveGuide.name : archiveStations[index].name);
+  byId('landmark').hidden = !landmark;
+  if (landmark) byId('landmark-story').textContent = landmark.story;
   guide.hidden = !talking;
   tasks.forEach((task, i) => { task.hidden = i !== index; });
   reward.hidden = true;

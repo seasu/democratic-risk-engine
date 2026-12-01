@@ -75,3 +75,7 @@
 ### 席位與證據操作的重用選擇
 
 - 已確認《洋流》main 仍為 `5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7`。查閱[記憶配對](https://github.com/seasu/ocean-flow/blob/5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7/src/games/memory.js)及[畫符](https://github.com/seasu/ocean-flow/blob/5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7/src/games/sigil.js)的操作模式。配對的二步選取與即時回饋適合席號及來源分類。本章使用既有 DRE 場景與原生按鈕，讓觸控及鍵盤都可完成。重新核對[團隊 IP 決策](https://github.com/seasu/ocean-flow/blob/5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7/docs/decisions/0011-ip-ownership-partnership.md)，公開重用代碼、圖像及音效仍待授權。
+
+### 手機探索的重用選擇
+
+- [《洋流》main.js 操作段](https://github.com/seasu/ocean-flow/blob/5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7/src/main.js#L211)把搖桿、鏡頭及定位分開。港灣地圖採用其單手連續移動及發現機緣的玩法模式，沿用 DRE 自有角色、位置資料與事件流程。固定俯視鏡頭可讓手機單手完成探索。沒有匯入《洋流》的角色、地圖、WebGL 模組、原始碼、音效或 GPS。
