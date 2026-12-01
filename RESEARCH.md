@@ -58,3 +58,11 @@
 | [公督盟國會桌遊](https://ccw.org.tw/news/-1610) / [公民評鑑](https://ivod.ccw.org.tw/) | 2020 集資、2021 上市活動；同一組織兼教育與國會監督 | 台灣重要合作／重用候選；未確認遊戲成就與觀測模組連動；DRE 不採人物評分 |
 | [g0v Summit 2026](https://summit.g0v.tw/2026/nan-tw/agenda/day2/) | LawTrace、開放預算等公開資料工具與韌性研究 | 優先連結及重用，不複製成熟工具 |
 結論：教育遊戲、RPG 成就、真實公民參與、民主監測以及遊戲與治理軟體的結合皆有先例。此次未找到已驗證完全符合上述學習到真實制度風控閉環的產品，但全球首創不能成立為已證實事實，DRE 自身也尚未交付完整閉環。禁止以全球第一作現階段宣傳。下一步優先驗證 World of Statecraft 實際功能／授權，評估教育教材與開放資料重用；如現有產品滿足需求優先合作或貢獻（對外聯繫須另核准）。學習成效以知識增益、來源辨識、延遲保留及新案例遷移評估，使用及分享屬次要指標，不衡量政治立場或投票改變。無新增費用。
+
+## 2026-12-01 — 《洋流》資產與第一章來源查核
+
+- 以 [《洋流》樹狀快照 5c8e40a](https://github.com/seasu/ocean-flow/tree/5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7) 為準。快照中未找到 LICENSE、COPYING 或 NOTICE。[IP 歸屬決策](https://github.com/seasu/ocean-flow/blob/5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7/docs/decisions/0011-ip-ownership-partnership.md) 記錄權利歸團隊、合作方取得非專屬授權。目前欠缺可證明 DRE 有權公開重用的角色、動畫、原始碼及各素材授權；公開可讀及共同維護帳號均不足以確認授權。
+- 優先候選為 [avatar2.js](https://github.com/seasu/ocean-flow/blob/5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7/src/avatar2.js) 的角色幾何及動畫（直接匯入 math.js，以渲染器繪製），搭配 [charlab.js](https://github.com/seasu/ocean-flow/blob/5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7/src/charlab.js) 的展示方式。展示模組另依賴 gl、math、items、i18n、原站 DOM、WebGL 與動畫迴圈；故事模組另有座標與在地文案。優先取得明示的素材與程式範圍、可公開散布及改作條件、第三方權利與歸屬標示。第一章採用探索站與札記收藏的設計模式，畫面使用 DRE 新生成的場景背景，未匯入《洋流》資產或程式。
+- 重新核對[組織法第 3、4、6、7 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0000153)及[會議規則第 5、15–18 條](https://law.cec.gov.tw/LawContent.aspx?id=GL000302)。規則第 17 條涵蓋會議紀錄更正，第 15 條涉及表決時的在場人數。第 7 條的一般出席比例包含等於二分之一，與本章虛構的嚴格過半假設有別。
+- [中選會第 621 次會議公開 PDF](https://web.cec.gov.tw/api/file/abac8f0d-253f-4245-a88e-4d39994efe04.pdf#page=1) 首頁日期為 2025-09-19，「出席委員」欄列 10 人。產品只保存計數、日期、來源位置及限制，未收錄個人姓名與議案指控。僅憑首頁不能重建個別案件的適用分母、表決當下在場與同意人數，故保留未知。來源版本、取得日與限制已寫入 [來源紀錄](docs/journey/evidence.json)。
+- 立法院官方 ID20／ID46 目錄仍可讀，均於 2026-12-01 更新。ID46 JSON 在網頁與雲端網路環境仍無法取得，連線結果不足以判斷服務狀態或資料涵蓋率。

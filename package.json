@@ -1,0 +1,12 @@
+{
+  "name": "democratic-risk-engine",
+  "private": true,
+  "scripts": {
+    "test": "node prototype/threshold.test.js && node --test tests/evidence.test.cjs && node --test tests/journey.test.cjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "playwright": "1.65.1"
+  }
+}
