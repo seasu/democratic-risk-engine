@@ -47,17 +47,16 @@ async function noOverflow(page) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 }
 
-async function capture(page, name) {
+async function capture(page, name, fullPage = true) {
   if (!process.env.DRE_SCREENSHOT_DIR) return;
   const folder = process.env.DRE_SCREENSHOT_DIR;
   await fs.mkdir(folder, { recursive: true });
-  await page.screenshot({ path: path.join(folder, name + '.png'), fullPage: true });
+  await page.screenshot({ path: path.join(folder, name + '.png'), fullPage });
 }
 
-async function answer(page, form, value) {
-  const step = page.locator('#' + form);
-  await step.locator('input[value="' + value + '"]').check();
-  await step.getByRole('button').click();
+async function activate(locator, touch) {
+  if (touch) await locator.tap();
+  else await locator.click();
 }
 
 async function goToStation(page, index, touch = false) {
@@ -129,16 +128,27 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     if (touch) await page.getByRole('button', { name: '互動', exact: true }).tap();
     else await page.getByRole('button', { name: '互動', exact: true }).click();
 
-    await page.getByRole('link', { name: '翻閱傳承之書的查證札記' }).click();
+    await page.getByRole('link', { name: '翻閱查證札記' }).click();
     assert.equal(new URL(page.url()).hash, '#book');
     await page.getByRole('button', { name: '互動', exact: true }).click();
-    await answer(page, 'trial', 'not_met');
-    assert.match(await page.locator('#trial-feedback').textContent(), /核對完/);
-    for (const seat of await page.locator('.seat').all()) await seat.click();
+    const originalRoster = page.locator('#original-seats');
+    assert.equal(await page.locator('#threshold-tool').isVisible(), false);
+    const firstSeat = originalRoster.getByRole('button', { name: '核對第 1 席' });
+    await activate(firstSeat, touch);
+    await activate(firstSeat, touch);
+    assert.match(await page.locator('#roster-status').textContent(), /已核對 1 個/);
+    for (const seat of await originalRoster.getByRole('button').all()) await activate(seat, touch);
     assert.match(await page.locator('#roster-status').textContent(), /已核對 4 個/);
-    await answer(page, 'trial', 'met');
-    assert.match(await page.locator('#trial-feedback').textContent(), /再試一次/);
-    await answer(page, 'trial', 'not_met');
+    assert.equal(await page.locator('#stamp-original').isEnabled(), false);
+    const ruler = page.locator('#threshold-ruler');
+    await activate(ruler.getByRole('button', { name: '4 人', exact: true }), touch);
+    assert.match(await page.locator('#ruler-feedback').textContent(), /標記太低/);
+    await activate(ruler.getByRole('button', { name: '6 人', exact: true }), touch);
+    assert.equal(await page.locator('#stamp-original').isEnabled(), false);
+    await activate(ruler.getByRole('button', { name: '5 人', exact: true }), touch);
+    assert.match(await page.locator('#ruler-feedback').textContent(), /四人，未達門檻/);
+    await capture(page, 'station-a-' + width, false);
+    await activate(page.locator('#stamp-original'), touch);
     await closeReward(page, '點名表');
     await page.locator('.burst').waitFor();
     assert.match(await page.locator('.item.collected').textContent(), /點名表/);
@@ -146,24 +156,44 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     assert.match(await page.locator('#progress-text').textContent(), /1 \/ 3/);
     await page.reload();
     assert.match(await page.locator('#progress-text').textContent(), /1 \/ 3/);
+    assert.equal(await page.locator('[data-note="0"]').isVisible(), true);
+    assert.equal(await page.locator('[data-note="1"]').isVisible(), false);
 
     await goToStation(page, 1, touch);
     await page.getByRole('button', { name: '互動', exact: true }).click();
-    await answer(page, 'revision', 'correct');
-    assert.match(await page.locator('#revision-feedback').textContent(), /先比對簽認版/);
-    await page.getByLabel('採用簽認版').check();
-    assert.match(await page.locator('#comparison').textContent(), /4 人，未達門檻.*5 人，已達門檻/);
-    await answer(page, 'revision', 'legal');
-    assert.match(await page.locator('#revision-feedback').textContent(), /再試一次/);
-    await answer(page, 'revision', 'correct');
+    const correctSeat = page.getByRole('button', { name: '放到第 7 席' });
+    await activate(correctSeat, touch);
+    assert.match(await page.locator('#comparison').textContent(), /先拿起/);
+    await activate(page.locator('#signed-slip'), touch);
+    await activate(page.getByRole('button', { name: '放到第 8 席' }), touch);
+    assert.match(await page.locator('#comparison').textContent(), /席號不相符/);
+    assert.equal(await page.locator('#stamp-revision').isEnabled(), false);
+    await activate(correctSeat, touch);
+    assert.equal(await correctSeat.getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('#original-count').textContent(), '4 人');
+    assert.equal(await page.locator('#revision-count').textContent(), '5 人');
+    await capture(page, 'station-b-' + width, false);
+    await activate(page.locator('#stamp-revision'), touch);
     await closeReward(page, '簽認版');
 
     await goToStation(page, 2, touch);
     await page.getByRole('button', { name: '互動', exact: true }).click();
     assert.equal(await page.locator('#incoming').isVisible(), false);
-    await page.getByRole('button', { name: '接收訊號' }).click();
+    await activate(page.getByRole('button', { name: '接收訊號' }), touch);
     await page.locator('#incoming').waitFor();
-    await answer(page, 'transfer', 'unknown');
+    const originalSources = page.locator('[data-file="verified"]');
+    await activate(page.locator('[data-source="rumor"]'), touch);
+    await activate(originalSources, touch);
+    assert.match(await page.locator('#filing-feedback').textContent(), /無法證明本案/);
+    assert.equal(await page.locator('#file-case').isEnabled(), false);
+    await activate(page.locator('[data-file="rumor"]'), touch);
+    assert.equal(await page.locator('#file-case').isEnabled(), false);
+    await activate(page.locator('[data-source="old-rule"]'), touch);
+    await activate(page.locator('[data-file="old-rule"]'), touch);
+    assert.equal(await originalSources.locator('span').textContent(), '空');
+    assert.match(await page.locator('#filing-feedback').textContent(), /規則、適用分母與原始出席紀錄/);
+    await capture(page, 'station-c-' + width, false);
+    await activate(page.locator('#file-case'), touch);
     await page.getByText('境界突破', { exact: true }).waitFor();
     assert.equal(await page.locator('#cultivation-score').textContent(), '3 / 3');
     await closeReward(page, '查證章');
@@ -172,6 +202,10 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     await page.reload();
     assert.match(await page.locator('#progress-text').textContent(), /3 \/ 3/);
     assert.equal(await page.locator('.item.collected').count(), 3);
+    assert.equal(await page.locator('#field-notes details:visible').count(), 3);
+    await page.locator('[data-note="1"] summary').click();
+    await page.getByRole('link', { name: '閱讀真實會議紀錄更正規則' }).click();
+    assert.equal(new URL(page.url()).hash, '#cec-meeting-rules-corrections');
     await page.getByRole('link', { name: '開啟證據與限制' }).click();
     assert.equal(new URL(page.url()).hash, '#evidence');
     await page.getByText('分享第一章', { exact: true }).click();
@@ -183,6 +217,7 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     await page.getByRole('button', { name: '重新探索' }).click();
     assert.match(await page.locator('#progress-text').textContent(), /0 \/ 3/);
     assert.equal(await page.locator('#unlocked').isVisible(), true);
+    assert.equal(await page.locator('#field-notes details:visible').count(), 3);
     await page.reload();
     assert.match(await page.locator('#progress-text').textContent(), /3 \/ 3/);
     assert.deepEqual(errors, []);
@@ -218,6 +253,11 @@ test('keyboard movement and map fallback work with storage and evidence unavaila
   await page.keyboard.press('Escape');
   await page.locator('#station-dialog').waitFor({ state: 'hidden' });
   await page.waitForFunction(() => document.activeElement.id === 'scene');
+  await page.keyboard.press('E');
+  for (const seat of await page.locator('#original-seats button').all()) await seat.press('Enter');
+  await page.getByRole('button', { name: '5 人', exact: true }).press('Enter');
+  await page.locator('#stamp-original').press('Enter');
+  await page.getByRole('heading', { name: '線索入袋｜點名表' }).waitFor();
   assert.match(await page.locator('#save-status').textContent(), /無法使用瀏覽器儲存/);
   await page.getByText('暫時無法讀取來源紀錄', { exact: false }).waitFor();
   assert.match(await page.getByRole('link', { name: '全國法規資料庫' }).getAttribute('href'), /law\.moj\.gov\.tw/);

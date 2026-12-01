@@ -71,3 +71,7 @@
 
 - 比對同一快照的 [src/main.js](https://github.com/seasu/ocean-flow/blob/5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7/src/main.js)、[src/world.js](https://github.com/seasu/ocean-flow/blob/5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7/src/world.js) 與 [src/ascend.js](https://github.com/seasu/ocean-flow/blob/5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7/src/ascend.js)。玩法優先借鏡接近觸發、收藏與突破演出。原地圖依賴 gl.js 與 math.js，主場景還接上地理定位及其他模組。原突破演出另依賴角色、WebGL、音效、多語及境界圖示。
 - 後續直接重用前，需權利人確認阿流、阿汐角色設定及幾何、avatar2.js、math.js、gl.js、realmicon.js、ascend.js 與任何擬散布音效、圖示的公開散布及改作範圍。DRE 目前使用獨立 2D 圖像與動畫驗證互動流程，未匯入上述程式或素材。待辦與體驗驗收留在 [Issue #2](https://github.com/seasu/democratic-risk-engine/issues/2)。
+
+### 席位與證據操作的重用選擇
+
+- 已確認《洋流》main 仍為 `5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7`。查閱[記憶配對](https://github.com/seasu/ocean-flow/blob/5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7/src/games/memory.js)及[畫符](https://github.com/seasu/ocean-flow/blob/5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7/src/games/sigil.js)的操作模式。配對的二步選取與即時回饋適合席號及來源分類。本章使用既有 DRE 場景與原生按鈕，讓觸控及鍵盤都可完成。重新核對[團隊 IP 決策](https://github.com/seasu/ocean-flow/blob/5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7/docs/decisions/0011-ip-ownership-partnership.md)，公開重用代碼、圖像及音效仍待授權。
