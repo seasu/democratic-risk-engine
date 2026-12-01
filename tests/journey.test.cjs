@@ -264,6 +264,9 @@ test('keyboard movement and map fallback work with storage and evidence unavaila
   await page.getByRole('heading', { name: '線索入袋｜點名表' }).waitFor();
   assert.match(await page.locator('#save-status').textContent(), /無法使用瀏覽器儲存/);
   await page.getByRole('button', { name: '回到檔案室' }).press('Enter');
+  // The close handler restores scene focus when it adds the reward effect.
+  await page.locator('.burst').waitFor();
+  await page.waitForFunction(() => document.activeElement.id === 'scene');
   await page.locator('[data-note="0"] summary').press('Enter');
   const fallback = page.getByRole('link', { name: '對照真實會議法規' });
   assert.equal(await fallback.getAttribute('href'), '#evidence');
