@@ -85,10 +85,24 @@ function harborMesh({ coast, roads, buildings, stops, entrance, size, stationCou
 }
 
 function oceanMesh(r, coast) {
+  function waterAxis(start, end, axis) {
+    const shoreline = coast.map(point => point[axis] / unit);
+    const near = Math.floor(Math.min(...shoreline) / 8) * 8 - 8;
+    const far = Math.ceil(Math.max(...shoreline) / 8) * 8 + 8;
+    const positions = [];
+    for (let point = start; point <= end; point += point >= near && point < far ? 2 : 8) {
+      positions.push(point);
+    }
+    return positions;
+  }
+
+  // Keep the original wave resolution at the shore and use larger tiles out at sea.
+  const xs = waterAxis(-64, 112, 0), zs = waterAxis(-64, 96, 1);
   const data = [];
-  for (let z = -64; z < 96; z += 2) {
-    for (let x = -64; x < 112; x += 2) {
-      for (const [px, pz] of [[x, z], [x, z + 2], [x + 2, z + 2], [x, z], [x + 2, z + 2], [x + 2, z]]) {
+  for (let row = 1; row < zs.length; row++) {
+    for (let col = 1; col < xs.length; col++) {
+      const x = xs[col - 1], z = zs[row - 1], nextX = xs[col], nextZ = zs[row];
+      for (const [px, pz] of [[x, z], [x, nextZ], [nextX, nextZ], [x, z], [nextX, nextZ], [nextX, z]]) {
         data.push(px, pz, inPolygon(px * unit, pz * unit, coast) ? 0.2 : 5);
       }
     }
@@ -104,7 +118,8 @@ const env = {
 };
 
 export function createHarborView(canvas, layout) {
-  const renderer = new Renderer(canvas);
+  // Full-window scenes can otherwise exceed eight million pixels on a HiDPI desktop.
+  const renderer = new Renderer(canvas, { maxPixels: 1_500_000, antialias: false });
   const terrain = renderer.mesh(harborMesh(layout));
   const water = oceanMesh(renderer, layout.coast);
   const identity = M.ident();
@@ -113,11 +128,12 @@ export function createHarborView(canvas, layout) {
   const beasts = layout.stops.map(stop => stop.beast ? renderer.mesh(beastMesh(stop.beast)) : null);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let matrix, view, aspect;
-  let last = null, moving = false;
+  let last = null;
 
-  function render(pointer, progress, seconds = .016, snap = false) {
-    aspect = renderer.resize();
-    if (!Number.isFinite(aspect) || aspect <= 0) return;
+  function render(pointer, progress, width, height, seconds, snap) {
+    if (!width || !height) return false;
+    renderer.resize(width, height);
+    aspect = width / height;
     const time = motion.matches ? 0 : performance.now() / 1000;
     const x = pointer.x / unit, z = pointer.y / unit;
     if (!last || snap) {
@@ -127,11 +143,15 @@ export function createHarborView(canvas, layout) {
     }
     const dx = last ? (pointer.x - last.x) / unit : 0;
     const dz = last ? (pointer.y - last.y) / unit : 0;
-    moving = Math.hypot(dx, dz) > .001;
+    const moving = !snap && Math.hypot(dx, dz) > .001;
     if (moving) walkingPose(pose, dx, dz, Math.hypot(dx, dz) / seconds, seconds);
     else pose.move = 0;
     last = { ...pointer };
-    view = followCamera(camera, x, z, aspect, motion.matches || snap ? 1 : seconds);
+    if (motion.matches || Math.hypot(x - camera.tx, z - camera.tz) < .01) {
+      camera.tx = x;
+      camera.tz = z;
+    }
+    view = followCamera(camera, x, z, aspect, seconds);
     const { eye, target, fov } = view;
     matrix = M.mul(M.persp(fov, aspect, .1, 130), M.lookAt(eye, target, [0, 1, 0]));
     renderer.begin(matrix, eye, { ...env, time, horizon: Math.tan(camera.pitch) / Math.tan(fov / 2) });
@@ -159,6 +179,7 @@ export function createHarborView(canvas, layout) {
     drawAvatar2(renderer, liuPal(look), x, 0, z, pose.yaw,
       { t: time, phase: pose.phase, move: motion.matches ? 0 : pose.move }, 0, look);
     renderer.drawWater(water, { ...env, time });
+    return !motion.matches && (moving || camera.tx !== x || camera.tz !== z);
   }
 
   return {

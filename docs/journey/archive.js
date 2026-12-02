@@ -18,12 +18,12 @@ function createArchive({ scene, onInteract }) {
   let active3D = false;
   let drag = null;
   let dragged = false;
-  let moveSeconds = .016;
   const walker = scene.querySelector('#walker');
   const spots = Array.from(scene.querySelectorAll('[data-station]'));
   const guideSpot = scene.querySelector('#guide-spot');
   const landmarkSpots = Array.from(scene.querySelectorAll('[data-landmark]'));
   const markers = [...spots, guideSpot, ...landmarkSpots];
+  const markerMargins = new Map();
   const stops = [...archiveStations, archiveGuide, ...harborLandmarks];
   const joystick = scene.querySelector('#joystick');
   joystick.classList.toggle('touch-input', navigator.maxTouchPoints > 0);
@@ -35,6 +35,7 @@ function createArchive({ scene, onInteract }) {
   const pointer = { ...harborEntrance };
   const camera = { x: 0, y: 0 };
   const keys = new Map();
+  const pendingDirections = new Set();
   const visited = new Set();
   const vectors = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   const keyDirections = {
@@ -48,44 +49,45 @@ function createArchive({ scene, onInteract }) {
   let progress = 0;
   let latched = -1;
   let steering = null;
+  let cameraDirty = false;
+  let cameraSettling = false;
 
   world.style.width = harborSize.width + 'px';
   world.style.height = harborSize.height + 'px';
+  markerLayer.style.width = world.style.width;
+  markerLayer.style.height = world.style.height;
 
   function place(element, { x, y }) {
     element.style.left = x / harborSize.width * 100 + '%';
     element.style.top = y / harborSize.height * 100 + '%';
   }
 
-  function moveCamera() {
-    const width = scene.clientWidth;
-    const height = scene.clientHeight;
-    const edgeX = harborSize.width - width, edgeY = harborSize.height - height;
-    camera.x = edgeX < 0 ? edgeX / 2 : Math.min(edgeX, Math.max(0, pointer.x - width / 2));
-    camera.y = edgeY < 0 ? edgeY / 2 : Math.min(edgeY, Math.max(0, pointer.y - height / 2));
-    world.style.transform = 'translate(' + -camera.x + 'px, ' + -camera.y + 'px)';
-    markerLayer.style.width = (active3D ? width : harborSize.width) + 'px';
-    markerLayer.style.height = (active3D ? height : harborSize.height) + 'px';
-    markerLayer.style.transform = active3D ? 'none' : world.style.transform;
-    for (const [index, marker] of markers.entries()) {
-      const stop = stops[index];
-      if (active3D) {
+  function moveCamera(width, height) {
+    if (active3D) {
+      for (const [index, marker] of markers.entries()) {
+        const stop = stops[index];
         const point = view.project(stop, stop.beast ? 3 : index === archiveStations.length ? 2.6 : 2.2);
         const visible = point && point[0] > .035 && point[0] < .965 && point[1] > .06 && point[1] < .91;
         marker.style.visibility = visible ? '' : 'hidden';
         if (visible) {
-          const margin = marker.offsetWidth / 2 + 8;
-          marker.style.left = Math.min(width - margin, Math.max(margin, point[0] * width)) + 'px';
-          marker.style.top = point[1] * 100 + '%';
+          const margin = markerMargins.get(marker) ?? 8;
+          const x = Math.min(width - margin, Math.max(margin, point[0] * width));
+          marker.style.transform = 'translate(' + x + 'px, ' + point[1] * height + 'px) translate(-50%, -50%)';
         }
         marker.tabIndex = visible && isAvailable(index) ? 0 : -1;
-      } else {
-        place(marker, { x: stop.x, y: stop.y - 49 });
-        marker.style.visibility = '';
-        const visible = stop.x > camera.x + 42 && stop.x < camera.x + width - 42 &&
-          stop.y - 49 > camera.y + 22 && stop.y - 49 < camera.y + height - 22;
-        marker.tabIndex = visible && isAvailable(index) ? 0 : -1;
       }
+      return;
+    }
+    const edgeX = harborSize.width - width, edgeY = harborSize.height - height;
+    camera.x = edgeX < 0 ? edgeX / 2 : Math.min(edgeX, Math.max(0, pointer.x - width / 2));
+    camera.y = edgeY < 0 ? edgeY / 2 : Math.min(edgeY, Math.max(0, pointer.y - height / 2));
+    world.style.transform = 'translate(' + -camera.x + 'px, ' + -camera.y + 'px)';
+    markerLayer.style.transform = world.style.transform;
+    for (const [index, marker] of markers.entries()) {
+      const stop = stops[index];
+      const visible = stop.x > camera.x + 42 && stop.x < camera.x + width - 42 &&
+        stop.y - 49 > camera.y + 22 && stop.y - 49 < camera.y + height - 22;
+      marker.tabIndex = visible && isAvailable(index) ? 0 : -1;
     }
   }
 
@@ -102,33 +104,37 @@ function createArchive({ scene, onInteract }) {
     return stops.findIndex((_, index) => isAvailable(index) && distanceTo(index) < eventRadius);
   }
 
-  function reposition() {
+  function reposition(seconds = .016, snap = false) {
+    const width = scene.clientWidth, height = scene.clientHeight;
+    cameraSettling = active3D && view.render(pointer, progress, width, height, seconds, snap);
     place(walker, pointer);
     place(minimapPlayer, pointer);
-    if (active3D) view.render(pointer, progress, moveSeconds);
-    moveCamera();
+    moveCamera(width, height);
     const name = pointer.x > 745 ? '海岬步道' : pointer.y < 300 ? '石階廣場'
       : pointer.x < 360 ? '檔案街' : '潮汐碼頭';
     if (locationName.textContent !== name) locationName.textContent = name;
   }
 
   function move(x, y) {
-    pointer.x = Math.min(harborBounds.right, Math.max(harborBounds.left, x));
-    pointer.y = Math.min(harborBounds.bottom, Math.max(harborBounds.top, y));
-    reposition();
+    const nextX = Math.min(harborBounds.right, Math.max(harborBounds.left, x));
+    const nextY = Math.min(harborBounds.bottom, Math.max(harborBounds.top, y));
+    const moved = nextX !== pointer.x || nextY !== pointer.y;
+    pointer.x = nextX;
+    pointer.y = nextY;
+    return moved;
   }
 
   function update(now) {
     frame = 0;
-    const seconds = previous ? Math.min((now - previous) / 1000, 0.042) : 0.016;
+    const seconds = previous ? Math.min((now - previous) / 1000, .064) : .016;
     previous = now;
-    moveSeconds = seconds;
     let dx = steering?.x ?? 0;
     let dy = steering?.y ?? 0;
-    for (const direction of new Set(keys.values())) {
+    for (const direction of new Set([...keys.values(), ...pendingDirections])) {
       dx += vectors[direction][0];
       dy += vectors[direction][1];
     }
+    pendingDirections.clear();
     if (active3D && !target) [dx, dy] = view.direction(dx, dy);
     if (target) {
       dx = target.x - pointer.x;
@@ -136,11 +142,14 @@ function createArchive({ scene, onInteract }) {
     }
     const distance = Math.hypot(dx, dy);
     const speed = 248 * seconds;
+    let moved = false;
     if (distance > 0) {
       const step = target ? Math.min(distance, speed) : speed * Math.min(1, distance);
-      walker.classList.toggle('left', dx < -0.1);
-      move(pointer.x + dx / distance * step, pointer.y + dy / distance * step);
+      moved = move(pointer.x + dx / distance * step, pointer.y + dy / distance * step);
+      if (moved) walker.classList.toggle('left', dx < -0.1);
     }
+    if (moved || cameraDirty || cameraSettling) reposition(seconds);
+    cameraDirty = false;
     if (latched >= 0 && distanceTo(latched) > eventRadius + 9) latched = -1;
     if (target && distance <= speed) {
       const arrived = target.event;
@@ -156,8 +165,8 @@ function createArchive({ scene, onInteract }) {
       openEvent(event);
       return;
     }
-    walker.classList.toggle('walking', Boolean(target || keys.size || steering) && distance > 0);
-    if (target || keys.size || steering) queue();
+    walker.classList.toggle('walking', moved && Boolean(target || keys.size || steering));
+    if (target || keys.size || steering || cameraSettling) queue();
     else previous = 0;
   }
 
@@ -177,6 +186,7 @@ function createArchive({ scene, onInteract }) {
 
   function resetInputs() {
     keys.clear();
+    pendingDirections.clear();
     steering = null;
     joystick.style.removeProperty('--stick-x');
     joystick.style.removeProperty('--stick-y');
@@ -188,6 +198,8 @@ function createArchive({ scene, onInteract }) {
     resetInputs();
     drag = null;
     target = null;
+    cameraDirty = false;
+    cameraSettling = false;
     previous = 0;
     cancelAnimationFrame(frame);
     frame = 0;
@@ -277,7 +289,8 @@ function createArchive({ scene, onInteract }) {
       view.turn(dx, dy);
       drag.x = event.clientX;
       drag.y = event.clientY;
-      reposition();
+      cameraDirty = true;
+      queue();
     }
   });
   for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
@@ -321,7 +334,7 @@ function createArchive({ scene, onInteract }) {
     const direction = keyDirections[key];
     if (event.defaultPrevented || event.isComposing || event.altKey || event.metaKey || event.ctrlKey ||
         game.hidden || gameMenu.open || document.querySelector('dialog[open]')) return;
-    const startingMovement = event.target === document.body && direction && key.length === 1 &&
+    const startingMovement = event.target === document.body && direction &&
       ['', '#main', '#trail'].includes(location.hash);
     if (!game.contains(event.target) && !startingMovement) return;
     if (key === 'e' && !event.repeat) {
@@ -333,9 +346,11 @@ function createArchive({ scene, onInteract }) {
     }
     if (!direction) return;
     event.preventDefault();
+    if (event.repeat) return;
     if (startingMovement) scene.focus({ preventScroll: true });
     target = null;
     keys.set(event.code || key, direction);
+    pendingDirections.add(direction);
     queue();
   });
   document.addEventListener('keyup', event => keys.delete(event.code || event.key.toLowerCase()));
@@ -346,7 +361,14 @@ function createArchive({ scene, onInteract }) {
   gameMenu.addEventListener('toggle', () => {
     if (gameMenu.open) stop();
   });
-  new ResizeObserver(reposition).observe(scene);
+  const viewportObserver = new ResizeObserver(entries => {
+    for (const { target, borderBoxSize } of entries) {
+      if (target !== scene) markerMargins.set(target, (borderBoxSize?.[0]?.inlineSize ?? target.offsetWidth) / 2 + 8);
+    }
+    reposition();
+  });
+  viewportObserver.observe(scene);
+  for (const marker of markers) viewportObserver.observe(marker, { box: 'border-box' });
 
   // A WebGL context is optional; the same events and map remain playable in 2D.
   function display3D(enabled) {
@@ -357,8 +379,21 @@ function createArchive({ scene, onInteract }) {
     world.hidden = enabled;
     viewToggle.setAttribute('aria-pressed', String(!enabled));
     viewToggle.textContent = enabled ? '切換 2D 地圖' : '切換 3D 地圖';
-    if (enabled) view.render(pointer, progress, .016, true);
-    reposition();
+    markerLayer.style.width = enabled ? '100%' : world.style.width;
+    markerLayer.style.height = enabled ? '100%' : world.style.height;
+    markerLayer.style.transform = '';
+    for (const [index, marker] of markers.entries()) {
+      marker.style.transform = '';
+      marker.style.visibility = '';
+      if (enabled) {
+        marker.style.left = '0';
+        marker.style.top = '0';
+      } else {
+        const { x, y } = stops[index];
+        place(marker, { x, y: y - 49 });
+      }
+    }
+    reposition(.016, true);
   }
 
   viewToggle.addEventListener('click', () => display3D(!active3D));
@@ -392,6 +427,7 @@ function createArchive({ scene, onInteract }) {
       latched = -1;
       visited.clear();
       move(harborEntrance.x, harborEntrance.y);
+      reposition(.016, true);
     },
     setProgress(value) {
       progress = value;
