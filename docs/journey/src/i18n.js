@@ -479,7 +479,7 @@ export const DIRS = { zh: ['北方', '東北方', '東方', '東南方', '南方
 
 // index.html 上 data-i18n 的元素換成目前語言；加上語言切換按鈕
 export function applyStatic() {
-  document.title = t('title');
+  document.title = '民主修煉之旅｜Civic Journey';
   for (const el of document.querySelectorAll('[data-i18n]')) el.innerHTML = t(el.dataset.i18n);
   for (const el of document.querySelectorAll('[data-i18n-label]')) el.setAttribute('aria-label', t(el.dataset.i18nLabel));
   for (const box of document.querySelectorAll('.langs')) {

@@ -222,7 +222,7 @@ test('no WebGL, storage or evidence service still permits keyboard learning', as
     HTMLCanvasElement.prototype.getContext = () => null;
   });
   await page.goto(url + 'journey/');
-  await activate(page.getByRole('link', { name: /簡易模式|無障礙/ }).first(), false);
+  await page.waitForURL('**/journey/lesson.html');
   await activate(lessonButton(page, 0), false);
   await solve(page, 0, false);
   assert.equal(await lessonButton(page, 1).isEnabled(), true);
@@ -230,3 +230,38 @@ test('no WebGL, storage or evidence service still permits keyboard learning', as
   await page.getByText('暫時無法讀取來源紀錄', { exact: false }).waitFor();
   assert.match(await page.getByRole('link', { name: '全國法規資料庫' }).getAttribute('href'), /law\.moj\.gov\.tw/);
 });
+
+for (const touch of [true, false]) {
+  test('Ocean Flow island encounters complete both chapters via ' + (touch ? 'touch' : 'keyboard'), async t => {
+    const viewport = touch ? { width: 390, height: 844 } : { width: 1440, height: 900 };
+    const page = await browser.newPage({ viewport, hasTouch: touch, reducedMotion: 'reduce' });
+    t.after(() => page.close());
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('**/observatory/**', route => route.abort());
+    await page.goto(url + 'journey/');
+    await activate(page.locator('#title .start'), touch);
+    for (let line = 0; line < 2; line++) {
+      await page.locator('#dialog.show').waitFor();
+      if (touch) await page.touchscreen.tap(viewport.width / 2, viewport.height / 2);
+      else await page.keyboard.press('Enter');
+    }
+    await page.locator('#hud.play').waitFor();
+    for (let index = 0; index < stations.length; index++) {
+      await activate(page.locator('#mapBtn'), touch);
+      await activate(page.locator('#bigmap .navgo'), touch);
+      const action = page.locator('#act.show button');
+      await action.waitFor();
+      assert.match(await page.locator('#act p').textContent(), new RegExp(stations[index]));
+      await activate(action, touch);
+      await solve(page.frameLocator('#dre-lesson-frame'), index, touch);
+      await page.locator('#dre-lesson-frame').waitFor({ state: 'detached' });
+      assert.equal(await page.evaluate(() => localStorage.getItem('dre.civic-journey.harbor.v2')), String(index + 1));
+      if (index === 2 || index === 5) await capture(page, 'chapter-breakthrough-' + index + '-' + viewport.width, false);
+    }
+    await page.goto(url + 'journey/lesson.html#book');
+    assert.equal(await page.locator('#unlocked').isVisible(), true);
+    assert.equal(await page.locator('#second-achievement').isVisible(), true);
+    assert.deepEqual(errors, []);
+  });
+}

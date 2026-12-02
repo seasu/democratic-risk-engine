@@ -350,45 +350,34 @@ stampEl.addEventListener('click', e => {
 // ---------- 成就：完成過的階段用 icon 排成格子，點一下重播當時的過關動畫 ----------
 // 達成過就記在這台裝置（重新整理也還在）；跳階測試時依目前進度補記
 const ACH = [
-  ...['elephant', 'tiger', 'leopard', 'lion'].map(id => ({ id: 'g:' + id, img: [id], live: () => NODES.find(n => n.id === id).awake, play: () => replayVictory(NODES.find(n => n.id === id)), name: () => t('achGate', { beast: t('beast_' + id) }), hint: () => t('achHintGate', { name: NODES.find(n => n.id === id).name }) })),
-  { id: 'four', img: ['elephant', 'tiger', 'leopard', 'lion'], live: stage1Done, play: () => roar(t('resSub')), name: () => t('resonance'), hint: () => t('achHintFour') },
-  // 第二階：七隻守門街貓，各自淨化就各算一個成就
-  ...TALES.map(s => ({ id: 't:' + s.id, img: ['cat-' + s.id], live: () => visited.has(s.id), play: () => replayVictory({ id: s.id, name: s.name }), name: () => t('achGate', { beast: t('beast_' + s.id) }), hint: () => t('achHintCat', { name: s.name }) })),
-  { id: 'tales', book: true, live: () => stage1Done() && TALES.every(s => visited.has(s.id)), play: () => roar(t('talesAllSub'), { kind: 'tales', title: t('talesAllTitle'), book: t('taipeiBook'), lamps: TALES.map(x => x.name) }), name: () => t('talesAllTitle'), hint: () => t('achHintTales') },
-  { id: 'flows', img: ['dragon', 'turtle', 'bear'], live: () => S2.every(n => n.awake), play: () => roar(t('flowsSub'), { kind: 'flows', title: t('flowsUnite'), beasts: S2.map(n => n.id) }), name: () => t('flowsUnite'), hint: () => t('achHintFlows') },
-  { id: 'boss', img: ['boss'], live: () => G.bossDone, play: () => replayVictory({ id: 'boss', boss: true, name: t('beast_boss') }), name: () => t('achBoss'), hint: () => t('achHintBoss') },
+  { id: 'evidence-tracker', img: ['elephant'], live: () => learned >= 3,
+    play: () => replayVictory(learningNodes[2]), name: () => '證據追跡者', hint: () => '完成《失落的一席》' },
+  { id: 'harbor-editor', img: ['lion'], live: () => learned >= 6,
+    play: () => replayVictory(learningNodes[5]), name: () => '港灣校訂員', hint: () => '完成《錯時的公告》' }
 ];
 let achGot = new Set();
 try { achGot = new Set(JSON.parse(localStorage.getItem('dre-of-ach') || '[]')); } catch { }
 function syncAch() {
   let add = false;
-  for (const a of ACH) if (G.geo && !achGot.has(a.id) && G.state !== 'title' && a.live()) { achGot.add(a.id); add = true; }
+  for (const a of ACH) if (!achGot.has(a.id) && G.state !== 'title' && a.live()) { achGot.add(a.id); add = true; }
   // 修行境界：到過的境界都記下來（只在現世修行）
-  if (G.geo && G.state !== 'title') for (let i = 0; i <= G.realm; i++) if (!achGot.has('realm:' + i)) { achGot.add('realm:' + i); add = true; }
+  if (G.state !== 'title') for (let i = 0; i <= G.realm; i++) if (!achGot.has('realm:' + i)) { achGot.add('realm:' + i); add = true; }
   if (add) try { localStorage.setItem('dre-of-ach', JSON.stringify([...achGot])); } catch { }
   $('#realmN').textContent = `${REALMS.filter((_, i) => achGot.has('realm:' + i)).length}/${REALMS.length}`;
   $('#achN').textContent = `${ACH.filter(a => achGot.has(a.id)).length}/${ACH.length}`;
   $('#stampN').textContent = `${Object.keys(stamps).filter(k => STAMP_TXT[k]).length}/${Object.keys(STAMP_TXT).length}`;
 }
 const achEl = $('#ach'), BOOK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h11"/><path d="M9 7v6"/></svg>';
-// 成就依世界觀八章分區：章節圖當分隔；序章放已開放的成就，後面的章節先放灰色 icon（尚未開放）
-const CH_GLYPH = [, '<path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/>', '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
-  '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>', '<path d="M12 21v-8M12 13c-4 0-7-3-7-7 4 0 7 3 7 7zM12 13c4 0 7-3 7-7-4 0-7 3-7 7z"/>',
-  '<path d="M12 12a2 2 0 1 0 2 2 4 4 0 0 0-4-4 6 6 0 0 0-6 6M12 12a6 6 0 0 1 6 6"/><circle cx="12" cy="12" r="9"/>', '<path d="M12 20v-7M12 13c0-3 2-5 5-5 0 3-2 5-5 5zM12 15c0-3-2-5-5-5 0 3 2 5 5 5z"/>',
-  '<path d="M6 9a3 3 0 1 0 0 6c3 0 9-6 12-6a3 3 0 1 1 0 6c-3 0-9-6-12-6z"/>'];
-const CH_COL = ['#ffcf5a', '#7fe8ff', '#ffd27a', '#c9a8ff', '#9ef0a8', '#5fd3e6', '#ffb3c7', '#ffffff'];
 function renderAch() {
   syncAch();
-  const L = lang === 'en' ? 1 : lang === 'ja' ? 2 : 0, BIMG = { city: 'dragon', sea: 'turtle', peak: 'bear' };
-  $('#achSub').textContent = G.geo ? t('achSub', { n: ACH.filter(a => achGot.has(a.id)).length, m: ACH.length }) : t('spiritNoRec');
-  const head = (i, open) => `<li class="chd${open ? '' : ' shut'}" style="--c:${CH_COL[i]}"><img src="img/lore/ch${i}.jpg" alt=""><span><small>${CH[i].no[L]}</small><b>${CH[i].name[L]}</b></span><em>${open ? `${ACH.filter(a => achGot.has(a.id)).length}/${ACH.length}` : t('achSoon')}</em></li>`;
+  const BIMG = { city: 'dragon', sea: 'turtle', peak: 'bear' };
+  $('#achSub').textContent = '虛構港灣・查證成就';
   const tile = (a, i) => {
     const on = achGot.has(a.id);
     const icon = a.book ? `<span class="ic book">${BOOK_SVG}</span>` : `<span class="ic n${a.img.length}">${a.img.map(k => `<img src="img/beasts/${BIMG[k] || k}.png" alt="">`).join('')}</span>`;
     return `<li><button class="${on ? 'on' : 'lock'}" data-i="${i}">${icon}<b>${a.name()}</b><small>${on ? t('achReplay') : a.hint()}</small></button></li>`;
   };
-  const ghost = i => `<li class="ghosts">${[0, 1, 2, 3].map(() => `<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${CH_GLYPH[i]}</svg></span>`).join('')}</li>`;
-  $('#achList').innerHTML = head(0, true) + ACH.map(tile).join('') + [1, 2, 3, 4, 5, 6, 7].map(i => head(i, false) + ghost(i)).join('');
+  $('#achList').innerHTML = ACH.map(tile).join('');
 }
 $('#achBtn').addEventListener('click', () => { renderAch(); achEl.hidden = false; });
 // 修行境界：自己一頁，五個境界的圖示，到過就亮起來，點一下重播突破動畫；最後的歸流境佔整行
@@ -396,7 +385,7 @@ const realmEl = $('#realmAch');
 function renderRealms() {
   syncAch();
   const n = REALMS.filter((_, i) => achGot.has('realm:' + i)).length;
-  $('#realmSub').textContent = G.geo ? t('achSub', { n, m: REALMS.length }) : t('spiritNoRec');
+  $('#realmSub').textContent = t('achSub', { n, m: REALMS.length });
   $('#realmList').innerHTML = REALMS.map((name, i) => { const on = achGot.has('realm:' + i); return `<li><button class="${on ? 'on' : 'lock'}" data-r="${i}"><span class="ic realm" style="--c:${REALM_COL[i]}">${realmVox(i)}</span><b>${name}</b><small>${on ? t('achReplay') : i ? t('realmNeedGeo', { n: NEED[i - 1] }) : t('realmStartHint')}</small></button></li>`; }).join('');
 }
 $('#realmAchBtn').addEventListener('click', () => { renderRealms(); realmEl.hidden = false; });
@@ -451,84 +440,42 @@ function grantItem(key) {
   hudKey = '';
   return it;
 }
-const itemOwned = it => G.geo ? itemsGot.has(it.id) : itemsRun.has(it.id);
-function syncItems() { $('#itemsN').textContent = `${ITEMS.filter(itemOwned).length}/${ITEMS.length}`; }
+const noteNames = ['點名表', '簽認版', '查證章', '公告時間線', '範圍核對表', '更正公報'];
+const studyItems = ['brush', 'bracer', 'lens', 'phones', 'goggles', 'paddle'].map((id, i) => {
+  const original = ITEMS.find(item => item.id === id);
+  return { ...original, index: i, name: [noteNames[i]], story: [learningNodes[i].info] };
+});
+const itemOwned = it => it.index < learned;
+function syncItems() { $('#itemsN').textContent = learned + '/' + studyItems.length; }
 const placeName = it => (REAL.find(r => r.id === it.spot) || TALES.find(r => r.id === it.spot))?.name || '';
 // 收藏頁：跟成就一樣，小 icon 排成格子，依階段分區，還沒拿到的是灰色
 const itemsEl = $('#items'), itemPg = $('#itemPage');
 const STAGE_GLYPH = ['<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>', '<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>', '<path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h11"/>'];
 const STAGE_COL = ['#c9a8ff', '#ffcf5a', '#7fe8ff'];
 function renderItems() {
-  const n = ITEMS.filter(itemOwned).length;
-  $('#itemsSub').textContent = G.geo ? t('itemsSub', { n, m: ITEMS.length }) : t('spiritNoRec');
-  const head = st => { const list = ITEMS.filter(x => x.stage === st); return `<li class="chd" style="--c:${STAGE_COL[st]}"><i class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${STAGE_GLYPH[st]}</svg></i><span><b>${t('itemStage' + st)}</b></span><em>${list.filter(itemOwned).length}/${list.length}</em></li>`; };
-  const tile = it => { const on = itemOwned(it), used = it.type === 'token' && tokenUsed(); return `<li${it.type === 'token' ? ' class="wide"' : ''}><button class="${on ? 'on' : 'lock'}${used ? ' used' : ''}" data-id="${it.id}"><span class="ic item">${itemSVG(it)}${used ? `<i class="usedmk">${t('tokenUsedMk')}</i>` : ''}</span><b>${on ? it.name[LI] : '？？？'}</b><small>${!on ? (it.type === 'token' ? t('tokenHint') : t('itemHint', { place: placeName(it) })) : used ? t('tokenUsedAt', { time: tokenUsed() }) : it.type === 'token' ? t('tokenOpen') : t('type_' + it.type) + '・' + t('itemOpen')}</small></button></li>`; };
-  $('#itemList').innerHTML = [1, 2, 0].map(st => head(st) + ITEMS.filter(x => x.stage === st).map(tile).join('')).join('');
+  $('#itemsSub').textContent = '六件港灣證物・選擇收藏以檢視來歷';
+  $('#itemList').innerHTML = studyItems.map(it => {
+    const owned = itemOwned(it);
+    return `<li><button class="${owned ? 'on' : 'lock'}" data-id="${it.id}"><span class="ic item">${itemSVG(it)}</span><b>${owned ? it.name[0] : '？？？'}</b><small>${learningNodes[it.index].name}</small></button></li>`;
+  }).join('');
 }
 function openItem(it) {
-  itemPg.querySelector('.phead b').textContent = it.name[LI];
-  itemPg.querySelector('.phead small').textContent = `${t('type_' + it.type)}・${it.type === 'token' ? t('tokenShop') : placeName(it)}`;
+  const node = learningNodes[it.index];
+  itemPg.querySelector('.phead b').textContent = it.name[0];
+  itemPg.querySelector('.phead small').textContent = node.seal;
   itemPg.querySelector('.hero').innerHTML = itemSVG(it);
-  itemPg.querySelector('.fx b').textContent = it.fx[LI];
-  itemPg.querySelector('.fx small').textContent = t('auto_' + it.type);
-  itemPg.querySelector('.story').textContent = it.story[LI];
-  itemPg.querySelector('.where b').textContent = it.type === 'token' ? t('tokenWhere') : placeName(it);
-  // 商圈信物：底下放「出示給店家兌換」；用過就蓋「已使用」
-  const tk = it.type === 'token', used = tk && tokenUsed();
-  itemPg.querySelector('.fx small').textContent = tk ? t(used ? 'tokenUsedAt' : 'tokenShopNote', { time: used }) : t('auto_' + it.type);
-  itemPg.querySelector('.hero').classList.toggle('used', !!used);
-  itemPg.querySelector('.hero').insertAdjacentHTML('beforeend', used ? `<i class="usedmk">${t('tokenUsedMk')}</i>` : '');
-  const go = itemPg.querySelector('.redeemgo'); go.hidden = !tk || !!used;
-  itemPg.hidden = false; itemPg.scrollTop = 0;
+  itemPg.querySelector('.fx b').textContent = '已查證';
+  itemPg.querySelector('.fx small').textContent = '虛構情境';
+  itemPg.querySelector('.story').textContent = it.story[0];
+  itemPg.querySelector('.where b').textContent = node.name;
+  itemPg.hidden = false;
 }
-// ---------- 商圈信物：打贏濁淵掉落（只在現世修行），出示給合作店家兌換一次 ----------
-const TOKEN = ITEMS.find(x => x.type === 'token');
-const tokenUsed = () => { try { return localStorage.getItem('dre-of-token-used') || ''; } catch { return ''; } };
-function dropToken() {
-  if (!G.geo || itemsGot.has(TOKEN.id)) return;
-  itemsGot.add(TOKEN.id); try { localStorage.setItem('dre-of-items', JSON.stringify([...itemsGot])); } catch { }
-  hudKey = '';
-  setTimeout(() => toast(t('tokenDrop', { item: TOKEN.name[LI] })), 1800);
-}
-const redeemEl = $('#redeem'), redeemUse = redeemEl.querySelector('.use');
-let redeemT = 0, confirmT = 0;
-const two = n => String(n).padStart(2, '0');
-function redeemTick() {
-  const d = new Date();
-  redeemEl.querySelector('.clock b').textContent = `${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`;
-  redeemEl.querySelector('.clock small').textContent = `${d.getFullYear()}/${two(d.getMonth() + 1)}/${two(d.getDate())}`;
-}
-function openRedeem() {
-  redeemEl.querySelector('.phead b').textContent = TOKEN.name[LI];
-  redeemEl.querySelector('.hero').innerHTML = itemSVG(TOKEN);
-  redeemUse.classList.remove('confirm'); redeemUse.textContent = t('redeemBtn'); redeemEl.classList.remove('done');
-  redeemTick(); clearInterval(redeemT); redeemT = setInterval(redeemTick, 250);
-  redeemEl.hidden = false;
-}
-function closeRedeem() { clearInterval(redeemT); redeemEl.hidden = true; }
-itemPg.querySelector('.redeemgo').addEventListener('click', () => { sfx.pick(); openRedeem(); });
-redeemEl.addEventListener('click', e => { if (e.target.closest('.xbtn')) closeRedeem(); });
-// 兌換要按兩次（第二次由店家確認），避免誤觸；用過這支手機就不能再用
-redeemUse.addEventListener('click', () => {
-  if (tokenUsed()) return;
-  if (!redeemUse.classList.contains('confirm')) {
-    redeemUse.classList.add('confirm'); redeemUse.textContent = t('redeemConfirm'); sfx.sense();
-    clearTimeout(confirmT); confirmT = setTimeout(() => { redeemUse.classList.remove('confirm'); redeemUse.textContent = t('redeemBtn'); }, 5000);
-    return;
-  }
-  clearTimeout(confirmT);
-  const d = new Date(), stampT = `${d.getFullYear()}/${two(d.getMonth() + 1)}/${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}`;
-  try { localStorage.setItem('dre-of-token-used', stampT); } catch { }
-  redeemEl.classList.add('done'); redeemEl.querySelector('.donemk small').textContent = stampT;
-  sfx.bell(98); try { navigator.vibrate && navigator.vibrate([40, 40, 90]); } catch { }
-  openItem(TOKEN); renderItems();
-});
 $('#itemsBtn').addEventListener('click', () => { renderItems(); itemsEl.hidden = false; });
 $('#labBtn').addEventListener('click', () => { sfx.pick(); openCharLab({ realm: () => G.realm || 0, slots: LOOK_SLOTS, owned: perk, look: () => look, setLook, deny: () => sfx.deny(), pick: () => sfx.pick() }); });
 itemsEl.addEventListener('click', e => {
   if (e.target.closest('.xbtn')) { itemsEl.hidden = true; return; }
   const b = e.target.closest('button[data-id]'); if (!b) return;
-  const it = ITEMS.find(x => x.id === b.dataset.id);
+  const it = studyItems.find(x => x.id === b.dataset.id);
   if (!itemOwned(it)) { sfx.deny(); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); return; }
   sfx.pick(); openItem(it);
 });
@@ -554,7 +501,7 @@ bigEl.addEventListener('click', e => { if (e.target.closest('.xbtn')) bigEl.hidd
 addEventListener('keydown', e => {
   if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing || G.state === 'lesson' || e.target.closest?.('input, textarea, select')) return;
   if (talk && (e.code === 'Enter' || e.code === 'Space')) { e.preventDefault(); if (!e.repeat) nextLine(); return; }
-  if (G.state !== 'play' || document.querySelector('.overlay:not([hidden]), .page:not([hidden])')) return;
+  if (G.state !== 'play' || document.querySelector('.overlay:not([hidden]), #dex.show, #spot:not([hidden]), #ascend:not([hidden])')) return;
   if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
   if (!e.repeat && e.code === 'KeyE' && actNow) { actEl.querySelector('button').click(); return; }
   input.keys[e.code] = true; if (e.code === 'Space') input.jump = true; if (e.code === 'KeyE' || e.code === 'KeyQ') doSense(); if ((e.code === 'Enter' || e.code === 'Space') && talk) nextLine(); });
@@ -1481,7 +1428,6 @@ function renderList() {
     const ok = node ? node.awake : done;
     return `<li data-id="${s.id}" class="${done ? 'done' : ''} ${d <= s.r ? 'near' : ''} ${node ? 'key' : ''} ${s === tg ? 'target' : ''}">`
       + (no ? `<i class="no${ok ? ' ok' : ''}">${ok ? '✓' : no}</i>` : '') + `<div><b>${s.name}</b><em>${tag}</em><small>${t('distDir', { d: fmt(d), dir: dirFor(s) })}</small></div>`
-      + (s.id === 'venue' && d <= s.r ? '' : `<a class="nav" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}&travelmode=walking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg>${t('navGo')}</a>`)
       + (geo.sim ? `<button class="sim" data-sim="${s.id}" aria-label="${t('simGo')}"><svg viewBox="0 0 24 24"><circle cx="13.5" cy="4.5" r="2"/><path d="M9 21l2.2-6.2 3 3V21M6.5 12.5l2.2-3.8 4.3-1 2.8 3.6 3 1M11.2 14.8L9.6 10"/></svg></button>` : '')
       + (calib ? `<button data-cal="${s.id}">${t('setHere')}</button>` : '') + `</li>`;
   };
@@ -1835,6 +1781,11 @@ function frame(dt) {
 let last = performance.now();
 function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  // The evidence desk owns input until the learner returns to the island.
+  if (document.getElementById('dre-lesson-modal')?.open) {
+    requestAnimationFrame(loop);
+    return;
+  }
   G.t += dt;
   if (G.state === 'play') G.playT += dt;
   G.spirit = lerp(G.spirit, G.spiritTarget, 1 - Math.exp(-dt * 0.8));
