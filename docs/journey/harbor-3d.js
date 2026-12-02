@@ -29,10 +29,10 @@ function nearRoad(x, y, roads) {
   }));
 }
 
-function harborMesh({ coast, roads, buildings, stops, entrance, size }) {
+function harborMesh({ coast, roads, buildings, stops, entrance, size, stationCount }) {
   const mesh = new Builder();
   const land = (x, z) => inPolygon((x + .5) * unit, (z + .5) * unit, coast);
-  const plazas = [...stops.slice(0, 3), entrance];
+  const plazas = [...stops.slice(0, stationCount), entrance];
   const edges = [[1, 0, 4], [-1, 0, 8], [0, 1, 16], [0, -1, 32]];
   for (let z = 0; z < Math.ceil(size.height / unit); z++) {
     for (let x = 0; x < Math.ceil(size.width / unit); x++) {
@@ -75,7 +75,7 @@ function harborMesh({ coast, roads, buildings, stops, entrance, size }) {
       mesh.cbox(x + side, -.5, z + .8, .15, 1.3, .15, colors.trunk);
     }
   }
-  const lighthouse = stops.find(stop => stop.beast === 'lion');
+  const lighthouse = stops.find(stop => stop.name === '舊燈塔');
   const lx = lighthouse.x / unit, lz = lighthouse.y / unit - 1.65;
   mesh.cbox(lx, 1.35, lz, .95, 2.7, .95, colors.white);
   mesh.cbox(lx, 2.8, lz, 1.16, .22, 1.16, colors.stone);
@@ -155,7 +155,7 @@ export function createHarborView(canvas, layout) {
         renderer.box(px, 1.46, pz, .88, .51, .18, colors.window, .3);
       }
     }
-    const look = { head: 'phones', realm: progress };
+    const look = { head: 'phones', realm: Math.min(progress, 4) };
     drawAvatar2(renderer, liuPal(look), x, 0, z, pose.yaw,
       { t: time, phase: pose.phase, move: motion.matches ? 0 : pose.move }, 0, look);
     renderer.drawWater(water, { ...env, time });

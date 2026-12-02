@@ -469,3 +469,16 @@ footer { border-top: 1px solid var(--line); padding-block: 1rem 1.75rem; color: 
 .game-menu-panel nav { margin-bottom: .4rem; }
 .game-menu-panel nav a { min-height: 44px; }
 #trail:fullscreen { background: var(--background); }
+
+.quest-journal {
+  margin-block: .65rem;
+  padding: .55rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: #172f29;
+}
+.quest-journal h3 { margin-bottom: .3rem; }
+.quest-journal h4 { margin: .45rem 0 .1rem; color: var(--accent); }
+.quest-journal ol { padding-left: 1.35rem; margin: 0 0 .3rem; font-size: .85rem; }
+.quest-journal .current-quest { color: var(--mint); font-weight: 700; }
+button.quest-slot:disabled { opacity: 1; color: var(--mint); }
