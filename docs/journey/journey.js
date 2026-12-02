@@ -10,6 +10,8 @@ const guide = byId('guide');
 let completed = 0;
 let openTask = -1;
 let latestReward = -1;
+let playAscend = null;
+let sound = null;
 let replaying = false;
 let closeTarget = null;
 
@@ -60,6 +62,9 @@ function openStation(index) {
   const landmark = harborLandmarks[index - archiveStations.length - 1];
   byId('station-title').textContent = landmark?.name ?? (talking ? archiveGuide.name : archiveStations[index].name);
   byId('landmark').hidden = !landmark;
+  const guardian = archiveStations[index]?.guardian;
+  byId('guardian-name').hidden = !guardian;
+  byId('guardian-name').textContent = guardian ? guardian + '的試煉' : '';
   if (landmark) byId('landmark-story').textContent = landmark.story;
   guide.hidden = !talking;
   tasks.forEach((task, i) => { task.hidden = i !== index; });
@@ -112,15 +117,80 @@ function finishPuzzle(index, message) {
   const reachedBreakthrough = collected && completed === archiveStations.length;
   reward.classList.toggle('breakthrough', reachedBreakthrough);
   byId('breakthrough').hidden = !reachedBreakthrough;
+  byId('guardian-name').hidden = true;
   reward.hidden = false;
   byId('reward-title').focus();
+  if (!collected) return;
+  if (playAscend && byId('scene').dataset.view === '3d' &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    playAscend(index + 1, {
+      name: archiveStations[index].guardian + ' · ' + archiveStations[index].item,
+      final: reachedBreakthrough
+    }).then(() => {
+      sound?.sfx.victory();
+      if (dialog.open) byId('reward-title').focus();
+    }).catch(() => {});
+  } else sound?.sfx.victory();
 }
+
+const soundToggle = byId('sound-toggle');
+soundToggle.disabled = true;
+import('./ocean-flow/audio.js').then(module => {
+  sound = module;
+  soundToggle.disabled = false;
+  soundToggle.addEventListener('click', () => {
+    const enabled = soundToggle.getAttribute('aria-pressed') !== 'true';
+    try {
+      if (enabled) sound.initAudio();
+      sound.setMuted(!enabled);
+      soundToggle.setAttribute('aria-pressed', String(enabled));
+      soundToggle.textContent = enabled ? '靜音' : '播放《洋流》配樂';
+    } catch {
+      soundToggle.textContent = '目前無法播放配樂';
+    }
+  });
+}).catch(() => { soundToggle.hidden = true; });
+import('./ocean-flow/ascend.js').then(module => { playAscend = module.ascend; }).catch(() => {});
 
 const puzzles = createArchivePuzzles(dialog, finishPuzzle);
 renderProgress();
 byId('game').hidden = false;
+document.body.classList.add('game-ready');
+
+const gameMenu = byId('game-menu');
+const trail = byId('trail');
+const fullscreen = byId('fullscreen-toggle');
+if (document.fullscreenEnabled && trail.requestFullscreen) {
+  fullscreen.hidden = false;
+  fullscreen.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await trail.requestFullscreen();
+      gameMenu.open = false;
+      byId('scene').focus();
+    } catch {
+      fullscreen.textContent = '目前無法切換全螢幕';
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    fullscreen.textContent = document.fullscreenElement ? '離開全螢幕' : '進入全螢幕';
+  });
+}
+
+for (const link of document.querySelectorAll('#game-menu nav a, [data-book]')) {
+  link.addEventListener('click', event => {
+    gameMenu.open = false;
+    if (!document.fullscreenElement || !link.hash) return;
+    event.preventDefault();
+    document.exitFullscreen().then(() => {
+      location.hash = link.hash;
+    }).catch(() => {});
+  });
+}
+
 
 byId('replay').addEventListener('click', () => {
+  gameMenu.open = false;
   replaying = true;
   completed = 0;
   puzzles.reset();

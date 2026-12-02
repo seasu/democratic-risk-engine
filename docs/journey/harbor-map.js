@@ -6,14 +6,14 @@ const harborEntrance = { x: 501, y: 540 };
 
 // Map coordinates are shared by the painting, camera, movement and events.
 const archiveStations = [
-  { name: '點名桌', item: '點名表', x: 244, y: 381, guidance: '沿碼頭往西，到檔案街找點名表。' },
-  { name: '更正臺', item: '簽認版', x: 510, y: 211, guidance: '往北走到石階廣場，找簽認補登單。' },
-  { name: '收訊臺', item: '查證章', x: 855, y: 446, guidance: '沿東邊步道走到海岬，查證新消息。' }
+  { name: '點名桌', guardian: '象靈', beast: 'elephant', item: '點名表', x: 244, y: 381, guidance: '沿碼頭往西，到檔案街找點名表。' },
+  { name: '更正臺', guardian: '虎靈', beast: 'tiger', item: '簽認版', x: 510, y: 211, guidance: '往北走到石階廣場，找簽認補登單。' },
+  { name: '收訊臺', guardian: '豹靈', beast: 'leopard', item: '查證章', x: 855, y: 446, guidance: '沿東邊步道走到海岬，查證新消息。' }
 ];
 const archiveGuide = { name: '檔案員', x: 429, y: 482 };
 const harborLandmarks = [
   {
-    name: '舊燈塔', x: 859, y: 186,
+    name: '舊燈塔', beast: 'lion', x: 859, y: 186,
     story: '天還亮著，燈塔先試點了三次。銅牌記著每次亮燈的時間，風可以吹走傳聞，卻吹不走這份紀錄。'
   },
   {
@@ -21,6 +21,15 @@ const harborLandmarks = [
     story: '木板上釘著兩張航班告示。較新的那張補了日期和簽名，較舊的那張也留了下來，好讓下一班船能核對。'
   }
 ];
+
+const harborCoast = [[82, 73], [211, 49], [309, 83], [468, 52], [590, 73], [770, 46],
+    [1012, 62], [1047, 122], [1038, 555], [987, 631], [858, 641], [755, 624],
+    [619, 658], [511, 625], [339, 651], [194, 625], [86, 647], [59, 560], [60, 151]];
+const westRoad = [[501, 582], [501, 507], [431, 480], [350, 420], [244, 382], [167, 319]];
+const eastRoad = [[368, 419], [442, 326], [510, 212], [625, 226], [743, 201], [859, 186], [874, 310], [855, 446], [718, 540], [625, 564], [501, 582]];
+const harborRoads = [westRoad, eastRoad];
+const harborBuildings = [[193, 315, '#38666a'], [277, 299, '#587c75'],
+  [458, 137, '#8d5e4a'], [586, 147, '#89694c'], [900, 379, '#3b6367']];
 
 function paintHarbor(canvas, progress) {
   const ctx = canvas.getContext('2d');
@@ -69,11 +78,9 @@ function paintHarbor(canvas, progress) {
       rect(x + 17, y + 7, 9, 1, '#57909d77');
     }
   }
-  const coastline = [[82, 73], [211, 49], [309, 83], [468, 52], [590, 73], [770, 46],
-    [1012, 62], [1047, 122], [1038, 555], [987, 631], [858, 641], [755, 624],
-    [619, 658], [511, 625], [339, 651], [194, 625], [86, 647], [59, 560], [60, 151]];
-  shape(coastline.map(([x, y]) => [x, y + 10]), '#719488');
-  shape(coastline, '#bca879');
+
+  shape(harborCoast.map(([x, y]) => [x, y + 10]), '#719488');
+  shape(harborCoast, '#bca879');
   shape([[98, 97], [218, 68], [337, 103], [477, 71], [605, 92], [783, 65],
     [996, 81], [1023, 131], [1018, 549], [970, 603], [868, 615], [755, 604],
     [625, 628], [521, 604], [337, 624], [196, 603], [102, 622], [77, 542], [78, 168]], '#49634a');
@@ -83,9 +90,7 @@ function paintHarbor(canvas, progress) {
     rect(x, y, 7 + i % 10, 2, i % 3 ? '#617758' : '#93a177');
   }
 
-  const westRoad = [[501, 582], [501, 507], [431, 480], [350, 420], [244, 382], [167, 319]];
-  const eastRoad = [[368, 419], [442, 326], [510, 212], [625, 226], [743, 201], [859, 186], [874, 310], [855, 446], [718, 540], [625, 564], [501, 582]];
-  for (const path of [westRoad, eastRoad]) {
+  for (const path of harborRoads) {
     road(path, 59, '#3b4e3e');
     road(path, 48, '#ac9871');
     road(path, 40, '#bca980');
@@ -103,8 +108,7 @@ function paintHarbor(canvas, progress) {
   plaza(855, 447, 79, 58, '#878271');
   plaza(501, 540, 83, 57, '#9d8b66');
 
-  for (const [x, y, roof] of [[193, 315, '#38666a'], [277, 299, '#587c75'],
-    [458, 137, '#8d5e4a'], [586, 147, '#89694c'], [900, 379, '#3b6367']]) {
+  for (const [x, y, roof] of harborBuildings) {
     rect(x - 29, y - 4, 64, 44, '#2d4239');
     rect(x - 29, y - 10, 58, 38, '#dbb982');
     shape([[x - 37, y - 11], [x - 20, y - 34], [x + 18, y - 34], [x + 36, y - 11]], roof);
