@@ -112,9 +112,16 @@ for (const [version, base] of versions) {
           await page.keyboard.up(key);
         }
       }
+      if (version === 'dre') {
+        assert.equal(await page.locator('#near.show').count(), 0);
+        assert.match(await page.locator('#qi').textContent(), /進度 0\/6/);
+      }
       await page.locator('#menuBtn').click();
       await page.locator('#settings:not([hidden])').waitFor();
       await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('#settings')).opacity) > .95);
+      if (version === 'dre') {
+        assert.match(await page.locator('#howBtn').textContent(), /民主修煉之旅怎麼玩/);
+      }
       const toggle = page.locator('#soundT');
       const muted = await toggle.getAttribute('aria-checked');
       await toggle.click();
@@ -122,10 +129,26 @@ for (const [version, base] of versions) {
       await capture(page, prefix + 'settings');
       await page.locator('#settings .xbtn').click();
       await page.locator('#meBtn').click();
+      if (version === 'dre') {
+        const gridText = await page.locator('#meGrid').textContent();
+        assert.match(gridText, /完成試煉/);
+        assert.doesNotMatch(gridText, /淨化守門獸|城市故事/);
+      }
       await page.locator('#itemsBtn').click();
       await page.locator('#items:not([hidden])').waitFor();
       await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('#items')).opacity) > .95);
       await capture(page, prefix + 'collection');
+      if (version === 'dre') {
+        await page.locator('#items .xbtn').click();
+        await page.locator('#me .xbtn').click();
+        await page.locator('#dexBtn').click();
+        await page.locator('#dex.show').waitFor();
+        const dexText = await page.locator('#dex').textContent();
+        assert.match(dexText, /查證圖鑑/);
+        assert.match(dexText, /第一章・失落的一席/);
+        assert.doesNotMatch(dexText, /台灣之美|四獸靈門/);
+        await page.locator('#dexClose').click();
+      }
       assert.deepEqual(errors, []);
       await page.close();
     }

@@ -386,7 +386,7 @@ function renderRealms() {
   syncAch();
   const n = REALMS.filter((_, i) => achGot.has('realm:' + i)).length;
   $('#realmSub').textContent = t('achSub', { n, m: REALMS.length });
-  $('#realmList').innerHTML = REALMS.map((name, i) => { const on = achGot.has('realm:' + i); return `<li><button class="${on ? 'on' : 'lock'}" data-r="${i}"><span class="ic realm" style="--c:${REALM_COL[i]}">${realmVox(i)}</span><b>${name}</b><small>${on ? t('achReplay') : i ? t('realmNeedGeo', { n: NEED[i - 1] }) : t('realmStartHint')}</small></button></li>`; }).join('');
+  $('#realmList').innerHTML = REALMS.map((name, i) => { const on = achGot.has('realm:' + i); return `<li><button class="${on ? 'on' : 'lock'}" data-r="${i}"><span class="ic realm" style="--c:${REALM_COL[i]}">${realmVox(i)}</span><b>${name}</b><small>${on ? t('achReplay') : i ? t('realmNeedIsland', { n: NEED[i - 1] }) : t('realmStartHint')}</small></button></li>`; }).join('');
 }
 $('#realmAchBtn').addEventListener('click', () => { renderRealms(); realmEl.hidden = false; });
 realmEl.addEventListener('click', e => {
@@ -687,7 +687,7 @@ const avail = () => G.collected + (G.bonus || 0) - G.spent;
 let hudKey = '';
 function hud() {
   const found = SPOTS.filter(sp => sp.found).length;
-  const key = [Math.round(G.walked), Math.round(G.full), itemsRun.size, visited.size, G.wildWins, G.geo, G.collected, G.bonus, G.spent, G.awakened, G.gateOpen, G.realm, Math.ceil(G.xiu), found].join();
+  const key = [Math.round(G.walked), Math.round(G.full), itemsRun.size, visited.size, G.wildWins, G.geo, G.collected, G.bonus, G.spent, G.awakened, learned, G.gateOpen, G.realm, Math.ceil(G.xiu), found].join();
   if (key !== hudKey) {
     hudKey = key;
     $('#lv').textContent = REALMS[G.realm];
@@ -701,28 +701,24 @@ function hud() {
     $('#meSteps').textContent = t('stepsN', { n: steps.toLocaleString() });
     $('#meDist').textContent = G.geo ? t('meDist', { d: fmt(G.walked) }) : '';
     $('#meXiu').textContent = xiuLine();
-    // 跟著現在的玩法：淨化了幾隻守門獸（四獸＋三流）、城市故事（只在現世）、打贏幾次濁影、手上的靈光
-    const tales = TALES.filter(x => visited.has(x.id)).length;
-    $('#meGrid').innerHTML = [[t('meBeasts'), `${G.awakened}/${S1.length + S2.length}`], [t('meTales'), `${tales}/${TALES.length}`], [t('meWilds'), G.wildWins || 0], [t('meQi'), avail()]]
+    // 對應 DRE 兩章六站查證進度與成就
+    const ch1 = Math.min(learned, 3), ch2 = Math.max(0, learned - 3);
+    const earnedAch = (learned >= 3 ? 1 : 0) + (learned >= 6 ? 1 : 0);
+    $('#meGrid').innerHTML = [['完成試煉', `${learned}/${learningNodes.length}`], ['失落的一席', `${ch1}/3`], ['錯時的公告', `${ch2}/3`], ['查證成就', `${earnedAch}/${ACH.length}`]]
       .map(([k, v]) => `<li><small>${k}</small><b>${v}</b></li>`).join('');
-    // 圖鑑總數：靈門、城市故事（現世）與台灣地景
-    const dn = G.awakened + TALES.filter(x => visited.has(x.id)).length + found, dm = S1.length + S2.length + TALES.length + SPOTS.length;
-    $('#dexN').textContent = dn; $('#dexSub').textContent = t('dexSub', { n: dn, m: dm });
-    // 已收集的項目可以點開，用景點介紹頁再看一次；有照片就放縮圖
-    const ent = (k, key, title, sub, text) => { const im = spotInfo(key)?.images?.[0]?.file; return `<li class="open" data-k="${k}"><div class="t"><b>${title}</b><small>${sub}</small><p>${text}</p></div>${im ? `<img src="${im}" alt="">` : ''}<i class="chev"></i></li>`; };
-    // 靈門用守門獸的小圖代替 emoji；還沒打開的只顯示剪影
+    // 查證圖鑑：兩章共六站線索
+    $('#dexN').textContent = learned; $('#dexSub').textContent = t('dexSub', { n: learned, m: learningNodes.length });
     const bimg = n => BEAST_IMG[n.id] ? `<img class="bi" src="img/beasts/${BEAST_IMG[n.id]}.png" alt="">` : '';
-    const gate = n => n.awake ? ent('g:' + n.id, n.id, `${bimg(n)}${n.name}${t('sep')}${n.hill}`, `${t('beast_' + n.id)}${t('sep')}${n.seal}${t('sep')}${n.virtue}`, n.info) : `<li class="lock open" data-k="xg:${n.id}"><div class="t"><b>${bimg(n)}？？？</b><small>${n.seal}</small></div><i class="chev"></i></li>`;
-    const sec = (label, list, ok) => `<li class="sec">${label}<em>${list.filter(ok).length}/${list.length}</em></li>`;
-    $('#dexList').innerHTML = sec(t('secMountain'), S1, n => n.awake) + S1.map(gate).join('')
-      + (stage1Done() ? sec(t('secTales'), TALES, x => visited.has(x.id)) + TALES.map(s => visited.has(s.id) ? ent('t:' + s.id, s.id, s.name, s.sub, s.text) : `<li class="lock open" data-k="xt:${s.id}"><div class="t"><b>？？？</b><small>${s.sub.split('・')[1]}</small></div><i class="chev"></i></li>`).join('') : '')
-      + (stage1Done() && talesDone() ? sec(t('secFlows'), S2, n => n.awake) + S2.map(gate).join('') : '')
-      + (REAL.some(x => !x.tale && visited.has(x.id)) ? `<li class="sec">${t('secCulture')}</li>` + REAL.filter(x => !x.tale && visited.has(x.id)).map(x => ent('r:' + x.id, x.id, x.name, x.sub, x.text)).join('') : '')
-      + sec(t('beauty'), SPOTS, x => x.found)
-      + SPOTS.map(sp => sp.found ? ent('s:' + sp.id, sp.id, sp.name, sp.area, sp.text) : `<li class="lock open" data-k="xs:${sp.id}"><div class="t"><b>？？？</b><small>${sp.area.split(/・|, | · /)[0]}</small></div><i class="chev"></i></li>`).join('');
+    const clueRow = (n, i) => i < learned
+      ? `<li class="open" data-k="d:${i}"><div class="t"><b>${bimg(n)}${n.name}・${noteNames[i]}</b><small>${n.seal}・已收錄</small><p>${n.info}</p></div><i class="chev"></i></li>`
+      : `<li class="lock open" data-k="xd:${i}"><div class="t"><b>${bimg(n)}？？？</b><small>${n.name}・待完成查證試煉</small></div><i class="chev"></i></li>`;
+    $('#dexList').innerHTML = `<li class="sec">第一章・失落的一席<em>${ch1}/3</em></li>`
+      + learningNodes.slice(0, 3).map((n, i) => clueRow(n, i)).join('')
+      + `<li class="sec">第二章・錯時的公告<em>${ch2}/3</em></li>`
+      + learningNodes.slice(3, 6).map((n, i) => clueRow(n, i + 3)).join('');
     syncAch();
-    $('#qi').textContent = t('qiOf', { n: avail(), cost: COST });
-    $('#qibar').style.width = Math.min(100, avail() / COST * 100) + '%';
+    $('#qi').textContent = `進度 ${learned}/${learningNodes.length}`;
+    $('#qibar').style.width = Math.min(100, learned / learningNodes.length * 100) + '%';
     const next = learningNodes[learned];
     const head = next?.seal ?? '兩章完成';
     const title = next ? '前往' + next.name : '自由探索';
@@ -732,7 +728,7 @@ function hud() {
 
     $('#qhead').textContent = head; $('#qsub').textContent = sub;
     if ($('#qtitle').textContent !== title) { $('#qtitle').textContent = title; peekQuest(); }
-    $('#quest .qi').style.display = G.gateOpen ? 'none' : '';
+    $('#quest .qi').style.display = '';
   }
   const sb = $('#btnSense');
   sb.style.setProperty('--cd', G.senseCd > 0 ? (G.senseCd / 9 * 100).toFixed(1) + '%' : '0%');
@@ -787,10 +783,9 @@ function drawMap(cv, mg, big) {
   }
   mg.save(); mg.translate(-x0 * k, -z0 * k);
   const dot = (x, z, col, rad) => { mg.fillStyle = col; mg.beginPath(); mg.arc(x * k, z * k, rad * q, 0, 7); mg.fill(); };
-  for (const n of NODES) dot(n.pos[0], n.pos[2], n.awake ? '#ffcf5a' : n.stage === 2 && !stage1Done() ? 'rgba(150,165,180,.7)' : `rgba(255,190,110,${0.6 + 0.4 * Math.sin(G.t * 4)})`, n.stage === 2 ? 2.2 : 3.2);
-  dot(GATE[0], GATE[2], G.gateOpen ? '#ffcf5a' : '#b9483c', 3.2);
+  for (const [index, n] of learningNodes.entries()) dot(n.pos[0], n.pos[2], index < learned ? '#ffcf5a' : index === learned ? `rgba(255,190,110,${0.6 + 0.4 * Math.sin(G.t * 4)})` : 'rgba(150,165,180,.7)', index === learned ? 3.4 : 2.8);
   const gt = guideTarget();
-  if ((guideOn || big) && gt.pos) { // 指引的目的地：金色脈動圈＋虛線（城市故事只在現世，島上不畫）
+  if ((guideOn || big) && gt.pos) { // 指引的目的地：金色脈動圈＋虛線
     const g = gt, x = g.pos[0] * k, z = g.pos[2] * k;
     mg.setLineDash([3 * q, 3 * q]); mg.strokeStyle = 'rgba(255,207,90,.85)'; mg.lineWidth = q; mg.beginPath(); mg.moveTo(P.x * k, P.z * k); mg.lineTo(x, z); mg.stroke(); mg.setLineDash([]);
     mg.lineWidth = 1.4 * q; mg.beginPath(); mg.arc(x, z, (6 + 2 * Math.sin(G.t * 4)) * q, 0, 7); mg.stroke();
@@ -810,7 +805,6 @@ function drawMap(cv, mg, big) {
     if (chapImg[k2].complete && chapImg[k2].naturalWidth) mg.drawImage(chapImg[k2], x - rr, z - rr, rr * 2, rr * 2);
     mg.restore(); mg.strokeStyle = c.col; mg.lineWidth = 0.9 * q; mg.beginPath(); mg.arc(x, z, rr, 0, 7); mg.stroke();
   }
-  for (const sp of SPOTS) if (sp.r) { mg.strokeStyle = '#fff'; mg.lineWidth = q * 0.8; mg.beginPath(); mg.arc((sp.pos[0] + 0.5) * k, (sp.pos[1] + 0.5) * k, 2 * q, 0, 7); sp.found ? (mg.fillStyle = '#fff', mg.fill()) : mg.stroke(); }
   if (big) { // 滿版時把「我」放大，外面一圈脈動光，旁邊寫「你在這裡」
     const px = P.x * k, pz = P.z * k, pr = (10 + 3 * Math.sin(G.t * 4)) * q;
     mg.fillStyle = 'rgba(88,176,234,.25)'; mg.beginPath(); mg.arc(px, pz, pr * 1.6, 0, 7); mg.fill();
@@ -1183,21 +1177,7 @@ function updateGame(dt) {
   // 感知
   G.sense = Math.max(0, G.sense - dt); G.senseCd = Math.max(0, G.senseCd - dt);
   if (G.pulse[3] > 0) { G.pulse[2] += dt * 34; G.pulse[3] = Math.max(0, 1 - G.pulse[2] / 70); }
-  // 台灣之美
-  let near = null, nd = 1e9;
-  G.sparkT = (G.sparkT || 0) - dt;
-  const spark = G.sparkT <= 0; if (spark) G.sparkT = 0.45;
-  for (const sp of SPOTS) {
-    if (sp.found) continue;
-    const d = Math.hypot(sp.pos[0] + 0.5 - P.x, sp.pos[1] + 0.5 - P.z);
-    const hit = sp.id === 'kuroshio' ? G.riding : d < sp.r;
-    if (hit) { discover(sp); continue; }
-    if (!sp.r) continue;
-    // 遠處：景點上空冒金色光點；近處：震一下、響一聲，畫面浮出方向提示
-    if (spark && d < 45) { const i = sp.pos[1] * N + sp.pos[0]; burst(sp.pos[0] + 0.5, (world.H[i] || 2) + 2.5, sp.pos[1] + 0.5, [1, 0.85, 0.45], 5, 2.2); }
-    if (d < sp.r + 20 && d < nd) { near = sp; nd = d; }
-  }
-  nearHint(near, nd);
+  nearHint(null, 0);
 }
 const nearEl = $('#near'), nearArrow = nearEl.querySelector('i'), nearText = nearEl.querySelector('p');
 const actEl = $('#act'); let actNow = null;
@@ -1340,15 +1320,13 @@ readBtn.addEventListener('click', () => {
 spotPh.addEventListener('scroll', () => { const k = Math.round(spotPh.scrollLeft / spotPh.clientWidth); spotDots.querySelectorAll('i').forEach((el, n) => el.classList.toggle('on', n === k)); }, { passive: true });
 $('#dexList').addEventListener('click', e => {
   const li = e.target.closest('li[data-k]'); if (!li) return;
-  const [kind, id] = li.dataset.k.split(':'), d = spotInfo(id);
-  if (kind === 'xg') { const n = NODES.find(x => x.id === id); spotData = { title: `${n.icon} ？？？`, sub: n.seal, text: t('lockedGate', { hint: G.geo ? placeOf(n) : n.hint }), em: '', d: null }; }
-  else if (kind === 'xs') { const sp = SPOTS.find(q => q.id === id), area = sp.area.split(/・|, | · /)[0]; spotData = { title: '？？？', sub: area, text: t('lockedSpot', { area }), em: '', d: null }; }
-  else if (kind === 'g') { const n = NODES.find(x => x.id === id); spotData = { title: `${n.name}${t('sep')}${n.hill}`, sub: `${n.seal}${t('sep')}${n.virtue}`, text: n.info, em: '', d }; }
-  else if (kind === 't') { const x = TALES.find(r => r.id === id); spotData = { title: x.name, sub: x.sub, text: x.text, em: x.fact, d }; }
-  else if (kind === 'xt') { const x = TALES.find(r => r.id === id), area = x.sub.split('・')[1]; spotData = { title: '？？？', sub: area, text: t('lockedTale', { area }), em: '', d: null }; }
-  else if (kind === 'r') { const x = REAL.find(r => r.id === id); spotData = { title: x.name, sub: x.sub, text: x.text, em: '', d }; }
-  else { const sp = SPOTS.find(q => q.id === id); spotData = { title: sp.name, sub: sp.area, text: sp.text, em: '', d }; }
-  if (kind[0] !== 'x') spotData.key = id;   // 還沒解鎖的不能領
+  const [kind, raw] = li.dataset.k.split(':'), idx = Number(raw), n = learningNodes[idx];
+  if (!n) return;
+  if (kind === 'xd') {
+    spotData = { title: '？？？', sub: n.seal + '・' + n.name, text: t('lockedGate', { hint: n.seal + '（' + n.name + '）' }), em: '尚未完成此站試煉', d: null };
+  } else {
+    spotData = { title: n.name + '・' + noteNames[idx], sub: n.seal + '・虛構查證情境', text: n.info + '\n\n完整查證札記與真實公開法源請見「傳承之書」（設定 → 傳承之書）。', em: '已收錄線索', d: null };
+  }
   openSpot();
 });
 spotEl.querySelector('.xbtn').addEventListener('click', () => { spotEl.hidden = true; });
@@ -1621,8 +1599,8 @@ function taleFight(s) {
 function ending() {
   G.state = 'ending'; G.spiritTarget = 1; setSpirit(1); sfx.gate(); sfx.ending();
   const s = Math.round(G.playT), mm = String(Math.floor(s / 60)).padStart(2, '0'), ss = String(s % 60).padStart(2, '0');
-  $('#stats').textContent = t('stats', { time: `${mm}:${ss}`, qi: G.collected, qim: motes.length, b: SPOTS.filter(s => s.found).length, bm: SPOTS.length })
-    + '\n' + t('statsWalk', { realm: REALMS[G.realm], d: G.geo ? fmt(G.walked) : t('stepsN', { n: Math.round(G.walked) }) });
+  $('#stats').textContent = `探索時間 ${mm}:${ss} · 查證線索 ${learned}/${learningNodes.length}`
+    + '\n' + t('statsWalk', { realm: REALMS[G.realm], d: t('stepsN', { n: Math.round(G.walked) }) });
   setTimeout(() => $('#ending').classList.add('show'), 600);
   $('#hud').classList.remove('play');
 }

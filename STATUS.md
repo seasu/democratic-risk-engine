@@ -139,6 +139,7 @@
 ## 2026-12-02 — 完整《洋流》基底重建與雙入口驗收
 
 - 自 `cba5c19` 切出原型重構（原 `codex/whole-game-baseline` @ `42cffdf`），因原雲端工作階段額度耗盡，依安全接續原則另開隔離分支 `antigravity/whole-game-baseline` 完成修復與完整驗收。
-- 遊戲以固定來源 `seasu/ocean-flow@5c8e40a2` 完整入口、場景與主迴圈為基底（僅針對隱私、學習進度橋接與版面調整六個檔案，詳見 [SOURCE.md](docs/journey/ocean-flow/SOURCE.md)）；統一首頁提供「民主修煉之旅」與獨立「民主制度觀測台」兩大入口，保留舊公開錨點與兩章六站教材、存檔遷移與公開證據。
-- 修復傳送至下一任務點時殘留前站提示、第二章景點卡片蓋住試煉按鈕、設定頁空語言列、手機標題重疊與測試截圖穩定性問題。實跑 16 項門檻算術測試及 15 項證據／雙入口／全遊戲並排 Chromium 測試（320px、390×844、1440×900，含原版 vs. DRE 同狀態截圖、觸控與鍵盤、低動態、無 WebGL 與資料失敗備援）全數通過。
-- 實機 iOS Safari／Android Chrome 手感、線上 Pages 部署後實測及長期學習成效仍待驗證。分項 UX-01 至 UX-06 驗收結果記錄於本次 PR 與 [Issue #2](https://github.com/seasu/democratic-risk-engine/issues/2)。無新增費用，未修改洋流原 repo。
+- 遊戲以固定來源 `seasu/ocean-flow@5c8e40a2` 完整入口、場景與主迴圈為基底（僅針對隱私、學習進度橋接與內容抽換調整六個檔案，詳見 [SOURCE.md](docs/journey/ocean-flow/SOURCE.md)）；統一首頁提供「民主修煉之旅」與獨立「民主制度觀測台」兩大入口，保留舊公開錨點與兩章六站教材、存檔遷移與公開證據。
+- 完成殘留《洋流》台北／旅遊文案清理：停用「台灣之美」地景彈窗與提示，將任務進度條、個人資訊頁統計（完成試煉／兩章進度／查證成就）、查證圖鑑（`#dex`）、地圖任務點、「民主修煉之旅怎麼玩」、境界說明與結尾頁全面對齊 DRE 兩章六站內容，並保留「平行宇宙・洋流世界觀」透明起源說明。
+- 實跑 16 項門檻算術測試及 15 項證據／雙入口／全遊戲並排 Chromium 測試（320px、390×844、1440×900，含原版 vs. DRE 同狀態截圖、DRE 內容抽換斷言、觸控與鍵盤、低動態、無 WebGL 與資料失敗備援）全數通過。
+- 實機 iOS Safari／Android Chrome 手感、線上 Pages 部署後實測及長期學習成效仍待驗證。分項 UX-01 至 UX-06 驗收結果記錄於 PR #12 與 [Issue #2](https://github.com/seasu/democratic-risk-engine/issues/2)。無新增費用，未修改洋流原 repo。
