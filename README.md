@@ -85,7 +85,7 @@ DRE 是台灣優先的開放公民科技研究專案，長期可擴充至其他�
 - 學習等級僅代表產品內進度，不是公民資格、價值或政治忠誠度；不以政治立場、投票、政黨認同、政治行為或分享次數作為獎勵及解鎖條件。
 - 自願分享學習成果，知識卡與章節連結保留來源、時間、假設與限制。
 - 手機優先、跨平台設計：手機與一般電腦都能完成核心流程；提供鍵盤、低動態及無 WebGL 等價備援。初期免安裝、免帳號、本機保存進度，不宣稱跨裝置同步。
-- 依 LazyOS 優先重用《洋流》既有角色、動畫、遊戲機制與設計經驗，確認權利與相依性後採用；保留創作歷史與獨立公共產品定位，品牌名稱與宇宙細節尚待確認。
+- 依 LazyOS Whole-game baseline / Content First，以《洋流》完整可運行遊戲作為基底，優先抽換民主教育內容而非重造遊戲框架；Civic Journey 與觀測台獨立運行。所有者跨專案使用許可及第三方權利界線見 [GAME-DESIGN.md](GAME-DESIGN.md)。保留創作歷史與獨立公共產品定位，品牌名稱與宇宙細節尚待確認。
 
 ### 學習成效
 
@@ -115,11 +115,11 @@ DRE 是台灣優先的開放公民科技研究專案，長期可擴充至其他�
 
 ## 開發與協作｜LazyOS
 
-[AGENTS.md](AGENTS.md) · [STATUS.md](STATUS.md) · [RESEARCH.md](RESEARCH.md) · [網站原始碼](docs/index.html)
+[AGENTS.md](AGENTS.md) · [GAME-DESIGN.md](GAME-DESIGN.md) · [Issue #2](https://github.com/seasu/democratic-risk-engine/issues/2) · [STATUS.md](STATUS.md) · [RESEARCH.md](RESEARCH.md) · [網站原始碼](docs/index.html)
 
 Adopt First, Build Last：已有方案能滿足需求時，優先評估重用、整合或貢獻，而非重複開發。
 
-Open by Default, Private by Exception。公開不等於第三方素材可任意重用；授權尚待決定，未宣告專案開源授權前不承諾再利用權利。例行發布需通過證據、隱私、授權、安全與測試檢查。初期新增成本目標 NT$0。
+Open by Default, Private by Exception。公開不等於第三方素材可任意重用；洋流對 DRE 的專案限定使用許可見 GAME-DESIGN.md；DRE 對外通用開源授權仍待決定，未宣告前不承諾第三方再利用權利。例行發布需通過證據、隱私、授權、安全與測試檢查。初期新增成本目標 NT$0。
 
 ---
 
