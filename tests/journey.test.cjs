@@ -125,7 +125,7 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     assert.equal(await locked.getAttribute('aria-disabled'), 'true');
     assert.equal(await page.locator('#station-dialog').isVisible(), false);
 
-    const camera = await page.locator('#world').getAttribute('style');
+    const camera = await page.locator('#guide-spot').getAttribute('style');
     const guide = page.getByRole('button', { name: '檔案員' });
     await activate(guide, touch);
     await page.getByRole('dialog', { name: '檔案員' }).waitFor();
@@ -134,7 +134,7 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     await page.waitForFunction(() => document.activeElement.id === 'scene');
     await goToStation(page, '點名桌', touch);
     assert.notEqual(await walker.getAttribute('style'), initialLocation);
-    assert.notEqual(await page.locator('#world').getAttribute('style'), camera);
+    assert.notEqual(await page.locator('#guide-spot').getAttribute('style'), camera);
     assert.equal(await page.locator('#location-name').textContent(), '檔案街');
 
     await page.getByRole('link', { name: '翻閱查證札記' }).click();

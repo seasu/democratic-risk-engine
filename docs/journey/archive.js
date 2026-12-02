@@ -202,18 +202,33 @@ function createArchive({ scene, onInteract }) {
   }
 
   function goToEvent(index) {
-    if (!isAvailable(index)) return;
+    if (!isAvailable(index) || target?.event === index || document.querySelector('dialog[open]')) return;
     const { x, y } = stops[index];
     goTo(x, y, index);
+  }
+
+  // A touch after camera pointer capture can end without a synthesized click.
+  function handleDestination(button, activate) {
+    let touchId = null;
+    button.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'touch') touchId = event.pointerId;
+    });
+    button.addEventListener('pointerup', event => {
+      if (event.pointerId !== touchId) return;
+      touchId = null;
+      if (document.elementFromPoint(event.clientX, event.clientY)?.closest('button') === button) activate();
+    });
+    button.addEventListener('pointercancel', () => { touchId = null; });
+    button.addEventListener('click', activate);
   }
 
   for (const [index, marker] of markers.entries()) {
     const { x, y } = stops[index];
     place(marker, { x, y: y - 49 });
-    marker.addEventListener('click', () => goToEvent(index));
+    handleDestination(marker, () => goToEvent(index));
   }
   place(scene.querySelector('#archivist'), { x: archiveGuide.x, y: archiveGuide.y - 8 });
-  waypoint.addEventListener('click', () => goToEvent(progress < archiveStations.length ? progress : archiveStations.length));
+  handleDestination(waypoint, () => goToEvent(Math.min(progress, archiveStations.length)));
 
   scene.addEventListener('click', event => {
     if (dragged || event.target.closest('.spot, .joystick, .minimap')) return;
