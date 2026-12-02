@@ -94,7 +94,7 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     });
     await page.goto(url);
     assert.match(await page.locator('#result').textContent(), /符合假設算術門檻/);
-    await page.getByRole('link', { name: '開始第一章' }).click();
+    await page.getByRole('link', { name: '進入遊戲' }).click();
     await page.getByRole('heading', { name: '失落的一席' }).waitFor();
     await page.locator('#scene[data-view="3d"]').waitFor();
     await page.locator('#evidence-records article').last().waitFor();
