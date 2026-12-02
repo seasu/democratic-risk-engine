@@ -12,7 +12,8 @@ const types = {
   '.css': 'text/css',
   '.js': 'text/javascript',
   '.json': 'application/json',
-  '.webp': 'image/webp'
+  '.webp': 'image/webp',
+  '.mp3': 'audio/mpeg'
 };
 const server = http.createServer(async (request, response) => {
   const { pathname } = new URL(request.url, 'http://localhost');
@@ -34,7 +35,10 @@ let browser;
 let url;
 before(async () => {
   const executablePath = process.env.DRE_CHROMIUM_PATH || undefined;
-  browser = await chromium.launch({ executablePath });
+  browser = await chromium.launch({
+    executablePath,
+    args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+  });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   url = 'http://127.0.0.1:' + server.address().port + prefix;
 });
@@ -92,12 +96,19 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     assert.match(await page.locator('#result').textContent(), /符合假設算術門檻/);
     await page.getByRole('link', { name: '開始第一章' }).click();
     await page.getByRole('heading', { name: '失落的一席' }).waitFor();
+    await page.locator('#scene[data-view="3d"]').waitFor();
     await page.locator('#evidence-records article').last().waitFor();
     assert.equal(await page.locator('#evidence-records article').count(), 4);
     assert.match(await page.locator('#evidence').textContent(), /10 名出席委員/);
     assert.match(await page.locator('#progress-text').textContent(), /0 \/ 3/);
     await noOverflow(page);
-    await capture(page, 'civic-journey-' + width);
+    assert.ok(await page.locator('#scene').evaluate(scene => {
+      const rect = scene.getBoundingClientRect();
+      return rect.top === 0 && rect.left === 0 &&
+        Math.abs(rect.height - innerHeight) <= 1 &&
+        Math.abs(rect.width - document.documentElement.clientWidth) <= 1;
+    }));
+    await capture(page, 'civic-journey-' + width, false);
 
     const walker = page.locator('#walker');
     const entrance = await walker.getAttribute('style');
@@ -108,12 +119,13 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     else await scene.click(ground);
     await page.waitForFunction(previous => document.querySelector('#walker').getAttribute('style') !== previous, entrance);
     await page.reload();
+    await page.locator('#scene[data-view="3d"]').waitFor();
     const initialLocation = await walker.getAttribute('style');
     const locked = page.locator('[data-station="2"]');
     assert.equal(await locked.getAttribute('aria-disabled'), 'true');
     assert.equal(await page.locator('#station-dialog').isVisible(), false);
 
-    const camera = await page.locator('#world').getAttribute('style');
+    const camera = await page.locator('#guide-spot').getAttribute('style');
     const guide = page.getByRole('button', { name: '檔案員' });
     await activate(guide, touch);
     await page.getByRole('dialog', { name: '檔案員' }).waitFor();
@@ -122,7 +134,7 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     await page.waitForFunction(() => document.activeElement.id === 'scene');
     await goToStation(page, '點名桌', touch);
     assert.notEqual(await walker.getAttribute('style'), initialLocation);
-    assert.notEqual(await page.locator('#world').getAttribute('style'), camera);
+    assert.notEqual(await page.locator('#guide-spot').getAttribute('style'), camera);
     assert.equal(await page.locator('#location-name').textContent(), '檔案街');
 
     await page.getByRole('link', { name: '翻閱查證札記' }).click();
@@ -216,6 +228,7 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     await card.waitFor();
     assert.match(await card.inputValue(), /虛構會議.*法源.*2026-12-01/);
     assert.match(await card.inputValue(), /democratic-risk-engine\/journey\//);
+    await page.locator('#game-menu summary').click();
     await page.getByRole('button', { name: '重新探索' }).click();
     assert.match(await page.locator('#progress-text').textContent(), /0 \/ 3/);
     assert.equal(await page.locator('#unlocked').isVisible(), true);
@@ -243,6 +256,7 @@ test('WASD moves in all directions when entering the chapter', async t => {
   }
   assert.equal(await page.locator(':focus').getAttribute('id'), 'scene');
 
+  await page.locator('#game-menu summary').click();
   const nav = page.getByRole('link', { name: '公開證據' });
   await nav.focus();
   const position = await walker.getAttribute('style');
@@ -295,18 +309,17 @@ test('keyboard movement and map fallback work with storage and evidence unavaila
   assert.match(await page.getByRole('link', { name: '全國法規資料庫' }).getAttribute('href'), /law\.moj\.gov\.tw/);
 });
 
-test('a mobile joystick drag discovers a landmark without clicking an interaction', async t => {
+test('a mobile left-side drag moves the joystick and discovers a landmark', async t => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
   t.after(() => page.close());
   await page.goto(url + 'journey/');
-  const joystick = page.locator('#joystick');
-  await joystick.waitFor();
-  const bounds = await joystick.boundingBox();
-  const x = Math.round(bounds.x + bounds.width / 2);
-  const y = Math.round(bounds.y + bounds.height / 2);
+  await page.locator('#scene[data-view="3d"]').waitFor();
+  const bounds = await page.locator('#scene').boundingBox();
+  const x = Math.round(bounds.x + bounds.width * .27);
+  const y = Math.round(bounds.y + bounds.height * .72);
   const client = await page.context().newCDPSession(page);
   await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
-  await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + 32, y }] });
+  await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + 57, y }] });
   await page.getByRole('dialog', { name: '潮汐留言板' }).waitFor();
   await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await page.getByText('較新的那張補了日期和簽名', { exact: false }).waitFor();
@@ -315,4 +328,68 @@ test('a mobile joystick drag discovers a landmark without clicking an interactio
   await page.waitForFunction(() => document.activeElement.id === 'scene');
   assert.equal(await page.locator('#station-dialog').isVisible(), false);
   assert.equal(await page.locator('#walker').evaluate(node => node.classList.contains('walking')), false);
+});
+
+test('Ocean Flow draws the 3D world and original breakthrough with opt-in audio', async t => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  t.after(() => page.close());
+  await page.addInitScript(() => {
+    const draw = WebGLRenderingContext.prototype.drawArrays;
+    window.webglDraws = { harbor: 0, ascend: 0 };
+    WebGLRenderingContext.prototype.drawArrays = function(...args) {
+      if (this.canvas.id === 'harbor-3d') window.webglDraws.harbor++;
+      if (this.canvas.parentElement?.id === 'ascend') window.webglDraws.ascend++;
+      return draw.apply(this, args);
+    };
+  });
+  await page.goto(url + 'journey/');
+  await page.locator('#scene[data-view="3d"]').waitFor();
+  await page.waitForFunction(() => window.webglDraws.harbor > 50);
+  await capture(page, 'ocean-flow-harbor-390', false);
+  const menu = page.locator('#game-menu summary');
+  await menu.tap();
+  const music = page.waitForResponse(response => response.url().endsWith('/audio/bgm-loop.mp3'));
+  await page.getByRole('button', { name: '播放《洋流》配樂' }).tap();
+  assert.equal((await music).ok(), true);
+  assert.equal(await page.getByRole('button', { name: '靜音' }).getAttribute('aria-pressed'), 'true');
+  await menu.tap();
+
+  const view = await page.locator('#scene').boundingBox();
+  const player = await page.locator('#walker').getAttribute('style');
+  const marker = await page.locator('#guide-spot').getAttribute('style');
+  const client = await page.context().newCDPSession(page);
+  const x = Math.round(view.x + view.width * .62), y = Math.round(view.y + view.height * .69);
+  await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+  await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + 43, y }] });
+  await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  assert.notEqual(await page.locator('#guide-spot').getAttribute('style'), marker);
+  assert.equal(await page.locator('#walker').getAttribute('style'), player);
+
+  await goToStation(page, '點名桌', true);
+  await page.getByText('象靈的試煉', { exact: true }).waitFor();
+  for (const seat of await page.locator('#original-seats button').all()) await seat.tap();
+  await page.getByRole('button', { name: '5 人', exact: true }).tap();
+  await page.locator('#stamp-original').tap();
+  const animation = page.getByRole('dialog', { name: '通過試煉' });
+  await animation.waitFor();
+  await page.waitForFunction(() => window.webglDraws.ascend > 50);
+  await page.locator('#ascend.icon').waitFor();
+  await capture(page, 'ocean-flow-trial-victory-390', false);
+  const victory = page.waitForResponse(response => response.url().endsWith('/audio/victory.mp3'));
+  await animation.getByRole('button', { name: '略過動畫' }).tap();
+  assert.equal((await victory).ok(), true);
+  await closeReward(page, '點名表');
+  await menu.tap();
+  await page.getByRole('button', { name: '切換 2D 地圖' }).tap();
+  await page.locator('#scene[data-view="2d"]').waitFor();
+  await page.getByRole('button', { name: '切換 3D 地圖' }).tap();
+  await page.locator('#scene[data-view="3d"]').waitFor();
+  const fullscreen = page.getByRole('button', { name: '進入全螢幕' });
+  if (await fullscreen.isVisible()) {
+    await fullscreen.tap();
+    await page.waitForFunction(() => document.fullscreenElement?.id === 'trail');
+    await menu.tap();
+    await page.getByRole('link', { name: '傳承之書', exact: true }).tap();
+    await page.waitForFunction(() => !document.fullscreenElement && location.hash === '#book');
+  }
 });
