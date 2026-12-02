@@ -81,14 +81,19 @@ for (const [version, base] of versions) {
       await capture(page, prefix + 'entry');
       const start = page.locator(version === 'original' ? '#title .spirit' : '#title .start');
       await start.click();
+      await page.evaluate(() => document.activeElement?.blur?.());
       await page.waitForFunction(() => document.querySelector('#dialog.show') && Number(getComputedStyle(document.querySelector('#title')).opacity) < .05);
       await capture(page, prefix + 'dialogue');
       for (let line = 0; line < 20 && await page.locator('#dialog.show').count(); line++) {
         if (!mobile) await page.keyboard.press('Enter');
-        else if (await page.locator('#dialog.em').count()) await page.locator('#dialog small').tap();
-        else await page.touchscreen.tap(width / 2, height / 2);
+        else if (await page.locator('#dialog.em').count()) {
+          const box = await page.locator('#dialog small').boundingBox();
+          assert.ok(box, 'expected emphasis dialog confirmation pill');
+          await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+        } else await page.touchscreen.tap(width / 2, height / 2);
       }
       await page.locator('#hud.play').waitFor();
+      await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('#dialog')).opacity) < .05);
       await capture(page, prefix + 'world');
       if (mobile) {
         const input = await page.context().newCDPSession(page);
@@ -109,6 +114,7 @@ for (const [version, base] of versions) {
       }
       await page.locator('#menuBtn').click();
       await page.locator('#settings:not([hidden])').waitFor();
+      await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('#settings')).opacity) > .95);
       const toggle = page.locator('#soundT');
       const muted = await toggle.getAttribute('aria-checked');
       await toggle.click();
@@ -118,6 +124,7 @@ for (const [version, base] of versions) {
       await page.locator('#meBtn').click();
       await page.locator('#itemsBtn').click();
       await page.locator('#items:not([hidden])').waitFor();
+      await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('#items')).opacity) > .95);
       await capture(page, prefix + 'collection');
       assert.deepEqual(errors, []);
       await page.close();

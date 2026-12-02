@@ -823,9 +823,11 @@ body:has(#dialog.show) #hud>*{opacity:0!important;pointer-events:none!important;
 #roar .tap{position:absolute;bottom:calc(5vh + var(--sb));left:0;right:0;text-align:center;font-size:15px;color:var(--dim);opacity:0}
 #roar.go .tap{animation:txtIn .5s ease calc(var(--hit) + 1.5s) forwards}
 @media (orientation:landscape){#roar .pack{grid-template-columns:repeat(4,minmax(0,20vw));margin-top:-18vh}#roar .beast img{max-height:42vh}#roar .txt{bottom:calc(10vh + var(--sb))}#roar h2{font-size:32px;margin-bottom:4px}#roar.flows .pack{grid-template-columns:repeat(3,minmax(0,24vw))}#roar.flows .b0{grid-column:auto;width:auto}#roar.tales .pack{grid-template-columns:repeat(4,minmax(0,22vw));margin-top:-14vh}#roar.tales .b6{grid-column:auto}#roar .book{width:min(30vh,140px)}#roar .cv em{font-size:min(5vh,22px)}}
-.redeemgo,#radarBtn,#stampBtn,.film-btn,.row:has(#demoSt),#avPick input[type=file],.upload,.langs{display:none!important}
+.redeemgo,#radarBtn,#stampBtn,.film-btn,.row:has(#demoSt),.row:has(.langs),#avPick input[type=file],.upload,.langs{display:none!important}
 #title .modes a{color:#fff;text-shadow:0 1px 3px #000;text-decoration:underline;text-align:center;font-size:15px}
 #title h1{font-size:clamp(32px,9vw,76px)}
+#title.calm h1{font-size:clamp(36px,11.5vw,68px)}
+#title.calm .fold{transition:opacity .15s,max-height .15s,margin .15s}
 #bigmap .navpair .navgo,#quest .navpair .navgo{display:inline-flex}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
@@ -990,7 +992,7 @@ body:has(#dialog.show) #hud>*{opacity:0!important;pointer-events:none!important;
   window.armTitle = () => { clearTimeout(tT); title.classList.remove('calm'); tT = setTimeout(() => small() && flip(true), 3000); };
   if (!document.getElementById('launch').classList.contains('show')) armTitle();
   title.addEventListener('pointerdown', e => {
-    if (e.target.closest('button')) return;
+    if (e.target.closest('button, a')) return;
     flip(false); clearTimeout(tT);
     tT = setTimeout(() => small() && flip(true), 8000);
   });

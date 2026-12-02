@@ -612,6 +612,7 @@ function openNav() {
   P.x = pos[0]; P.z = pos[2] + 1.5;
   P.y = P.ry = footGround(P.x, P.z); P.vx = P.vz = P.vy = 0;
   cam.tx = P.x; cam.tz = P.z; cam.yaw = Math.PI;
+  setAct(null);
   openGuide();
 }
 document.addEventListener('click', e => {
@@ -1221,7 +1222,7 @@ function nearHint(sp, d) {
 function discover(sp) {
   breakthrough();
   sp.found = true; G.bonus = (G.bonus || 0) + 1; sfx.pick(); setTimeout(() => sfx.pick(), 120);
-  showCard(sp.name, sp.area, sp.text, t('discovered', { n: SPOTS.filter(s => s.found).length, m: SPOTS.length }), sp.id, true);
+  showCard(sp.name, sp.area, sp.text, t('discovered', { n: SPOTS.filter(s => s.found).length, m: SPOTS.length }), sp.id, false);
 }
 // 臺北旅遊網 Open API 的介紹與照片（由 tools/fetch-taipei-travel.mjs 產生；沒有檔案時就只用遊戲內文字）
 let TT = null, CM = null;

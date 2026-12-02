@@ -136,8 +136,9 @@
 - 最新 [GAME-DESIGN.md](GAME-DESIGN.md)、[AGENTS.md](AGENTS.md)、[README.md](README.md) 與 [Issue #2](https://github.com/seasu/democratic-risk-engine/issues/2) 已統一開發方向、專案限定使用許可及可重現驗收。所有者有權授權的原創項目可用於 DRE 公開提交及部署；共同權利及第三方條款仍適用。
 - 本次為產品規格交付，未修改遊戲程式、未執行新移植或瀏覽器測試；既有兩章成果保留。下一步由 Codex 按 Issue #2 實作、測試及提交 PR，監督依 GitHub 最新驗收證據進行。無新增費用。
 
-## 2026-12-02 — 完整《洋流》基底重建
+## 2026-12-02 — 完整《洋流》基底重建與雙入口驗收
 
-分支 codex/whole-game-baseline 從 cba5c19 建立。遊戲採用固定來源 5c8e40a2 的入口、場景及主迴圈，原港灣框架已從新版移除。首頁提供遊戲與獨立觀測台入口。兩章教材、舊存檔、公開證據與決議門檻運算接入新入口。[來源與重現指令](docs/journey/ocean-flow/SOURCE.md)
-
-分項驗收結果與已知差異由本次 PR 及 [Issue #2](https://github.com/seasu/democratic-risk-engine/issues/2) 追蹤。實體手機手感及實際學習成效待驗。
+- 自 `cba5c19` 切出原型重構（原 `codex/whole-game-baseline` @ `42cffdf`），因原雲端工作階段額度耗盡，依安全接續原則另開隔離分支 `antigravity/whole-game-baseline` 完成修復與完整驗收。
+- 遊戲以固定來源 `seasu/ocean-flow@5c8e40a2` 完整入口、場景與主迴圈為基底（僅針對隱私、學習進度橋接與版面調整六個檔案，詳見 [SOURCE.md](docs/journey/ocean-flow/SOURCE.md)）；統一首頁提供「民主修煉之旅」與獨立「民主制度觀測台」兩大入口，保留舊公開錨點與兩章六站教材、存檔遷移與公開證據。
+- 修復傳送至下一任務點時殘留前站提示、第二章景點卡片蓋住試煉按鈕、設定頁空語言列、手機標題重疊與測試截圖穩定性問題。實跑 16 項門檻算術測試及 15 項證據／雙入口／全遊戲並排 Chromium 測試（320px、390×844、1440×900，含原版 vs. DRE 同狀態截圖、觸控與鍵盤、低動態、無 WebGL 與資料失敗備援）全數通過。
+- 實機 iOS Safari／Android Chrome 手感、線上 Pages 部署後實測及長期學習成效仍待驗證。分項 UX-01 至 UX-06 驗收結果記錄於本次 PR 與 [Issue #2](https://github.com/seasu/democratic-risk-engine/issues/2)。無新增費用，未修改洋流原 repo。
