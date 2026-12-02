@@ -389,7 +389,7 @@ test('Ocean Flow draws the 3D world and original breakthrough with opt-in audio'
     await fullscreen.tap();
     await page.waitForFunction(() => document.fullscreenElement?.id === 'trail');
     await menu.tap();
-    await page.getByRole('link', { name: '傳承之書' }).tap();
+    await page.getByRole('link', { name: '傳承之書', exact: true }).tap();
     await page.waitForFunction(() => !document.fullscreenElement && location.hash === '#book');
   }
 });
