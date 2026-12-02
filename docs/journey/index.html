@@ -10,6 +10,7 @@
   <script src="harbor-map.js" defer></script>
   <script src="archive.js" defer></script>
   <script src="archive-puzzles.js" defer></script>
+  <script src="harbor-quests.js" defer></script>
   <script src="journey.js" defer></script>
 </head>
 <body>
@@ -32,7 +33,7 @@
           </div>
           <div class="game" id="game" hidden>
             <div class="scene-heading">
-              <div><h2 id="location-name">潮汐碼頭</h2><p id="progress-text">0 / 3 件線索</p></div>
+              <div><h2 id="location-name">潮汐碼頭</h2><p id="progress-text">0 / 6 件線索</p></div>
             </div>
             <div id="scene" class="scene" role="group" aria-label="港灣探索地圖" aria-describedby="controls-hint" tabindex="0">
               <canvas id="harbor-3d" hidden aria-hidden="true"></canvas>
@@ -50,6 +51,9 @@
               <button type="button" class="spot" data-station="0"><span aria-hidden="true">!</span> 點名桌</button>
               <button type="button" class="spot" data-station="1"><span aria-hidden="true">○</span> 更正臺</button>
               <button type="button" class="spot" data-station="2"><span aria-hidden="true">○</span> 收訊臺</button>
+              <button type="button" class="spot" data-station="3"><span aria-hidden="true">○</span> 潮口告示亭</button>
+              <button type="button" class="spot" data-station="4"><span aria-hidden="true">○</span> 防波堤巡查點</button>
+              <button type="button" class="spot" data-station="5"><span aria-hidden="true">○</span> 港報局</button>
               <button type="button" class="spot landmark" data-landmark="0"><span aria-hidden="true">✦</span> 舊燈塔</button>
               <button type="button" class="spot landmark" data-landmark="1"><span aria-hidden="true">✦</span> 潮汐留言板</button>
               </div>
@@ -74,18 +78,26 @@
               <button id="sound-toggle" type="button" aria-pressed="false">播放《洋流》配樂</button>
               <button id="view-toggle" type="button" aria-pressed="false" hidden>切換 2D 地圖</button>
             </div>
+            <section class="quest-journal" aria-labelledby="quest-heading">
+              <h3 id="quest-heading">任務日誌</h3>
+              <div id="quest-list"></div>
+            </section>
             <p id="controls-hint" class="muted">手機拖曳左半邊移動、右半邊轉鏡頭，也可點地面。靠近獸靈就會觸發事件。桌機可用方向鍵或 WASD。</p>
             <div class="cultivation" id="cultivation">
               <span>查證修為</span>
               <span class="gems" aria-hidden="true"><span>◆</span><span>◆</span><span>◆</span></span>
-              <span id="cultivation-score">0 / 3</span>
+              <span id="cultivation-score">0 / 6</span>
             </div>
             <div class="inventory" aria-label="已收集線索">
               <span>線索袋</span>
               <span data-item="0" class="item">點名表</span>
               <span data-item="1" class="item">簽認版</span>
               <span data-item="2" class="item">查證章</span>
+              <span data-item="3" class="item">公告時間線</span>
+              <span data-item="4" class="item">範圍核對表</span>
+              <span data-item="5" class="item">更正公報</span>
               <button id="replay" type="button" hidden>重新探索</button>
+              <button id="resume-journey" type="button" hidden>回到原進度</button>
             </div>
               </div>
             </details>
@@ -147,9 +159,24 @@
                 <button type="button" id="file-case" disabled>歸檔 · 保留未知</button>
               </div>
             </div>
+            <div class="station-task task-body" data-task="3" hidden>
+              <p class="label">虛構港灣 · 公告的時間線</p>
+              <p>一張「全港停航」的截圖正在轉傳。到告示亭找到三張記錄，按日期從早到晚放回時間線。</p>
+              <div id="publication-timeline"></div>
+            </div>
+            <div class="station-task task-body" data-task="4" hidden>
+              <p class="label">虛構港灣 · 更正的適用範圍</p>
+              <p>港務站的更正版寫著：4 月 15 日，東碼頭維修，西碼頭照常。把巡查牌放到對應的碼頭。</p>
+              <div id="dock-check"></div>
+            </div>
+            <div class="station-task task-body" data-task="5" hidden>
+              <p class="label">虛構港灣 · 港報局的更正</p>
+              <p>你要幫居民查清明天從哪裡搭船。把三張資料卡放進公報的合適欄位，留下原投稿與更正來源。</p>
+              <div id="public-bulletin"></div>
+            </div>
             <div id="guide" class="task-body" hidden>
               <p class="label">阿汐 · 港灣檔案員</p>
-              <p>「我得在潮水漲上來前把今晚的紀錄歸檔。點名桌上留了張沒蓋章的表，幫我看看它寫了什麼？」</p>
+              <p id="guide-dialogue"></p>
               <p>「核對時，留意每份紀錄的規則和版本。有新線索就記進袋裡。」</p>
               <form method="dialog"><button type="submit">繼續探索</button></form>
             </div>
@@ -196,6 +223,12 @@
               <a href="#evidence" data-evidence="cec-meeting-621-attendance">看看真的會議紀錄有哪些資料 ↗</a>
             </details>
           </div>
+          <div id="chapter-two-notes" hidden>
+            <h3>錯時的公告</h3>
+            <details data-note="3" hidden><summary>公告時間線｜原刊、修正、轉傳</summary><p>轉傳日期較新，內容仍可能引用舊版。比較原公告與修正公告的日期和出處。</p></details>
+            <details data-note="4" hidden><summary>範圍核對表｜東西碼頭</summary><p>公告只限制列明的範圍。一處碼頭維修，不能推成所有碼頭停航。</p></details>
+            <details data-note="5" hidden><summary>更正公報｜保留更正線索</summary><p>更正要能核對日期、適用範圍與來源。舊版留作版本紀錄，居民才能查回差異。</p></details>
+          </div>
           <a href="../#about">閱讀公開傳承之書 ↗</a>
         </aside>
       </div>
@@ -205,6 +238,7 @@
         <p id="locked">收齊檔案室的三件線索，即可解鎖「決議門檻觀測」。</p>
         <div id="unlocked" hidden>
           <p class="achievement">成就已取得｜證據追跡者</p>
+          <p id="second-achievement" class="achievement" hidden>成就已取得｜港灣校訂員</p>
           <article class="panel">
             <h3>決議門檻觀測</h3>
             <p>查看目前可核對的法源，以及判讀實際會議前仍缺少的資料。</p>

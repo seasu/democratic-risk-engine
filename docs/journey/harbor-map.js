@@ -8,7 +8,14 @@ const harborEntrance = { x: 501, y: 540 };
 const archiveStations = [
   { name: '點名桌', guardian: '象靈', beast: 'elephant', item: '點名表', x: 244, y: 381, guidance: '沿碼頭往西，到檔案街找點名表。' },
   { name: '更正臺', guardian: '虎靈', beast: 'tiger', item: '簽認版', x: 510, y: 211, guidance: '往北走到石階廣場，找簽認補登單。' },
-  { name: '收訊臺', guardian: '豹靈', beast: 'leopard', item: '查證章', x: 855, y: 446, guidance: '沿東邊步道走到海岬，查證新消息。' }
+  { name: '收訊臺', guardian: '豹靈', beast: 'leopard', item: '查證章', x: 855, y: 446, guidance: '沿東邊步道走到海岬，查證新消息。' },
+  { name: '潮口告示亭', guardian: '獅靈', beast: 'lion', item: '公告時間線', x: 622, y: 545, guidance: '新任務：到潮口告示亭追查一則過時的停航消息。' },
+  { name: '防波堤巡查點', guardian: '豹靈', beast: 'leopard', item: '範圍核對表', x: 922, y: 344, guidance: '到防波堤巡查點確認哪些碼頭受影響。' },
+  { name: '港報局', guardian: '虎靈', beast: 'tiger', item: '更正公報', x: 639, y: 226, guidance: '把證據帶到港報局，編成可供居民核對的更正公告。' }
+];
+const harborChapters = [
+  { title: '失落的一席', end: 3, achievement: '證據追跡者' },
+  { title: '錯時的公告', end: 6, achievement: '港灣校訂員' }
 ];
 const archiveGuide = { name: '檔案員', x: 429, y: 482 };
 const harborLandmarks = [
@@ -27,7 +34,7 @@ const harborCoast = [[82, 73], [211, 49], [309, 83], [468, 52], [590, 73], [770,
     [619, 658], [511, 625], [339, 651], [194, 625], [86, 647], [59, 560], [60, 151]];
 const westRoad = [[501, 582], [501, 507], [431, 480], [350, 420], [244, 382], [167, 319]];
 const eastRoad = [[368, 419], [442, 326], [510, 212], [625, 226], [743, 201], [859, 186], [874, 310], [855, 446], [718, 540], [625, 564], [501, 582]];
-const harborRoads = [westRoad, eastRoad];
+const harborRoads = [westRoad, eastRoad, [[874, 310], [922, 344]]];
 const harborBuildings = [[193, 315, '#38666a'], [277, 299, '#587c75'],
   [458, 137, '#8d5e4a'], [586, 147, '#89694c'], [900, 379, '#3b6367']];
 

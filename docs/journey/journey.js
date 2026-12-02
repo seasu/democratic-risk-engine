@@ -1,7 +1,10 @@
 'use strict';
 
 const byId = id => document.getElementById(id);
-const storageKey = 'dre.civic-journey.chapter-one.v1';
+const legacyStorageKey = 'dre.civic-journey.chapter-one.v1';
+const storageKey = 'dre.civic-journey.harbor.v2';
+const chapterOneEnd = harborChapters[0].end;
+const totalQuests = archiveStations.length;
 const saveStatus = byId('save-status');
 const dialog = byId('station-dialog');
 const tasks = Array.from(dialog.querySelectorAll('.station-task'));
@@ -13,11 +16,16 @@ let latestReward = -1;
 let playAscend = null;
 let sound = null;
 let replaying = false;
+let progressBeforeReplay = 0;
 let closeTarget = null;
 
 function parseProgress(value) {
-  const limit = archiveStations.length;
-  return /^[0-9]$/.test(value ?? '') && Number(value) <= limit ? Number(value) : 0;
+  return /^\d+$/.test(value ?? '') && Number(value) <= totalQuests ? Number(value) : 0;
+}
+
+function readSavedProgress() {
+  const legacy = Math.min(chapterOneEnd, parseProgress(localStorage.getItem(legacyStorageKey)));
+  return Math.max(legacy, parseProgress(localStorage.getItem(storageKey)));
 }
 
 function showStorageUnavailable() {
@@ -25,34 +33,62 @@ function showStorageUnavailable() {
 }
 
 try {
-  completed = parseProgress(localStorage.getItem(storageKey));
+  completed = readSavedProgress();
 } catch {
   showStorageUnavailable();
 }
 
 const archive = createArchive({ scene: byId('scene'), onInteract: openStation });
 
+function renderJournal() {
+  const list = byId('quest-list');
+  const sets = harborChapters.map((chapter, index) => {
+    const start = harborChapters[index - 1]?.end ?? 0;
+    const held = Math.max(0, Math.min(chapter.end, completed) - start);
+    const section = document.createElement('section');
+    const title = document.createElement('h4');
+    title.textContent = chapter.title + ' · ' + held + ' / ' + (chapter.end - start);
+    const tasks = document.createElement('ol');
+    for (let i = start; i < chapter.end; i++) {
+      const item = document.createElement('li');
+      const state = i < completed ? '已完成' : i === completed ? '進行中' : '待解鎖';
+      item.textContent = archiveStations[i].name + ' · ' + state;
+      if (i === completed) item.className = 'current-quest';
+      tasks.append(item);
+    }
+    section.append(title, tasks);
+    return section;
+  });
+  list.replaceChildren(...sets);
+}
+
 function renderProgress() {
-  const total = archiveStations.length;
-  byId('progress-text').textContent = completed + ' / ' + total + ' 件線索';
-  const hasAchievement = completed === total || replaying;
+  const earned = Math.max(completed, progressBeforeReplay);
+  const chapter = harborChapters.find(item => completed < item.end) ?? harborChapters.at(-1);
+  byId('chapter-title').textContent = chapter.title;
+  document.title = chapter.title + '｜Civic Journey';
+  byId('progress-text').textContent = completed + ' / ' + totalQuests + ' 件線索';
+  const hasAchievement = earned >= chapterOneEnd;
   byId('locked').hidden = hasAchievement;
   byId('unlocked').hidden = !hasAchievement;
-  byId('replay').hidden = completed !== total;
-  byId('cultivation').dataset.level = String(completed);
-  byId('cultivation-score').textContent = completed + ' / ' + total;
+  byId('second-achievement').hidden = earned < totalQuests;
+  byId('replay').hidden = replaying || completed < chapterOneEnd;
+  byId('resume-journey').hidden = !replaying;
+  byId('cultivation').dataset.level = String(Math.min(completed, 3));
+  byId('cultivation-score').textContent = completed + ' / ' + totalQuests;
   for (const item of document.querySelectorAll('.item')) {
     const index = Number(item.dataset.item);
-    const collected = index < completed;
+    const collected = index < earned;
     item.classList.toggle('collected', collected);
     item.textContent = (collected ? '✓ ' : '○ ') + archiveStations[index].item;
   }
   const notes = byId('field-notes');
-  const collected = replaying ? total : completed;
-  notes.hidden = collected === 0;
-  for (const note of notes.querySelectorAll('[data-note]')) {
-    note.hidden = Number(note.dataset.note) >= collected;
+  notes.hidden = earned === 0;
+  byId('chapter-two-notes').hidden = earned <= chapterOneEnd;
+  for (const note of byId('book').querySelectorAll('[data-note]')) {
+    note.hidden = Number(note.dataset.note) >= earned;
   }
+  renderJournal();
   archive.setProgress(completed);
 }
 
@@ -67,6 +103,13 @@ function openStation(index) {
   byId('guardian-name').textContent = guardian ? guardian + '的試煉' : '';
   if (landmark) byId('landmark-story').textContent = landmark.story;
   guide.hidden = !talking;
+  if (talking) {
+    byId('guide-dialogue').textContent = completed < chapterOneEnd
+      ? '「我得在潮水漲上來前把今晚的紀錄歸檔。點名桌上留了張沒蓋章的表，幫我看看它寫了什麼？」'
+      : completed < totalQuests
+        ? '「有人拿著全港停航的截圖來問我。潮口告示亭留著兩版公告，去看看當時到底更正了什麼。」'
+        : '「更正公報貼好了。居民現在知道西碼頭照常，也能查到這版消息的來源。」';
+  }
   tasks.forEach((task, i) => { task.hidden = i !== index; });
   reward.hidden = true;
   dialog.showModal();
@@ -98,7 +141,7 @@ function finishPuzzle(index, message) {
     completed++;
     if (!replaying) {
       try {
-        completed = Math.max(completed, parseProgress(localStorage.getItem(storageKey)));
+        completed = Math.max(completed, readSavedProgress());
         localStorage.setItem(storageKey, String(completed));
       } catch {
         showStorageUnavailable();
@@ -109,12 +152,18 @@ function finishPuzzle(index, message) {
   tasks[index].hidden = true;
   byId('reward-title').textContent = (collected ? '線索入袋｜' : '再次核對｜') + archiveStations[index].item;
   byId('reward-feedback').textContent = message;
-  byId('reward-next').textContent = collected
-    ? (archiveStations[completed]
-        ? archiveStations[completed].name + '的燈亮了。回到地圖繼續探索。'
-        : '成就解鎖｜證據追跡者。個人觀測台已開啟。')
-    : '已收集的線索留在線索袋。';
-  const reachedBreakthrough = collected && completed === archiveStations.length;
+  const achieved = collected ? harborChapters.find(chapter => chapter.end === index + 1) : null;
+  const next = archiveStations[completed];
+  let nextMessage = '已收集的線索留在線索袋。';
+  if (achieved?.end === chapterOneEnd) {
+    nextMessage = '成就解鎖｜證據追跡者。阿汐傳來新任務《錯時的公告》，到潮口告示亭繼續。';
+  } else if (achieved) {
+    nextMessage = '成就解鎖｜' + achieved.achievement + '。居民可以回查你發布的更正公報。';
+  } else if (collected && next) {
+    nextMessage = next.name + '的燈亮了。回到地圖繼續探索。';
+  }
+  byId('reward-next').textContent = nextMessage;
+  const reachedBreakthrough = Boolean(achieved);
   reward.classList.toggle('breakthrough', reachedBreakthrough);
   byId('breakthrough').hidden = !reachedBreakthrough;
   byId('guardian-name').hidden = true;
@@ -123,7 +172,7 @@ function finishPuzzle(index, message) {
   if (!collected) return;
   if (playAscend && byId('scene').dataset.view === '3d' &&
       !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    playAscend(index + 1, {
+    playAscend(Math.min(index + 1, 4), {
       name: archiveStations[index].guardian + ' · ' + archiveStations[index].item,
       final: reachedBreakthrough
     }).then(() => {
@@ -153,6 +202,7 @@ import('./ocean-flow/audio.js').then(module => {
 import('./ocean-flow/ascend.js').then(module => { playAscend = module.ascend; }).catch(() => {});
 
 const puzzles = createArchivePuzzles(dialog, finishPuzzle);
+const followUp = createHarborQuests(finishPuzzle);
 renderProgress();
 byId('game').hidden = false;
 document.body.classList.add('game-ready');
@@ -189,19 +239,39 @@ for (const link of document.querySelectorAll('#game-menu nav a, [data-book]')) {
 }
 
 
-byId('replay').addEventListener('click', () => {
+function restartExploration() {
   gameMenu.open = false;
-  replaying = true;
-  completed = 0;
   puzzles.reset();
+  followUp.reset();
   archive.returnToEntrance();
   renderProgress();
   byId('scene').focus();
+}
+
+byId('replay').addEventListener('click', () => {
+  replaying = true;
+  progressBeforeReplay = completed;
+  completed = 0;
+  restartExploration();
+});
+
+byId('resume-journey').addEventListener('click', () => {
+  completed = progressBeforeReplay;
+  progressBeforeReplay = 0;
+  replaying = false;
+  try {
+    completed = Math.max(completed, readSavedProgress());
+  } catch {
+    showStorageUnavailable();
+  }
+  restartExploration();
 });
 
 window.addEventListener('storage', event => {
-  const saved = parseProgress(event.newValue);
-  if (replaying || event.key !== storageKey || saved <= completed) return;
+  if (replaying || (event.key !== storageKey && event.key !== legacyStorageKey)) return;
+  const saved = event.key === legacyStorageKey
+    ? Math.min(chapterOneEnd, parseProgress(event.newValue)) : parseProgress(event.newValue);
+  if (saved <= completed) return;
   completed = saved;
   renderProgress();
 });

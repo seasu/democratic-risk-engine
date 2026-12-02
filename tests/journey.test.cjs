@@ -94,13 +94,13 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     });
     await page.goto(url);
     assert.match(await page.locator('#result').textContent(), /符合假設算術門檻/);
-    await page.getByRole('link', { name: '開始第一章' }).click();
+    await page.getByRole('link', { name: '進入遊戲' }).click();
     await page.getByRole('heading', { name: '失落的一席' }).waitFor();
     await page.locator('#scene[data-view="3d"]').waitFor();
     await page.locator('#evidence-records article').last().waitFor();
     assert.equal(await page.locator('#evidence-records article').count(), 4);
     assert.match(await page.locator('#evidence').textContent(), /10 名出席委員/);
-    assert.match(await page.locator('#progress-text').textContent(), /0 \/ 3/);
+    assert.match(await page.locator('#progress-text').textContent(), /0 \/ 6/);
     await noOverflow(page);
     assert.ok(await page.locator('#scene').evaluate(scene => {
       const rect = scene.getBoundingClientRect();
@@ -163,9 +163,9 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     await page.locator('.burst').waitFor();
     assert.match(await page.locator('.item.collected').textContent(), /點名表/);
     assert.equal(await page.locator('[data-station="1"]').getAttribute('aria-disabled'), 'false');
-    assert.match(await page.locator('#progress-text').textContent(), /1 \/ 3/);
+    assert.match(await page.locator('#progress-text').textContent(), /1 \/ 6/);
     await page.reload();
-    assert.match(await page.locator('#progress-text').textContent(), /1 \/ 3/);
+    assert.match(await page.locator('#progress-text').textContent(), /1 \/ 6/);
     assert.equal(await page.locator('[data-note="0"]').isVisible(), true);
     assert.equal(await page.locator('[data-note="1"]').isVisible(), false);
 
@@ -208,12 +208,15 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     await capture(page, 'station-c-' + width, false);
     await activate(page.locator('#file-case'), touch);
     await page.getByText('境界突破', { exact: true }).waitFor();
-    assert.equal(await page.locator('#cultivation-score').textContent(), '3 / 3');
+    assert.equal(await page.locator('#cultivation-score').textContent(), '3 / 6');
+    await page.getByText('阿汐傳來新任務', { exact: false }).waitFor();
+    assert.equal(await page.locator('[data-station="3"]').getAttribute('aria-disabled'), 'false');
+    assert.equal(await page.locator('[data-station="4"]').getAttribute('aria-disabled'), 'true');
     await closeReward(page, '查證章');
     await page.getByText('成就已取得｜證據追跡者').waitFor();
     await noOverflow(page);
     await page.reload();
-    assert.match(await page.locator('#progress-text').textContent(), /3 \/ 3/);
+    assert.match(await page.locator('#progress-text').textContent(), /3 \/ 6/);
     assert.equal(await page.locator('.item.collected').count(), 3);
     assert.equal(await page.locator('#field-notes details:visible').count(), 3);
     await page.locator('[data-note="1"] summary').click();
@@ -230,11 +233,14 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     assert.match(await card.inputValue(), /democratic-risk-engine\/journey\//);
     await page.locator('#game-menu summary').click();
     await page.getByRole('button', { name: '重新探索' }).click();
-    assert.match(await page.locator('#progress-text').textContent(), /0 \/ 3/);
+    assert.match(await page.locator('#progress-text').textContent(), /0 \/ 6/);
     assert.equal(await page.locator('#unlocked').isVisible(), true);
     assert.equal(await page.locator('#field-notes details:visible').count(), 3);
+    await page.locator('#game-menu summary').click();
+    await page.getByRole('button', { name: '回到原進度' }).click();
+    assert.match(await page.locator('#progress-text').textContent(), /3 \/ 6/);
     await page.reload();
-    assert.match(await page.locator('#progress-text').textContent(), /3 \/ 3/);
+    assert.match(await page.locator('#progress-text').textContent(), /3 \/ 6/);
     assert.deepEqual(errors, []);
   });
 }
@@ -323,7 +329,7 @@ test('a mobile left-side drag moves the joystick and discovers a landmark', asyn
   await page.getByRole('dialog', { name: '潮汐留言板' }).waitFor();
   await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await page.getByText('較新的那張補了日期和簽名', { exact: false }).waitFor();
-  assert.match(await page.locator('#progress-text').textContent(), /0 \/ 3/);
+  assert.match(await page.locator('#progress-text').textContent(), /0 \/ 6/);
   await page.getByRole('button', { name: '繼續探索' }).tap();
   await page.waitForFunction(() => document.activeElement.id === 'scene');
   assert.equal(await page.locator('#station-dialog').isVisible(), false);
@@ -392,4 +398,65 @@ test('Ocean Flow draws the 3D world and original breakthrough with opt-in audio'
     await page.getByRole('link', { name: '傳承之書', exact: true }).tap();
     await page.waitForFunction(() => !document.fullscreenElement && location.hash === '#book');
   }
+});
+
+test('an existing chapter-one save can play, resume and finish the second quest arc', async t => {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'reduce'
+  });
+  t.after(() => page.close());
+  await page.addInitScript(() => {
+    localStorage.setItem('dre.civic-journey.chapter-one.v1', '3');
+  });
+  await page.goto(url + 'journey/');
+  await page.locator('#scene[data-view="3d"]').waitFor();
+  assert.match(await page.locator('#progress-text').textContent(), /3 \/ 6/);
+  await page.getByRole('heading', { name: '錯時的公告', exact: true }).waitFor();
+  await page.locator('#game-menu summary').tap();
+  const journal = page.locator('#quest-list');
+  assert.match(await journal.textContent(), /失落的一席 · 3 \/ 3/);
+  assert.match(await journal.textContent(), /潮口告示亭 · 進行中/);
+  await capture(page, 'harbor-quest-journal-390', false);
+  await page.locator('#game-menu summary').tap();
+
+  async function placeCard(text, destination) {
+    await page.getByRole('button', { name: text }).tap();
+    await page.getByRole('button', { name: destination }).tap();
+  }
+  await goToStation(page, '潮口告示亭', true);
+  await placeCard('4/14 · 轉傳截圖', '① 最早');
+  assert.match(await page.locator('#publication-timeline [role="status"]').textContent(), /轉傳日和原公告日/);
+  assert.equal(await page.getByRole('button', { name: '收錄公告時間線' }).isEnabled(), false);
+  await placeCard('4/12 · 原公告', '① 最早');
+  await placeCard('4/13 · 修正公告', '② 其次');
+  await placeCard('4/14 · 轉傳截圖', '③ 最晚');
+  await capture(page, 'harbor-quest-timeline-390', false);
+  await page.getByRole('button', { name: '收錄公告時間線' }).tap();
+  await closeReward(page, '公告時間線');
+  await page.reload();
+  assert.match(await page.locator('#progress-text').textContent(), /4 \/ 6/);
+  assert.equal(await page.locator('[data-station="4"]').getAttribute('aria-disabled'), 'false');
+  assert.equal(await page.locator('[data-station="5"]').getAttribute('aria-disabled'), 'true');
+
+  await goToStation(page, '防波堤巡查點', true);
+  await placeCard('東碼頭巡查牌', /^西碼頭\s*空$/);
+  assert.match(await page.locator('#dock-check [role="status"]').textContent(), /碼頭不相符/);
+  await placeCard('東碼頭巡查牌', /^東碼頭\s*空$/);
+  await placeCard('西碼頭巡查牌', /^西碼頭\s*空$/);
+  await page.getByRole('button', { name: '保存巡查結果' }).tap();
+  await closeReward(page, '範圍核對表');
+
+  await goToStation(page, '港報局', true);
+  await placeCard('居民轉傳原文', '核對來源');
+  assert.equal(await page.getByRole('button', { name: '公開更正公報' }).isEnabled(), false);
+  await placeCard('最新航班提醒', '更正內容');
+  await placeCard('港務站修正版', '核對來源');
+  await placeCard('居民轉傳原文', '保留原投稿');
+  await page.getByRole('button', { name: '公開更正公報' }).tap();
+  await page.getByText('成就解鎖｜港灣校訂員。居民可以回查你發布的更正公報。').waitFor();
+  await closeReward(page, '更正公報');
+  await page.reload();
+  assert.match(await page.locator('#progress-text').textContent(), /6 \/ 6/);
+  await page.getByText('成就已取得｜港灣校訂員').waitFor();
+  assert.equal(await page.locator('#chapter-two-notes details:visible').count(), 3);
 });
