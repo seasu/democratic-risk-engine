@@ -245,22 +245,35 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
   });
 }
 
-test('WASD moves in all directions when entering the chapter', async t => {
-  const page = await browser.newPage();
+test('arrow keys and WASD move in all directions without clicking the map', async t => {
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
   t.after(() => page.close());
-  await page.goto(url + 'journey/');
   const walker = page.locator('#walker');
-  for (const [key, axis, sign] of [['a', 'left', -1], ['D', 'left', 1], ['w', 'top', -1], ['S', 'top', 1]]) {
-    const start = await walker.evaluate((node, axis) => parseFloat(node.style[axis]), axis);
-    await page.keyboard.down(key);
-    await page.waitForFunction(({ axis, start, sign }) => {
-      const position = parseFloat(document.getElementById('walker').style[axis]);
-      return (position - start) * sign > 0.5;
-    }, { axis, start, sign });
-    await page.keyboard.up(key);
-    await page.waitForFunction(() => !document.getElementById('walker').classList.contains('walking'));
+  for (const keys of [['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'], ['a', 'D', 'w', 'S']]) {
+    await page.goto(url + 'journey/');
+    await page.locator('#scene[data-view="3d"]').waitFor();
+    assert.equal(await page.evaluate(() => document.activeElement === document.body), true);
+    for (const [index, key] of keys.entries()) {
+      const [axis, sign] = [['left', -1], ['left', 1], ['top', -1], ['top', 1]][index];
+      const start = await walker.evaluate((node, axis) => parseFloat(node.style[axis]), axis);
+      await page.keyboard.down(key);
+      await page.waitForFunction(({ axis, start, sign }) => {
+        const position = parseFloat(document.getElementById('walker').style[axis]);
+        return (position - start) * sign > 0.5;
+      }, { axis, start, sign });
+      await page.keyboard.up(key);
+      await page.waitForFunction(() => !document.getElementById('walker').classList.contains('walking'));
+    }
+    assert.equal(await page.locator(':focus').getAttribute('id'), 'scene');
+    assert.equal(await page.evaluate(() => scrollY), 0);
   }
-  assert.equal(await page.locator(':focus').getAttribute('id'), 'scene');
+  const beforeTap = await walker.evaluate(node => parseFloat(node.style.left));
+  await page.locator('#scene').evaluate(scene => {
+    const key = { key: 'ArrowLeft', code: 'ArrowLeft', bubbles: true, cancelable: true };
+    scene.dispatchEvent(new KeyboardEvent('keydown', key));
+    scene.dispatchEvent(new KeyboardEvent('keyup', key));
+  });
+  await page.waitForFunction(start => parseFloat(document.getElementById('walker').style.left) < start, beforeTap);
 
   await page.locator('#game-menu summary').click();
   const nav = page.getByRole('link', { name: '公開證據' });
@@ -268,6 +281,21 @@ test('WASD moves in all directions when entering the chapter', async t => {
   const position = await walker.getAttribute('style');
   await page.keyboard.press('a');
   assert.equal(await walker.getAttribute('style'), position);
+});
+
+test('the full-size desktop uses a bounded WebGL drawing buffer', async t => {
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 2 });
+  t.after(() => page.close());
+  await page.goto(url + 'journey/');
+  await page.locator('#scene[data-view="3d"]').waitFor();
+  const result = await page.locator('#harbor-3d').evaluate(canvas => ({
+    pixels: canvas.width * canvas.height,
+    aspectError: Math.abs(canvas.width / canvas.height - canvas.clientWidth / canvas.clientHeight),
+    antialias: canvas.getContext('webgl').getContextAttributes().antialias
+  }));
+  assert.ok(result.pixels > 1_400_000 && result.pixels < 1_510_000);
+  assert.ok(result.aspectError < .01);
+  assert.equal(result.antialias, false);
 });
 
 test('keyboard movement and map fallback work with storage and evidence unavailable', async t => {
@@ -368,7 +396,7 @@ test('Ocean Flow draws the 3D world and original breakthrough with opt-in audio'
   await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
   await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + 43, y }] });
   await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  assert.notEqual(await page.locator('#guide-spot').getAttribute('style'), marker);
+  await page.waitForFunction(before => document.getElementById('guide-spot').getAttribute('style') !== before, marker);
   assert.equal(await page.locator('#walker').getAttribute('style'), player);
 
   await goToStation(page, '點名桌', true);
