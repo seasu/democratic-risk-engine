@@ -1,12 +1,22 @@
-# Ocean Flow source record
+# Civic Journey 遊戲來源
 
-來源為 [seasu/ocean-flow @ 5c8e40a](https://github.com/seasu/ocean-flow/tree/5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7)。2026-12-02 原專案開發者確認《洋流》是其開發專案，並指定 DRE 直接沿用遊戲框架、角色、試煉動物、通關動畫及配樂。此紀錄只涉及 DRE 的使用範圍。
+來源固定為 [seasu/ocean-flow 5c8e40a2](https://github.com/seasu/ocean-flow/tree/5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7)。DRE 自 cba5c19 分支建立新版本。原實作可由此前的 Git 紀錄取回。
 
-- 原檔保留：`math.js`、`avatar2.js`、`world.js`、`audio.js`、`items.js`、`realmicon.js`。DRE 使用《洋流》的渲染器、模型、獸靈幾何、音訊及徽章繪圖。港灣的地圖資料與事件內容由 DRE 提供。
-- `gl.js` 讓港灣傳入畫布尺寸、渲染像素上限及反鋸齒設定。試煉動畫沿用渲染器原預設。
-- `controls.js` 採用原 `main.js` 的搖桿向量、鏡頭跟隨、鏡頭拖曳及角色轉向／步態計算，接到 DRE 的地圖移動與事件。
-- `ascend.js` 沿用原打坐、靈光、四彩光柱、光環、圖示和音效，將外層改成可略過的對話框，使用 DRE 通關標題與線索名稱。
-- `../audio/bgm-loop.mp3` 與 `../audio/victory.mp3` 為原始 MP3。原 README 記錄遊戲配樂由 Gemini Lyria 生成。檔案 Git blob 分別為 `d94b1434549de74273f2b100bb508361a8304d66` 和 `a190a810930732fea512fb39cf99f9d8302aa441`。
+DRE 的遊戲起點為原版 index.html 與 src/ 的完整遊戲程式。WebGL 世界生成、角色、步態、相機、主迴圈、原生小遊戲、修煉、選單、收藏與音訊來自該快照。虛擬節點連至 DRE 教材。教材、來源查詢及觀測台沿用 DRE 的資料與規則。
 
-## 2026-12-02 — 授權範圍更新
-原先港灣章節限定已由所有者最新指示擴展至 DRE 整體遊戲。完整專案限定使用許可及共同權利、第三方素材限制以 [GAME-DESIGN.md](../../../GAME-DESIGN.md) 的權利與實作策略為準。本紀錄不是通用開源授權；上述來源與改動紀錄仍保留。新增移植項目須續記來源版本、必要改動及具體權利例外。
+專案限定使用許可及團隊權利說明見 [GAME-DESIGN.md](../../../GAME-DESIGN.md)。原版 README 將探索配樂與結尾曲列為 Gemini Lyria 作品。保留原遊戲角色、場景、獸靈、音軌及圖示。臺北旅遊網景點資料、集章照片、商業兌換及宣傳影片均不屬於這次虛構學習情境。
+
+## 重現比較
+
+在 DRE 根目錄執行以下指令。測試以同一 Chromium 分別開啟原版與 DRE，截圖保存於指定資料夾。
+
+```sh
+git clone https://github.com/seasu/ocean-flow.git /tmp/ocean-reference
+git -C /tmp/ocean-reference checkout --detach 5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7
+npm ci
+npx playwright install chromium
+DRE_OCEAN_BASELINE_DIR=/tmp/ocean-reference DRE_SCREENSHOT_DIR=/tmp/dre-captures node --test tests/whole-game.test.cjs
+npm test
+```
+
+可用 `git diff --no-index /tmp/ocean-reference/src docs/journey/src` 逐檔核對。教育試煉與可鍵盤操作的簡易入口在 lesson.html，原主迴圈透過 lesson-bridge.js 接收學習結果。完整測試的輸入路徑見 [瀏覽器比較測試](../../../tests/whole-game.test.cjs)。

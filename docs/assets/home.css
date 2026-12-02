@@ -1,0 +1,55 @@
+:root {
+  color-scheme: light;
+  --ink: #132d32;
+  --paper: #f7f5ef;
+  --line: #c3c8bd;
+  font-family: system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; width: min(100% - 40px, 1180px); }
+a { color: inherit; text-underline-offset: .3em; }
+a:focus-visible { outline: 3px solid #aa512c; outline-offset: 4px; }
+.skip { position: absolute; left: .5rem; top: -4rem; padding: .75rem; background: white; z-index: 1; }
+.skip:focus { top: .5rem; }
+.masthead, footer { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+.masthead { min-height: 70px; justify-content: space-between; }
+.masthead a { display: inline-flex; gap: .45em; align-items: baseline; text-decoration: none; padding: .6em 0; }
+.wordmark { font-size: 1.65rem; font-weight: 850; letter-spacing: -.06em; }
+.wordmark span { font: 500 .86rem Georgia, serif; letter-spacing: 0; }
+.intro { padding: clamp(2rem, 6vw, 5rem) 0 clamp(2rem, 5vw, 4rem); }
+.intro p { color: #42645e; font: italic clamp(1.05rem, 2.2vw, 1.7rem) Georgia, serif; margin: 0 0 .65rem; }
+h1, h2, p { margin: 0; }
+h1 { font: 700 clamp(2.5rem, 6.5vw, 5.4rem)/1.18 "Noto Serif TC", "Songti TC", serif; letter-spacing: -.045em; }
+h1 span { color: #ad5533; }
+.portals { display: grid; gap: 1rem; }
+.portal { isolation: isolate; overflow: hidden; position: relative; border-radius: 4px; padding: clamp(1.4rem, 3.5vw, 3.1rem); display: flex; flex-direction: column; align-items: start; min-width: 0; }
+.game { background: #173f3d; color: #f6f7df; }
+.observatory { background: #e7e9dd; border: 1px solid #bec6b6; }
+.portal-name { font: italic 1.1rem Georgia, serif; margin-bottom: .5rem; }
+h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); line-height: 1.35; }
+.portal p { line-height: 1.7; max-width: 23em; margin: .7rem 0 1.5rem; }
+.action { display: inline-flex; align-items: center; gap: 2.4rem; min-height: 46px; padding: .7rem 1.15rem; background: var(--ink); color: white; text-decoration: none; margin-top: auto; border-radius: 2px; font-weight: 650; }
+.game .action { background: #f4e8ae; color: #173c3a; }
+.action:hover { text-decoration: underline; }
+footer { border: 0; border-top: 1px solid var(--line); margin: 2rem 0 1rem; padding: 1rem 0; color: #4b655f; font: .85rem Georgia, serif; }
+@media (min-width: 48rem) {
+  .portals { grid-template-columns: 1fr 1fr; }
+  h1 br { display: none; }
+  .portal { min-height: 265px; }
+}
+/* Island view from the playable game's original title artwork. */
+.intro { position: relative; isolation: isolate; }
+.intro::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 38%;
+  background: url("../journey/img/poster.jpg") 50% 67% / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 28%);
+}
+@media (min-width: 48rem) {
+  .intro::after { width: 28%; background-position: 50% 69%; }
+}

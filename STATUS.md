@@ -135,3 +135,9 @@
 - 所有者確認洋流為其開發專案，要求完整框架重用而非逐模組拼裝，抽換民主教育內容；學習遊戲及觀測台獨立建構。
 - 最新 [GAME-DESIGN.md](GAME-DESIGN.md)、[AGENTS.md](AGENTS.md)、[README.md](README.md) 與 [Issue #2](https://github.com/seasu/democratic-risk-engine/issues/2) 已統一開發方向、專案限定使用許可及可重現驗收。所有者有權授權的原創項目可用於 DRE 公開提交及部署；共同權利及第三方條款仍適用。
 - 本次為產品規格交付，未修改遊戲程式、未執行新移植或瀏覽器測試；既有兩章成果保留。下一步由 Codex 按 Issue #2 實作、測試及提交 PR，監督依 GitHub 最新驗收證據進行。無新增費用。
+
+## 2026-12-02 — 完整《洋流》基底重建
+
+分支 codex/whole-game-baseline 從 cba5c19 建立。遊戲採用固定來源 5c8e40a2 的入口、場景及主迴圈，原港灣框架已從新版移除。首頁提供遊戲與獨立觀測台入口。兩章教材、舊存檔、公開證據與決議門檻運算接入新入口。[來源與重現指令](docs/journey/ocean-flow/SOURCE.md)
+
+分項驗收結果與已知差異由本次 PR 及 [Issue #2](https://github.com/seasu/democratic-risk-engine/issues/2) 追蹤。實體手機手感及實際學習成效待驗。

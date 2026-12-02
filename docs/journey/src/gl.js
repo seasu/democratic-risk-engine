@@ -143,10 +143,10 @@ export class Builder {
 }
 
 export class Renderer {
-  constructor(canvas, { antialias = true, maxPixels = Infinity } = {}) {
-    const gl = canvas.getContext('webgl', { antialias, alpha: false, powerPreference: 'high-performance' });
+  constructor(canvas) {
+    const gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' });
     if (!gl) throw new Error('此瀏覽器不支援 WebGL');
-    this.gl = gl; this.canvas = canvas; this.maxPixels = maxPixels;
+    this.gl = gl; this.canvas = canvas;
     this.block = compile(gl, VS_BLOCK, FS_BLOCK);
     this.water = compile(gl, VS_WATER, FS_WATER);
     this.sky = compile(gl, VS_SKY, FS_SKY);
@@ -167,10 +167,9 @@ export class Renderer {
     gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
     return { buf, count: data.length / 3 };
   }
-  resize(width = this.canvas.clientWidth, height = this.canvas.clientHeight) {
-    const c = this.canvas;
-    const d = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(this.maxPixels / (width * height)));
-    const w = Math.round(width * d), h = Math.round(height * d);
+  resize() {
+    const c = this.canvas, d = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(c.clientWidth * d), h = Math.round(c.clientHeight * d);
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     this.gl.viewport(0, 0, w, h);
     return w / h;

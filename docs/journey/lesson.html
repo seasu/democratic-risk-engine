@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>查證札記與試煉｜Civic Journey</title>
+  <link rel="stylesheet" href="lesson.css">
+  <script src="../assets/threshold.js" defer></script>
+  <script src="lesson-bridge.js" defer></script>
+  <script src="archive-puzzles.js" defer></script>
+  <script src="harbor-quests.js" defer></script>
+  <script src="lesson.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="masthead">
+    <a class="identity" href="../">DRE <span>／</span> Civic Journey</a>
+    <nav aria-label="主要導覽"><a href="./">返回遊戲</a><a href="#book">傳承之書</a><a href="../observatory/#personal">個人觀測台</a><a href="#evidence">公開證據</a></nav>
+  </header>
+  <main id="main">
+    <div class="content">
+      <noscript><p class="notice">請啟用 JavaScript 遊玩。傳承之書及官方來源可直接查閱。</p></noscript>
+      <div class="layout">
+        <section id="trail" aria-labelledby="chapter-title">
+          <h1 id="chapter-title">查證試煉</h1>
+          <p>選擇一項已開啟的試煉，以鍵盤或觸控核對紀錄。</p>
+          <div id="quest-list"></div>
+          <p id="save-status" class="muted" role="status">進度保存在此瀏覽器。</p>
+          <dialog id="station-dialog" aria-labelledby="station-title">
+            <div class="dialog-header">
+              <h2 id="station-title" tabindex="-1"></h2>
+              <form method="dialog"><button type="submit" aria-label="關閉互動">×</button></form>
+            </div>
+            <p id="session-warning" class="muted" hidden>瀏覽器無法保存進度。本次探索仍可繼續。</p>
+            <div class="station-task task-body" data-task="0" hidden>
+              <p class="label">虛構會議 · 紀錄 A</p>
+              <p>點名表上有八席，規則要求出席嚴格過半。先翻開有記號的席位。</p>
+              <div id="original-seats" class="roster" role="group" aria-label="紀錄 A 點名表"></div>
+              <p id="roster-status" class="muted" role="status"></p>
+              <div id="threshold-tool" hidden>
+                <h3>設定門檻尺</h3>
+                <p>把標記放在最少需要的出席人數。</p>
+                <div id="threshold-ruler" class="threshold-ruler" role="group" aria-label="選定最低出席人數"></div>
+                <p id="ruler-feedback" class="feedback" role="status"></p>
+                <button type="button" id="stamp-original" disabled>蓋章 · 保存紀錄 A</button>
+              </div>
+              <p><a href="#book" data-book>翻閱查證札記 ↗</a></p>
+            </div>
+            <div class="station-task task-body" data-task="1" hidden>
+              <p class="label">虛構會議 · 紀錄 B</p>
+              <p>收到一張簽認補登單。把它放回點名表上對應的空席。</p>
+              <button type="button" id="signed-slip" class="document-card" aria-pressed="false">
+                <span>簽認補登單</span><strong>席號 07 · 已出席</strong>
+              </button>
+              <div id="revision-seats" class="roster" role="group" aria-label="紀錄 B 點名表"></div>
+              <div class="paper-pair">
+                <div><span>原始紀錄 A</span><b id="original-count">4 人</b></div>
+                <div><span>簽認版 B</span><b id="revision-count">待補登</b></div>
+              </div>
+              <p id="comparison" class="feedback" role="status"></p>
+              <button type="button" id="stamp-revision" disabled>並存兩版紀錄</button>
+            </div>
+            <div class="station-task task-body" data-task="2" hidden>
+              <p class="label">收訊臺 · 另一場虛構會議</p>
+              <button type="button" id="receive" aria-expanded="false" aria-controls="incoming">接收訊號</button>
+              <div id="incoming" hidden>
+                <p>選一張資料卡，再放進對應的檔案夾。</p>
+                <div class="source-cards" role="group" aria-label="收到的資料卡">
+                  <button type="button" class="document-card" data-source="rumor" aria-pressed="false">
+                    <span>轉傳訊息 · 本案</span><strong>六人出席，說是已達門檻</strong>
+                  </button>
+                  <button type="button" class="document-card" data-source="old-rule" aria-pressed="false">
+                    <span>舊卷 · 前一場會議</span><strong>八席，出席須嚴格過半</strong>
+                  </button>
+                </div>
+                <div class="file-tray" role="group" aria-label="歸檔位置">
+                  <button type="button" data-file="rumor">待查主張<span>空</span></button>
+                  <button type="button" data-file="old-rule">其他會議<span>空</span></button>
+                  <button type="button" data-file="verified">本案原始證據<span>空</span></button>
+                </div>
+                <p id="filing-feedback" class="feedback" role="status"></p>
+                <button type="button" id="file-case" disabled>歸檔 · 保留未知</button>
+              </div>
+            </div>
+            <div class="station-task task-body" data-task="3" hidden>
+              <p class="label">虛構港灣 · 公告的時間線</p>
+              <p>一張「全港停航」的截圖正在轉傳。到告示亭找到三張記錄，按日期從早到晚放回時間線。</p>
+              <div id="publication-timeline"></div>
+            </div>
+            <div class="station-task task-body" data-task="4" hidden>
+              <p class="label">虛構港灣 · 更正的適用範圍</p>
+              <p>港務站的更正版寫著：4 月 15 日，東碼頭維修，西碼頭照常。把巡查牌放到對應的碼頭。</p>
+              <div id="dock-check"></div>
+            </div>
+            <div class="station-task task-body" data-task="5" hidden>
+              <p class="label">虛構港灣 · 港報局的更正</p>
+              <p>你要幫居民查清明天從哪裡搭船。把三張資料卡放進公報的合適欄位，留下原投稿與更正來源。</p>
+              <div id="public-bulletin"></div>
+            </div>
+            <div id="reward" class="reward" hidden>
+              <p class="label" id="breakthrough" hidden>境界突破</p>
+              <span class="reward-icon" aria-hidden="true">✦</span>
+              <h3 id="reward-title" tabindex="-1"></h3>
+              <p id="reward-feedback"></p>
+              <p id="reward-next"></p>
+              <form method="dialog"><button class="primary" type="submit">繼續探索</button></form>
+            </div>
+          </dialog>
+        </section>
+        <aside id="book" class="book" aria-labelledby="book-title" tabindex="-1">
+          <p class="kicker">THE BOOK OF LEGACY</p>
+          <h2 id="book-title">傳承之書</h2>
+          <p><a href="./">返回遊戲 ↑</a></p>
+          <p>查證札記</p>
+          <ol>
+            <li>先找規則與適用分母。嚴格過半指超過一半。</li>
+            <li>比對文件版本，留下更正前後的證據。</li>
+            <li>遇到缺件先標記未知，寫下仍需查證的資料。</li>
+          </ol>
+          <div id="field-notes" hidden>
+            <h3>檔案室收藏</h3>
+            <details data-note="0" hidden>
+              <summary>紀錄 A｜八席，出席四人</summary>
+              <p>虛構規則要求嚴格過半，最少五人。四人剛好是一半。</p>
+              <a href="#evidence" data-evidence="cec-organisation-meeting-thresholds">對照真實會議法規 ↗</a>
+            </details>
+            <details data-note="1" hidden>
+              <summary>紀錄 B｜七號席補登</summary>
+              <p>簽認版的出席人數改為五人，因此達到劇情設定的出席門檻。兩份紀錄一起保存。</p>
+              <a href="#evidence" data-evidence="cec-meeting-rules-corrections">閱讀真實會議紀錄更正規則 ↗</a>
+            </details>
+            <details data-note="2" hidden>
+              <summary>收訊臺｜本案原始證據缺件</summary>
+              <p>轉傳訊息與舊會議規則均有出處限制。仍需本案規則、適用分母與原始出席紀錄。</p>
+              <a href="#evidence" data-evidence="cec-meeting-621-attendance">看看真的會議紀錄有哪些資料 ↗</a>
+            </details>
+          </div>
+          <div id="chapter-two-notes" hidden>
+            <h3>錯時的公告</h3>
+            <details data-note="3" hidden><summary>公告時間線｜原刊、修正、轉傳</summary><p>轉傳日期較新，內容仍可能引用舊版。比較原公告與修正公告的日期和出處。</p></details>
+            <details data-note="4" hidden><summary>範圍核對表｜東西碼頭</summary><p>公告只限制列明的範圍。一處碼頭維修，不能推成所有碼頭停航。</p></details>
+            <details data-note="5" hidden><summary>更正公報｜保留更正線索</summary><p>更正要能核對日期、適用範圍與來源。舊版留作版本紀錄，居民才能查回差異。</p></details>
+          </div>
+          <a href="../observatory/#about">閱讀公開傳承之書 ↗</a>
+        </aside>
+      </div>
+
+      <section id="observation" class="area" aria-labelledby="observation-title">
+        <h2 id="observation-title">個人觀測台</h2>
+        <p id="locked">收齊檔案室的三件線索，即可解鎖「決議門檻觀測」。</p>
+        <div id="unlocked" hidden>
+          <p class="achievement">成就已取得｜證據追跡者</p>
+          <p id="second-achievement" class="achievement" hidden>成就已取得｜港灣校訂員</p>
+          <article class="panel">
+            <h3>決議門檻觀測</h3>
+            <p>查看目前可核對的法源，以及判讀實際會議前仍缺少的資料。</p>
+            <a href="../observatory/#personal">前往個人觀測台 →</a>
+          </article>
+        </div>
+        <details class="share">
+          <summary>分享第一章</summary>
+          <p>卡片包含法源及情境限制。分享內容只包含章節資訊。</p>
+          <button id="share" type="button" disabled>分享或複製學習卡</button>
+          <p id="share-status" role="status"></p>
+          <div id="manual-share" hidden>
+            <label for="share-text">選取以下文字，手動複製</label>
+            <textarea id="share-text" rows="6" readonly></textarea>
+          </div>
+        </details>
+      </section>
+
+      <section id="evidence" class="area" aria-labelledby="evidence-title">
+        <h2 id="evidence-title">公開證據｜中選會的會議條件</h2>
+        <p>查閱官方法規、會議規則與第 621 次會議紀錄。</p>
+        <p class="notice"><strong>第 621 次會議的個別表決門檻｜未知</strong><br>公開紀錄列有出席名單。要重算個別議案，仍需核實案件分類、適用分母、表決當下在場及同意人數。</p>
+        <p id="evidence-status" role="status"></p>
+        <div id="evidence-records"></div>
+        <p><a href="evidence.json">下載這批來源紀錄（JSON）</a> · <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0000153">全國法規資料庫</a> · <a href="https://github.com/seasu/democratic-risk-engine/issues">查閱或回報證據更正</a></p>
+        <p><a href="../observatory/#lab">公開決議門檻模擬器 →</a></p>
+      </section>
+    </div>
+  </main>
+  <footer>Born in Taiwan. Built for Democracy. · <a href="../observatory/">回到制度觀測</a></footer>
+</body>
+</html>
