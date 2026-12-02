@@ -84,8 +84,9 @@ for (const [version, base] of versions) {
       await page.waitForFunction(() => document.querySelector('#dialog.show') && Number(getComputedStyle(document.querySelector('#title')).opacity) < .05);
       await capture(page, prefix + 'dialogue');
       for (let line = 0; line < 20 && await page.locator('#dialog.show').count(); line++) {
-        if (mobile) await page.locator('#dialog').tap();
-        else await page.keyboard.press('Enter');
+        if (!mobile) await page.keyboard.press('Enter');
+        else if (await page.locator('#dialog.em').count()) await page.locator('#dialog small').tap();
+        else await page.touchscreen.tap(width / 2, height / 2);
       }
       await page.locator('#hud.play').waitFor();
       await capture(page, prefix + 'world');
