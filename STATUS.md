@@ -151,3 +151,10 @@
 - 保留 UX-01／UX-02 雙主入口架構、舊公開錨點導轉、本機進度六站光點顯示（`開始探索`／`繼續探索`）、無外部字型／追蹤請求及 `prefers-reduced-motion` 低動態支援；全頁資源共 10 檔、約 750.5 KB（共用並預先快取遊戲內已授權原創圖資）。
 - 實跑 16 項門檻算術測試、2 項證據契約測試與 4 項雙入口 Chromium 驗收（320×700、390×844、1440×900 無溢出、鍵盤導覽、舊進度回復與證據失敗備援）全數通過，並更新 `evidence/clean-rebuild/home-*.jpg` 畫面證據。實機手機觀感待公開部署後驗證。無新增費用。
 
+## 2026-12-03 — 民主制度觀測台視覺一致性升級
+
+- 重構民主制度觀測台樣式與資訊階層（[docs/observatory/index.html](docs/observatory/index.html)、[docs/observatory/observatory.css](docs/observatory/observatory.css)、[docs/observatory/observatory.js](docs/observatory/observatory.js)），全面對齊首頁與遊戲的深海黑潮色系、漩渦品牌徽記、羅盤黑潮海龜主標、象靈個人觀測捷徑卡片與玻璃擬態儀表。
+- 強化觀測台可用性與誠實揭露：將側欄分組並獨立「返回遊戲／返回首頁」入口、加入捲動自動追蹤導覽高亮、制度狀態採非僅色彩的 `? 未知` 標示、決議門檻模擬器新增即時門檻量尺與符號狀態徽章、個人觀測區同步顯示本機六站進度光點；全程保留無須通關即可查閱公開資料的原則與所有舊公開錨點。
+- 實跑 16 項門檻算術測試、2 項證據契約測試與 4 項雙入口 Chromium 測試（320×700、390×844、1440×900）全數通過，並更新 `evidence/clean-rebuild/observatory-*.jpg` 畫面證據。實機手機觀感待公開部署後驗證。無新增費用。
+
+
