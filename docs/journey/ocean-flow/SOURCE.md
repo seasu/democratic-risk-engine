@@ -12,10 +12,10 @@ DRE 的遊戲起點為原版 `index.html` 與 `src/` 的完整遊戲程式。Web
 
 | 檔案 | 變更類型 | 必要性與說明 |
 | --- | --- | --- |
-| `docs/journey/index.html` | 改動 | 更新頁面標題、入口、查證圖鑑、玩法說明與結尾頁預設文案；連結簡易模式（`lesson.html`）與回首頁／觀測台；移除外部 Google Fonts、GPS 雷達／集章／Demo 階段／未啟用語言列與商戶兌換按鈕；修正六字標題在手機 `.calm` 狀態下的字級與連結點擊行為；支援 `prefers-reduced-motion`。 |
-| `docs/journey/src/main.js` | 改動 | 停用 GPS 現世模式、外部旅遊資料 fetch 與「台灣之美」地景彈窗；將前六座靈脈節點、地圖標記、任務進度條、個人資訊頁統計（`#meGrid`）、查證圖鑑（`#dex`）與結尾統計全面對應至 DRE 兩章六站（透過 `lesson-bridge.js` 開啟並回寫本機進度、通關後保留原版獸靈小遊戲練習與突破動畫）；隔離 `localStorage` 鍵名（`dre-of-*`）；`openNav()` 改為虛擬傳送至下一任務點並立即清除前一站殘留的 `#act` 提示；於試煉彈窗開啟時暫停島嶼主迴圈輸入；強化桌機鍵盤焦點守衛。 |
+| `docs/journey/index.html` | 改動 | 更新頁面標題、入口、查證圖鑑、玩法說明與結尾頁預設文案；連結簡易模式（`lesson.html`）與回首頁／觀測台；移除外部 Google Fonts、GPS 雷達／集章／Demo 階段／未啟用語言列與商戶兌換按鈕；修正六字標題在手機 `.calm` 狀態下的字級與連結點擊行為；僅於 `#launch.show` 顯示時載入背景圖示以減少首頁流量；支援 `prefers-reduced-motion`。 |
+| `docs/journey/src/main.js` | 改動 | 停用 GPS 現世模式、外部旅遊資料 fetch 與「台灣之美」地景彈窗；將前六座靈脈節點、地圖標記、任務進度條、個人資訊頁統計（`#meGrid`）、查證圖鑑（`#dex`）與結尾統計全面對應至 DRE 兩章六站（透過 `lesson-bridge.js` 開啟並回寫本機進度、通關後保留原版獸靈小遊戲練習與突破動畫）；隔離 `localStorage` 鍵名（`dre-of-*`）；`openNav()` 改為虛擬傳送至下一任務點並立即清除前一站殘留的 `#act` 提示；於試煉彈窗開啟時暫停島嶼主迴圈輸入；強化桌機鍵盤焦點守衛；將章節縮圖與頭像選單改為按需延遲載入以降低初始載入流量。 |
 | `docs/journey/src/geo.js` | 改動 | 移除 `navigator.geolocation.watchPosition` 與裝置定位存取，改為純虛擬 no-op 介面，確保不蒐集或讀取使用者定位資料。 |
-| `docs/journey/src/battle.js` | 改動 | 僅將頭像本機儲存鍵名由 `of-avatar` 隔離為 `dre-of-avatar`，避免與原版《洋流》共用進度。 |
+| `docs/journey/src/battle.js` | 改動 | 將頭像本機儲存鍵名由 `of-avatar` 隔離為 `dre-of-avatar`，並將 15 張獸靈圖改為進戰或重播勝利卡時按需載入，減少首頁約 2.1 MB 的預載流量。 |
 | `docs/journey/src/i18n.js` | 改動 | 隔離語言鍵名為 `dre.oceanflow.lang`、將 `document.title` 設為「民主修煉之旅｜Civic Journey」，並將「怎麼玩」、境界說明、查證圖鑑、結尾文案與平行宇宙說明替換為 DRE 民主素養內容。 |
 | `docs/journey/manifest.webmanifest` | 改動 | 更新 PWA 名稱與說明為 DRE 民主修煉之旅，保留既有圖示路徑。 |
 | `docs/journey/lesson-bridge.js`、`lesson.html`、`lesson.js`、`lesson.css`、`archive-puzzles.js`、`harbor-quests.js`、`evidence.json` | 新增／沿用 | DRE 兩章六站查證試煉、傳承之書、公開證據、舊存檔遷移（`v1` → `v2`）與無 WebGL／鍵盤等價備援入口。 |

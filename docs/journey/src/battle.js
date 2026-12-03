@@ -46,7 +46,11 @@ let S = null, raf = 0, last = 0;
 const BEASTS = { elephant: 'elephant', tiger: 'tiger', leopard: 'leopard', lion: 'lion', city: 'dragon', sea: 'turtle', peak: 'bear', boss: 'boss',
   ...Object.fromEntries(['wufenpu', 'cihcheng', 'xinzhuang', 'wanhua', 'baoan', 'zaichun', 'shipai'].map(k => [k, 'cat-' + k])) };
 const SPR = {};
-for (const [id, k] of Object.entries(BEASTS)) { const im = new Image(); im.src = `img/beasts/${k}.png`; SPR[id] = im; }
+function getSpr(id) {
+  if (!BEASTS[id]) return null;
+  if (!SPR[id]) { const im = new Image(); im.src = `img/beasts/${BEASTS[id]}.png`; SPR[id] = im; }
+  return SPR[id];
+}
 const tint = document.createElement('canvas'), tg = tint.getContext('2d');
 // 下方是玩家自己的頭像
 const me = new Image();
@@ -70,6 +74,7 @@ export function battle(node, lv = 0, realm = '', reward = []) {
     REWARD = reward; vic.classList.remove('show');
     el.classList.add('show');
     loadMe();
+    getSpr(node.id);
     start(node, lv, resolve); quitB.setAttribute('aria-label', t('battleQuit'));
     const make = gameOf(node);
     const pure = RAW.has(make.key);   // 做完才算完的玩法不吃境界加成與飢餓
@@ -77,7 +82,7 @@ export function battle(node, lv = 0, realm = '', reward = []) {
       + (MODS.hungry && !pure ? '\n' + t('hungryNote') : '');
     if (node.boss) showMsg(t('bossTitle', { name: node.name }), t('bossTip') + note + '\n\n' + t('bossPhase', { n: 1, m: BOSS_PHASES.length }) + '\n' + t('how_' + make.key), t('battleGo'), () => { S.run = true; });
     else if (node.wild) showMsg(t('wildTitle', { name: node.name }), t('wildTip') + note + '\n' + t('how_' + make.key), t('battleGo'), () => { S.run = true; });
-    else showMsg(SPR[node.id] ? t('battleBeast', { beast: t('beast_' + node.id) }) : t('battleTitle', { name: node.name }), t('battleTip_' + node.id) + note + '\n' + t('how_' + make.key), t('battleGo'), () => { S.run = true; });
+    else showMsg(BEASTS[node.id] ? t('battleBeast', { beast: t('beast_' + node.id) }) : t('battleTitle', { name: node.name }), t('battleTip_' + node.id) + note + '\n' + t('how_' + make.key), t('battleGo'), () => { S.run = true; });
     cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(tick);
   });
 }
@@ -192,9 +197,9 @@ function win() {
 }
 // 淨化完成：發亮的守門獸與這一場拿到的獎勵，按「收下獎勵」才回到世界
 function victory(node, done) {
-  vic.querySelector('.vb').src = SPR[node.id]?.src || '';
+  vic.querySelector('.vb').src = getSpr(node.id)?.src || '';
   vic.querySelector('h2').textContent = t('vicTitle');
-  vic.querySelector('.vs').textContent = node.boss ? t('vicBoss') : t('vicSub', { name: SPR[node.id] && !node.wild ? t('beast_' + node.id) : node.name });
+  vic.querySelector('.vs').textContent = node.boss ? t('vicBoss') : t('vicSub', { name: BEASTS[node.id] && !node.wild ? t('beast_' + node.id) : node.name });
   vic.querySelector('.vrw small').textContent = t('vicReward');
   vic.querySelector('.vrw').hidden = !REWARD.length;
   vic.querySelector('ul').innerHTML = REWARD.map(r => `<li>${r}</li>`).join('');
@@ -207,7 +212,7 @@ function victory(node, done) {
 export function replayVictory(node) {
   return new Promise(res => {
     REWARD = []; el.classList.add('show', 'replay');
-    vic.querySelector('.vb').src = SPR[node.id]?.src || '';
+    vic.querySelector('.vb').src = getSpr(node.id)?.src || '';
     vic.querySelector('h2').textContent = t('vicTitle');
     vic.querySelector('.vs').textContent = node.boss ? t('vicBoss') : t('vicSub', { name: t('beast_' + node.id) });
     vic.querySelector('.vrw').hidden = true;
@@ -243,7 +248,7 @@ function draw(L) {
   g.fillStyle = bg; g.fillRect(0, 0, w, h);
   g.save();
   if (S.shake) g.translate((Math.random() - 0.5) * 12 * S.shake, (Math.random() - 0.5) * 12 * S.shake);
-  const spr = SPR[S.node.id];
+  const spr = getSpr(S.node.id);
   if (spr && spr.complete && spr.naturalWidth) drawBeast(L, spr, p, win, T);
   else {
     // 濁流：一團旋轉的方塊，淨化越多越小、越亮；被打中時抖一下、閃白

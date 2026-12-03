@@ -150,11 +150,15 @@ const CHAPS = [
   { i: 7, x: 124 * S, z: 124 * S, col: '#ffffff' },
 ].map(c => ({ ...c, y: c.y ?? WATER - 0.2, mesh: r.mesh(portalMesh(hex(c.col))), no: CH[c.i].no[lang === 'en' ? 1 : lang === 'ja' ? 2 : 0], name: CH[c.i].name[lang === 'en' ? 1 : lang === 'ja' ? 2 : 0] }));
 const chapEl = document.createElement('div'); chapEl.id = 'chaps';
-chapEl.innerHTML = CHAPS.map(c => `<button data-i="${c.i}" style="--c:${c.col}"><img src="img/lore/ch${c.i}.jpg" alt=""><span><small>${c.no}</small><b>${c.name}</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>`).join('');
+chapEl.innerHTML = CHAPS.map(c => `<button data-i="${c.i}" style="--c:${c.col}"><img data-src="img/lore/ch${c.i}.jpg" alt=""><span><small>${c.no}</small><b>${c.name}</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>`).join('');
 $('#tag').before(chapEl);
 for (const c of CHAPS) c.el = chapEl.querySelector(`[data-i="${c.i}"]`);
 chapEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { e.stopPropagation(); openLore(+b.dataset.i); } });
-const chapImg = CHAPS.map(c => { const im = new Image(); im.src = `img/lore/ch${c.i}.jpg`; return im; });
+const chapImg = CHAPS.map(() => null);
+function getChapImg(k) {
+  if (!chapImg[k]) { const im = new Image(); im.src = `img/lore/ch${CHAPS[k].i}.jpg`; chapImg[k] = im; }
+  return chapImg[k];
+}
 
 // 靈光：散在城市、洋流上、山坡與各地
 const motes = [];
@@ -294,9 +298,14 @@ function setAvatar(v, save) {
   for (const b of document.querySelectorAll('#avList button')) b.classList.toggle('on', b.dataset.av === v);
   if (save) try { localStorage.setItem('dre-of-avatar', v); } catch { }
 }
-$('#avList').innerHTML = AVATARS.map(id => `<li><button data-av="${id}"><img src="${avSrc(id)}" alt=""></button></li>`).join('');
+let avListBuilt = false;
+function ensureAvList() {
+  if (avListBuilt) return;
+  avListBuilt = true;
+  $('#avList').innerHTML = AVATARS.map(id => `<li><button data-av="${id}"${id === avatar ? ' class="on"' : ''}><img src="${avSrc(id)}" alt=""></button></li>`).join('');
+}
 setAvatar(avatar);
-$('#avBtn').addEventListener('click', e => { e.stopPropagation(); $('#avPick').hidden = !$('#avPick').hidden; });
+$('#avBtn').addEventListener('click', e => { e.stopPropagation(); ensureAvList(); $('#avPick').hidden = !$('#avPick').hidden; });
 $('#avList').addEventListener('click', e => { const b = e.target.closest('button[data-av]'); if (!b) return; setAvatar(b.dataset.av, true); $('#avPick').hidden = true; });
 $('#avPick input').addEventListener('change', e => {
   const f = e.target.files[0]; if (!f) return;
@@ -802,7 +811,8 @@ function drawMap(cv, mg, big) {
     if (big && bigZoom > 1.05 && (c.x < vx0 || c.x > vx1 || c.z < vz0 || c.z > vz1)) continue;   // 放大時畫面外的章節入口不硬塞到邊上
     const x = clamp(c.x, vx0 + m, vx1 - m) * k, z = clamp(c.z, vz0 + m, vz1 - m) * k, rr = 5 * q;
     mg.save(); mg.beginPath(); mg.arc(x, z, rr, 0, 7); mg.closePath(); mg.fillStyle = '#0b1a2c'; mg.fill(); mg.clip();
-    if (chapImg[k2].complete && chapImg[k2].naturalWidth) mg.drawImage(chapImg[k2], x - rr, z - rr, rr * 2, rr * 2);
+    const cim = big ? getChapImg(k2) : chapImg[k2];
+    if (cim && cim.complete && cim.naturalWidth) mg.drawImage(cim, x - rr, z - rr, rr * 2, rr * 2);
     mg.restore(); mg.strokeStyle = c.col; mg.lineWidth = 0.9 * q; mg.beginPath(); mg.arc(x, z, rr, 0, 7); mg.stroke();
   }
   if (big) { // 滿版時把「我」放大，外面一圈脈動光，旁邊寫「你在這裡」
@@ -1751,6 +1761,8 @@ function frame(dt) {
   for (const c of CHAPS) {
     const d = Math.hypot(c.x - P.x, c.z - P.z), pc = G.state === 'play' && d < 110 && M.project(vp, c.x, c.y + 9.5, c.z);
     if (pc && pc[0] > 0.04 && pc[0] < 0.96 && pc[1] > -0.5 && pc[1] < 0.9) {
+      const ci = c.el.querySelector('img');
+      if (ci && !ci.getAttribute('src') && ci.dataset.src) ci.src = ci.dataset.src;
       c.el.style.transform = `translate(${pc[0] * innerWidth}px,${Math.max(pc[1], 0.34) * canvas.clientHeight}px) translate(-50%,-100%) scale(${clamp(1.25 - d / 120, 0.6, 1).toFixed(2)})`;
       c.el.style.opacity = clamp((110 - d) / 30, 0, 1).toFixed(2); c.el.style.pointerEvents = 'auto';
     } else { c.el.style.opacity = 0; c.el.style.pointerEvents = 'none'; }

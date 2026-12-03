@@ -736,7 +736,7 @@ body:has(#dialog.show) #hud>*{opacity:0!important;pointer-events:none!important;
   padding:calc(9vh + var(--st)) calc(20px + var(--sr)) calc(28px + var(--sb)) calc(20px + var(--sl));
   background:#06101e;overflow-y:auto;isolation:isolate}
 /* 背景：漩渦主視覺放大、霧化，再蓋一層深藍讓字清楚 */
-#launch::before{content:"";position:fixed;inset:0;z-index:-2;background:#06101e url(icons/icon-512.png) center/auto 100% no-repeat;filter:blur(6px) saturate(1.15);animation:breathe 12s ease-in-out infinite alternate}
+#launch.show::before{content:"";position:fixed;inset:0;z-index:-2;background:#06101e url(icons/icon-512.png) center/auto 100% no-repeat;filter:blur(6px) saturate(1.15);animation:breathe 12s ease-in-out infinite alternate}
 #launch::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,16,30,.25),rgba(6,16,30,.45) 45%,rgba(6,16,30,.82))}
 @keyframes breathe{to{filter:blur(6px) saturate(1.35) brightness(1.1)}}
 #launch.show{display:flex}
