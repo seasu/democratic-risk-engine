@@ -2,7 +2,7 @@
   "name": "democratic-risk-engine",
   "private": true,
   "scripts": {
-    "test": "node prototype/threshold.test.js && node --test tests/evidence.test.cjs && node --test tests/journey.test.cjs"
+    "test": "node prototype/threshold.test.js && node --test --test-concurrency=1 tests/*.test.cjs"
   },
   "devDependencies": {
     "ajv": "8.20.0",

@@ -11,11 +11,24 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+      - name: Check out the original virtual game for browser comparison
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: seasu/ocean-flow
+          ref: 5c8e40a2e52c2ecd08ea4ed9ef8233d7416255e7
+          path: .baseline/ocean-flow
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            audio
+            icons
+            img
+            data
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
@@ -24,6 +37,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
         env:
+          DRE_OCEAN_BASELINE_DIR: .baseline/ocean-flow
           DRE_SCREENSHOT_DIR: artifacts/journey
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:

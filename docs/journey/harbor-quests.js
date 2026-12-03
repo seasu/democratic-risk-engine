@@ -111,7 +111,7 @@ function createHarborQuests(onSolved) {
 
     finish.addEventListener('click', () => {
       if (slots.every(item => item.button.disabled)) {
-        onSolved(harborChapters[0].end + index, trial.result);
+        onSolved(3 + index, trial.result);
       }
     });
     root.append(deck, targets, feedback, finish);

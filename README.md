@@ -4,7 +4,7 @@
 
 > 不應該只有國家領導人知道國家運作是否正常，人民也應該有能力知道。
 
-[探索網站](https://seasu.github.io/democratic-risk-engine/) · [Civic Journey 第一章](docs/journey/index.html) · [開發進度](STATUS.md) · [研究紀錄](RESEARCH.md) · [協作規範](AGENTS.md)
+[探索網站](https://seasu.github.io/democratic-risk-engine/) · [民主修煉之旅](docs/journey/index.html) · [民主制度觀測台](docs/observatory/index.html) · [開發進度](STATUS.md) · [研究紀錄](RESEARCH.md) · [協作規範](AGENTS.md)
 
 目前為研究與早期原型階段；網站展示及合成情境不等於已驗證的即時制度風險判定。
 
