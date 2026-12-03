@@ -1,9 +1,19 @@
 function refreshShortcut() {
-  const earned = getLearningProgress() >= 3;
+  const done = getLearningProgress();
+  const earned = done >= 3;
   document.querySelector('#shortcut').hidden = !earned;
   document.querySelector('#learning-status').textContent = earned
     ? '已取得「證據追跡者」。你的決議門檻觀測捷徑已開啟。'
     : '完成《失落的一席》可在這裡收藏決議門檻觀測捷徑。';
+  const progressLabel = document.querySelector('#obs-progress-label');
+  if (progressLabel) {
+    progressLabel.textContent = done
+      ? `本機修煉進度：已完成 ${done} / 6 站`
+      : '本機修煉進度：0 / 6 站（無須通關仍可直接使用上方工具）';
+  }
+  document.querySelectorAll('#obs-chips i').forEach((dot, idx) => {
+    dot.classList.toggle('done', idx < done);
+  });
 }
 refreshShortcut();
 window.addEventListener('pageshow', refreshShortcut);
@@ -22,6 +32,7 @@ async function showEvidence() {
       const claim = document.createElement('p');
       claim.textContent = record.claim;
       const metadata = document.createElement('p');
+      metadata.className = 'ev-meta';
       metadata.textContent = [record.source.publisher, record.source.version, record.source.retrievedOn + ' 查閱'].join(' · ');
       const limits = document.createElement('ul');
       for (const note of record.limitations) {
