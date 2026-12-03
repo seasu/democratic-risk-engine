@@ -156,5 +156,7 @@
 - 重構民主制度觀測台樣式與資訊階層（[docs/observatory/index.html](docs/observatory/index.html)、[docs/observatory/observatory.css](docs/observatory/observatory.css)、[docs/observatory/observatory.js](docs/observatory/observatory.js)），全面對齊首頁與遊戲的深海黑潮色系、漩渦品牌徽記、羅盤黑潮海龜主標、象靈個人觀測捷徑卡片與玻璃擬態儀表。
 - 強化觀測台可用性與誠實揭露：將側欄分組並獨立「返回遊戲／返回首頁」入口、加入捲動自動追蹤導覽高亮、制度狀態採非僅色彩的 `? 未知` 標示、決議門檻模擬器新增即時門檻量尺與符號狀態徽章、個人觀測區同步顯示本機六站進度光點；全程保留無須通關即可查閱公開資料的原則與所有舊公開錨點。
 - 實跑 16 項門檻算術測試、2 項證據契約測試與 4 項雙入口 Chromium 測試（320×700、390×844、1440×900）全數通過，並更新 `evidence/clean-rebuild/observatory-*.jpg` 畫面證據。實機手機觀感待公開部署後驗證。無新增費用。
+- 導入自託管開源古典碑刻字型 **Cinzel**（SIL OFL 1.1，[docs/assets/fonts/](docs/assets/fonts/)，600/700 合計約 30.4 KB、以 `unicode-range` 僅套用拉丁字母、零外部字型請求），統一首頁、觀測台與簡易試煉頁的英文品牌與古典 RPG 標語風格；更新 `evidence/clean-rebuild/{home,observatory}-*.jpg` 並通過全套 Chromium 驗收。
+
 
 

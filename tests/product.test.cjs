@@ -7,7 +7,7 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '../docs');
 const prefix = '/democratic-risk-engine/';
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.css': 'text/css; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.css': 'text/css; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 let browser, server, url;
 before(async () => {
   browser = await chromium.launch({
@@ -36,7 +36,7 @@ async function capture(page, name) {
   const folder = process.env.DRE_SCREENSHOT_DIR;
   if (!folder) return;
   await fs.mkdir(folder, { recursive: true });
-  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  await page.evaluate(() => document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))));
   await page.screenshot({ path: path.join(folder, name + '.jpg'), quality: 78, animations: 'disabled' });
 }
 for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
