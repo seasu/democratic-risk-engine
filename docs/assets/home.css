@@ -1,55 +1,767 @@
 :root {
-  color-scheme: light;
-  --ink: #132d32;
-  --paper: #f7f5ef;
-  --line: #c3c8bd;
-  font-family: system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color-scheme: dark;
+  --sea-deep: #061321;
+  --sea-mid: #0b2239;
+  --sea-horizon: #13395a;
+  --panel-game: linear-gradient(155deg, rgba(16, 49, 74, 0.86), rgba(8, 22, 38, 0.95));
+  --panel-obs: linear-gradient(155deg, rgba(12, 37, 60, 0.84), rgba(7, 19, 34, 0.95));
+  --ink: #f1f6fb;
+  --ink-soft: #c7dceb;
+  --ink-dim: #9ab7d0;
+  --gold: #ffcf5a;
+  --gold-soft: #ffe194;
+  --gold-ink: #271802;
+  --cyan: #6fe3ff;
+  --cyan-soft: #effbff;
+  --hairline: rgba(214, 236, 255, 0.15);
+  --hairline-strong: rgba(214, 236, 255, 0.28);
+  --sans: "Noto Sans TC", "PingFang TC", "Heiti TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  font-family: var(--sans);
   color: var(--ink);
-  background: var(--paper);
+  background: var(--sea-deep);
 }
-* { box-sizing: border-box; }
-body { margin: 0 auto; width: min(100% - 40px, 1180px); }
-a { color: inherit; text-underline-offset: .3em; }
-a:focus-visible { outline: 3px solid #aa512c; outline-offset: 4px; }
-.skip { position: absolute; left: .5rem; top: -4rem; padding: .75rem; background: white; z-index: 1; }
-.skip:focus { top: .5rem; }
-.masthead, footer { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
-.masthead { min-height: 70px; justify-content: space-between; }
-.masthead a { display: inline-flex; gap: .45em; align-items: baseline; text-decoration: none; padding: .6em 0; }
-.wordmark { font-size: 1.65rem; font-weight: 850; letter-spacing: -.06em; }
-.wordmark span { font: 500 .86rem Georgia, serif; letter-spacing: 0; }
-.intro { padding: clamp(2rem, 6vw, 5rem) 0 clamp(2rem, 5vw, 4rem); }
-.intro p { color: #42645e; font: italic clamp(1.05rem, 2.2vw, 1.7rem) Georgia, serif; margin: 0 0 .65rem; }
-h1, h2, p { margin: 0; }
-h1 { font: 700 clamp(2.5rem, 6.5vw, 5.4rem)/1.18 "Noto Serif TC", "Songti TC", serif; letter-spacing: -.045em; }
-h1 span { color: #ad5533; }
-.portals { display: grid; gap: 1rem; }
-.portal { isolation: isolate; overflow: hidden; position: relative; border-radius: 4px; padding: clamp(1.4rem, 3.5vw, 3.1rem); display: flex; flex-direction: column; align-items: start; min-width: 0; }
-.game { background: #173f3d; color: #f6f7df; }
-.observatory { background: #e7e9dd; border: 1px solid #bec6b6; }
-.portal-name { font: italic 1.1rem Georgia, serif; margin-bottom: .5rem; }
-h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); line-height: 1.35; }
-.portal p { line-height: 1.7; max-width: 23em; margin: .7rem 0 1.5rem; }
-.action { display: inline-flex; align-items: center; gap: 2.4rem; min-height: 46px; padding: .7rem 1.15rem; background: var(--ink); color: white; text-decoration: none; margin-top: auto; border-radius: 2px; font-weight: 650; }
-.game .action { background: #f4e8ae; color: #173c3a; }
-.action:hover { text-decoration: underline; }
-footer { border: 0; border-top: 1px solid var(--line); margin: 2rem 0 1rem; padding: 1rem 0; color: #4b655f; font: .85rem Georgia, serif; }
-@media (min-width: 48rem) {
-  .portals { grid-template-columns: 1fr 1fr; }
-  h1 br { display: none; }
-  .portal { min-height: 265px; }
+
+*, *::before, *::after {
+  box-sizing: border-box;
 }
-/* Island view from the playable game's original title artwork. */
-.intro { position: relative; isolation: isolate; }
-.intro::after {
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--sea-deep);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  position: relative;
+  overflow-x: clip;
+  background:
+    radial-gradient(64rem 42rem at 82% 8%, rgba(44, 126, 178, 0.34), transparent 62%),
+    radial-gradient(46rem 34rem at 14% 26%, rgba(255, 207, 90, 0.08), transparent 60%),
+    radial-gradient(56rem 40rem at 52% 100%, rgba(16, 68, 104, 0.38), transparent 68%),
+    linear-gradient(180deg, #071628 0%, #091d32 48%, #061220 100%);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.3em;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-weight: 800;
+  text-decoration: none;
+  z-index: 20;
+}
+
+.skip:focus {
+  top: 0.75rem;
+}
+
+/* Oceanic currents & subtle spirit motes kept clear of typography */
+.ocean-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.current-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+}
+
+.mote {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(1px);
+  animation: drift 11s ease-in-out infinite alternate;
+}
+
+.m1 {
+  width: 6px;
+  height: 6px;
+  left: 4%;
+  top: 38%;
+  background: var(--gold);
+  box-shadow: 0 0 18px 4px rgba(255, 207, 90, 0.42);
+  opacity: 0.65;
+}
+
+.m2 {
+  width: 6px;
+  height: 6px;
+  right: 7%;
+  top: 15%;
+  background: var(--cyan);
+  box-shadow: 0 0 16px 4px rgba(111, 227, 255, 0.42);
+  opacity: 0.6;
+  animation-delay: -3.5s;
+}
+
+.m3 {
+  width: 5px;
+  height: 5px;
+  right: 6%;
+  top: 56%;
+  background: var(--gold);
+  box-shadow: 0 0 14px 3px rgba(255, 207, 90, 0.35);
+  opacity: 0.52;
+  animation-delay: -6.2s;
+}
+
+.m4 {
+  width: 6px;
+  height: 6px;
+  left: 48%;
+  bottom: 10%;
+  background: var(--cyan);
+  box-shadow: 0 0 16px 4px rgba(111, 227, 255, 0.34);
+  opacity: 0.45;
+  animation-delay: -2.1s;
+}
+
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(0.92); opacity: 0.38; }
+  to { transform: translate3d(8px, -14px, 0) scale(1.1); opacity: 0.8; }
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 32px, 1180px);
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Header */
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 66px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  padding: 6px 2px;
+  min-height: 44px;
+}
+
+.crest {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(111, 227, 255, 0.36), 0 4px 14px rgba(0, 0, 0, 0.38);
+  flex: none;
+}
+
+.wordmark-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.42em;
+}
+
+.wordmark strong {
+  font-size: 1.4rem;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+
+.wordmark-text span {
+  font: 500 0.86rem var(--serif);
+  color: var(--ink-soft);
+  letter-spacing: 0.03em;
+}
+
+.nav-book {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-book svg {
+  width: 16px;
+  height: 16px;
+  color: var(--gold);
+  flex: none;
+}
+
+.nav-book .ext {
+  color: var(--ink-dim);
+  font-size: 0.88em;
+}
+
+.nav-book:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--hairline-strong);
+  transform: translateY(-1px);
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.95rem 0 1.4rem;
+  gap: 1.05rem;
+}
+
+/* Hero Section */
+.intro {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.intro-copy {
+  min-width: 0;
+}
+
+.tagline {
+  margin: 0 0 0.4rem;
+  font: italic 500 clamp(0.98rem, 1.8vw, 1.28rem)/1.35 var(--serif);
+  color: var(--gold-soft);
+  letter-spacing: 0.02em;
+}
+
+h1, h2, p, figure {
+  margin: 0;
+}
+
+h1 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(2.05rem, 8.2vw, 4.15rem);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: #f6faff;
+  text-shadow: 0 8px 34px rgba(2, 10, 22, 0.55);
+}
+
+h1 span {
+  color: var(--gold);
+  margin-left: -0.18em;
+}
+
+.pillars {
+  margin-top: 0.65rem;
+  font-size: clamp(0.9rem, 1.4vw, 1.04rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--cyan);
+}
+
+.lead {
+  margin-top: 0.6rem;
+  max-width: 33em;
+  font-size: clamp(0.9rem, 1.2vw, 1.02rem);
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+/* Game World Diorama: Circular Compass Lens + 3D Island + Liu & Xi */
+.diorama {
+  position: relative;
+  width: min(74vw, 248px);
+  aspect-ratio: 1.12 / 1;
+  margin: 0.15rem auto 0;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.diorama::before {
   content: "";
   position: absolute;
-  z-index: -1;
-  inset: 0 0 0 auto;
-  width: 38%;
-  background: url("../journey/img/poster.jpg") 50% 67% / cover no-repeat;
-  mask-image: linear-gradient(90deg, transparent, #000 28%);
+  inset: 4% 4%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(111, 227, 255, 0.26), rgba(255, 207, 90, 0.1) 48%, transparent 72%);
+  filter: blur(18px);
+  z-index: -2;
 }
-@media (min-width: 48rem) {
-  .intro::after { width: 28%; background-position: 50% 69%; }
+
+.compass-ring {
+  position: absolute;
+  width: 96%;
+  height: 96%;
+  z-index: -1;
+  pointer-events: none;
+  animation: slowspin 90s linear infinite;
+}
+
+@keyframes slowspin {
+  to { transform: rotate(360deg); }
+}
+
+.island-window {
+  position: relative;
+  width: 74%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid rgba(226, 242, 255, 0.24);
+  background: #143f66 url("../journey/img/poster.jpg") 50% 47% / cover no-repeat;
+  box-shadow:
+    0 22px 52px rgba(2, 10, 22, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.island-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 47%;
+  display: block;
+  transform: scale(1.06);
+}
+
+.island-mist {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(255, 232, 168, 0.18), transparent 52%),
+    linear-gradient(180deg, rgba(8, 26, 46, 0.1) 0%, transparent 38%, rgba(6, 19, 33, 0.78) 100%);
+}
+
+.companions {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -2%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.char {
+  width: 44%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 18px rgba(2, 9, 18, 0.74));
+  animation: bob 5.6s ease-in-out infinite;
+}
+
+.char-xi {
+  animation-delay: -2.8s;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Two Main Portals */
+.portals {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.portal {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 1.2rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow:
+    0 20px 48px rgba(2, 10, 20, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: transform 0.28s cubic-bezier(0.22, 0.8, 0.24, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.portal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.portal.game {
+  background: var(--panel-game);
+}
+
+.portal.game::before {
+  background: radial-gradient(24rem 18rem at 92% 24%, rgba(255, 207, 90, 0.15), transparent 66%);
+}
+
+.portal.observatory {
+  background: var(--panel-obs);
+}
+
+.portal.observatory::before {
+  background: radial-gradient(24rem 18rem at 92% 24%, rgba(111, 227, 255, 0.15), transparent 66%);
+}
+
+.portal:hover {
+  transform: translateY(-4px);
+  border-color: var(--hairline-strong);
+  box-shadow:
+    0 28px 64px rgba(2, 10, 20, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.portal-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.portal-name {
+  font: italic 500 0.92rem/1.3 var(--serif);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+
+.portal.game .portal-name {
+  color: var(--gold-soft);
+}
+
+.portal.observatory .portal-name {
+  color: var(--cyan);
+}
+
+.portal h2 {
+  font-size: clamp(1.42rem, 4.4vw, 1.95rem);
+  font-weight: 850;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  color: #fff;
+}
+
+.portal-art {
+  flex: none;
+  width: 78px;
+  height: 78px;
+  margin: -4px -2px -4px 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.portal-art::before {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.portal.game .portal-art::before {
+  background: radial-gradient(circle, rgba(255, 207, 90, 0.24), transparent 72%);
+}
+
+.portal.observatory .portal-art::before {
+  background: radial-gradient(circle, rgba(111, 227, 255, 0.24), transparent 72%);
+}
+
+.portal-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(2, 10, 20, 0.56));
+  transition: transform 0.35s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+.portal:hover .portal-art img {
+  transform: translateY(-5px) scale(1.04);
+}
+
+.portal-desc {
+  margin: 0.55rem 0 0.95rem;
+  max-width: 28em;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--ink-soft);
+}
+
+/* Voyage / Observatory metadata strip */
+.voyage-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 1.05rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-dim);
+  letter-spacing: 0.02em;
+}
+
+.voyage-chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.voyage-chips i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  background: transparent;
+}
+
+.voyage-chips i.done {
+  background: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 8px rgba(255, 207, 90, 0.65);
+}
+
+.meta-ico {
+  width: 16px;
+  height: 16px;
+  color: var(--cyan);
+  flex: none;
+}
+
+/* Action CTA buttons (matching Civic Journey tactile pills) */
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.8rem;
+  min-height: 48px;
+  padding: 0.68rem 1.4rem 0.68rem 1.6rem;
+  margin-top: auto;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.action b {
+  font-weight: 800;
+  transition: transform 0.22s ease;
+}
+
+.action:hover b {
+  transform: translateX(4px);
+}
+
+.portal.game .action {
+  background: var(--gold);
+  color: var(--gold-ink);
+  box-shadow: 0 10px 26px rgba(255, 207, 90, 0.28);
+}
+
+.portal.game .action:hover {
+  background: #ffd975;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px rgba(255, 207, 90, 0.38);
+}
+
+.portal.observatory .action {
+  background: rgba(111, 227, 255, 0.2);
+  color: var(--cyan-soft);
+  border: 1px solid rgba(111, 227, 255, 0.56);
+  box-shadow: 0 10px 24px rgba(4, 18, 34, 0.35);
+}
+
+.portal.observatory .action:hover {
+  background: rgba(111, 227, 255, 0.3);
+  border-color: rgba(111, 227, 255, 0.82);
+  transform: translateY(-1px);
+}
+
+/* Footer */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 18px;
+  border-top: 1px solid var(--hairline);
+  padding: 0.95rem 0 1.2rem;
+  font-size: 0.84rem;
+  color: var(--ink-dim);
+}
+
+.motto {
+  font-family: var(--serif);
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+.ethos {
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 480px) {
+  .m1 {
+    display: none;
+  }
+}
+
+/* Narrow phones (320px) */
+@media (max-width: 360px) {
+  .shell {
+    width: calc(100% - 24px);
+  }
+  .masthead {
+    min-height: 60px;
+  }
+  .nav-book {
+    padding: 6px 11px;
+    font-size: 0.84rem;
+  }
+  .diorama {
+    width: min(72vw, 212px);
+  }
+  .portal {
+    padding: 1.05rem;
+    border-radius: 18px;
+  }
+  .portal-art {
+    width: 68px;
+    height: 68px;
+  }
+  .action {
+    width: 100%;
+  }
+}
+
+/* Tablet */
+@media (min-width: 52rem) {
+  .shell {
+    width: min(100% - 48px, 1180px);
+  }
+
+  .masthead {
+    min-height: 70px;
+  }
+
+  main {
+    padding: clamp(1rem, 2.2vh, 1.85rem) 0 clamp(1.1rem, 2.5vh, 1.9rem);
+    gap: clamp(1.35rem, 2.8vh, 2.1rem);
+  }
+
+  .intro {
+    grid-template-columns: minmax(0, 1.2fr) minmax(290px, 0.8fr);
+    gap: clamp(1.8rem, 4vw, 3.4rem);
+  }
+
+  .diorama {
+    width: min(100%, 368px);
+    margin: 0 0 0 auto;
+  }
+
+  .portals {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.35rem;
+  }
+
+  .portal {
+    min-height: 254px;
+    padding: 1.75rem 1.9rem 1.8rem;
+  }
+
+  .portal-art {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+/* Wide desktop: generous side-by-side guardian beast composition with tight text rhythm */
+@media (min-width: 66rem) {
+  .portal {
+    min-height: 262px;
+    padding: 1.85rem 11.5rem 1.9rem 2rem;
+  }
+
+  .portal-head {
+    display: block;
+  }
+
+  .portal-art {
+    position: absolute;
+    right: 1.35rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 158px;
+    height: 158px;
+    margin: 0;
+  }
+
+  .portal-desc {
+    margin: 0.7rem 0 1.05rem;
+    max-width: 24em;
+  }
+
+  .voyage-meta {
+    margin-bottom: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mote,
+  .compass-ring,
+  .char {
+    animation: none !important;
+  }
+  .portal,
+  .portal-art img,
+  .action,
+  .action b,
+  .nav-book {
+    transition: none !important;
+  }
 }
