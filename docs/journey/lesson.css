@@ -1,3 +1,19 @@
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/cinzel-latin-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/cinzel-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 :root {
   color-scheme: dark;
   --background: #101b19;
@@ -20,7 +36,7 @@ button, input, textarea { font: inherit; }
 .skip { position: absolute; left: 1rem; transform: translateY(-160%); z-index: 2; background: var(--background); padding: .5rem; }
 .skip:focus { transform: translateY(0); }
 .masthead { padding: .65rem max(1rem, calc((100vw - 72rem) / 2)); background: #111f1c; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .1rem 1rem; }
-.identity { color: var(--text); font-size: 1.1rem; letter-spacing: .025em; font-weight: 750; text-decoration: none; }
+.identity { color: var(--text); font-family: "Cinzel", Georgia, "Noto Sans TC", serif; font-size: 1.1rem; letter-spacing: .07em; font-weight: 700; text-decoration: none; }
 .identity span { color: var(--accent); }
 nav { display: flex; flex-wrap: wrap; gap: 0 .85rem; }
 nav a { min-height: 44px; display: flex; align-items: center; font-size: .875rem; color: var(--muted); text-decoration: none; }
