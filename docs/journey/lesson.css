@@ -161,6 +161,43 @@ dialog { margin: auto; }
 dialog .primary { margin-top: 1rem; }
 dialog a { display: inline-block; padding: .5rem 0; }
 @media(min-width: 52rem) { .layout { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+/* Systemic Risk Learning Sandbox */
+.sb-grid { display: grid; gap: 1rem; margin: 1rem 0 1.4rem; }
+@media(min-width: 52rem) { .sb-grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: start; } }
+.sb-controls { padding: 1rem 1.1rem; display: grid; gap: .45rem; }
+.sb-controls label { font-size: .85rem; font-weight: 700; color: var(--muted); margin-top: .35rem; }
+.sb-controls label:first-child { margin-top: 0; }
+.sb-controls select { width: 100%; min-height: 44px; padding: .5rem .65rem; border-radius: .35rem; border: 1px solid var(--line); background: #0d1614; color: var(--text); font: inherit; font-size: .92rem; }
+.sb-controls button { margin-top: .6rem; justify-content: center; }
+.sb-readout { padding: 1rem 1.15rem; }
+.sb-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; font-size: .86rem; color: var(--muted); }
+.sb-badge { display: inline-flex; align-items: center; padding: .2rem .65rem; border-radius: 999px; font-size: .8rem; font-weight: 800; background: #223831; color: var(--mint); }
+.sb-readout[data-status="constrained"] .sb-badge,
+.sb-readout[data-status="oversight_risk"] .sb-badge { background: #3d331d; color: var(--accent); }
+.sb-readout[data-status="cascading_risk"] .sb-badge { background: #4a2323; color: #ffb8b8; }
+.sb-readout output { display: block; font-size: clamp(1.2rem, 3vw, 1.55rem); font-weight: 800; color: var(--mint); margin-bottom: .45rem; }
+.sb-readout[data-status="constrained"] output,
+.sb-readout[data-status="oversight_risk"] output { color: var(--accent); }
+.sb-readout[data-status="cascading_risk"] output { color: #ffb8b8; }
+.sb-readout[data-status="unknown"] output { color: var(--text); }
+.sb-chain { list-style: none; margin: .75rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.sb-chain li { display: flex; align-items: flex-start; gap: .55rem; padding: .55rem .65rem; border-radius: .45rem; background: #101b19; border: 1px solid #2c413b; font-size: .88rem; line-height: 1.5; }
+.sb-mark { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-weight: 900; background: #203730; color: var(--mint); }
+.sb-chain li[data-state="warn"] .sb-mark { background: #3d331d; color: var(--accent); }
+.sb-chain li[data-state="fail"] .sb-mark,
+.sb-chain li[data-state="risk"] .sb-mark { background: #4a2323; color: #ffb8b8; }
+.sb-verify { margin-top: 1.2rem; }
+.sb-verify-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; margin-bottom: .75rem; }
+.sb-challenges { display: grid; gap: .85rem; }
+.sb-challenge { background: var(--surface); border: 1px solid var(--line); border-radius: .65rem; padding: .9rem 1rem; }
+.sb-challenge[data-done="true"] { border-color: var(--mint); }
+.sb-ch-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .6rem; margin-bottom: .65rem; }
+.sb-ch-head p { margin: 0; flex: 1 1 16rem; font-weight: 700; }
+.sb-try { flex: none; font-size: .84rem; padding: .35rem .75rem; }
+.sb-opts { display: grid; gap: .45rem; }
+.sb-opt { width: 100%; text-align: start; font-weight: 500; font-size: .92rem; line-height: 1.5; padding: .6rem .8rem; }
+
 @media(prefers-reduced-motion: reduce) { *, *::before { animation-duration: 0s !important; } }
 .embedded #station-dialog { width: 100%; max-height: 100%; height: 100%; border: 0; border-radius: 0; }
 .embedded .content, .embedded footer, .embedded .masthead { visibility: hidden; }

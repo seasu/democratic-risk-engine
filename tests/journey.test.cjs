@@ -17,6 +17,7 @@ const types = {
   '.mp3': 'audio/mpeg',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
   '.webmanifest': 'application/manifest+json'
 };
 const server = http.createServer(async (request, response) => {

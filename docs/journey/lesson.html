@@ -7,16 +7,18 @@
   <title>查證札記與試煉｜Civic Journey</title>
   <link rel="stylesheet" href="lesson.css">
   <script src="../assets/threshold.js" defer></script>
+  <script src="../assets/resilience.js" defer></script>
   <script src="lesson-bridge.js" defer></script>
   <script src="archive-puzzles.js" defer></script>
   <script src="harbor-quests.js" defer></script>
   <script src="lesson.js" defer></script>
+  <script src="systemic-sandbox.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳至主要內容</a>
   <header class="masthead">
     <a class="identity" href="../">DRE <span>／</span> Civic Journey</a>
-    <nav aria-label="主要導覽"><a href="./">返回遊戲</a><a href="#book">傳承之書</a><a href="../observatory/#personal">個人觀測台</a><a href="#evidence">公開證據</a></nav>
+    <nav aria-label="主要導覽"><a href="./">返回遊戲</a><a href="#sandbox">制度沙盒</a><a href="#book">傳承之書</a><a href="../observatory/#personal">個人觀測台</a><a href="#evidence">公開證據</a></nav>
   </header>
   <main id="main">
     <div class="content">
@@ -168,6 +170,76 @@
             <textarea id="share-text" rows="6" readonly></textarea>
           </div>
         </details>
+      </section>
+
+      <section id="sandbox" class="area" aria-labelledby="sandbox-title">
+        <p class="kicker">SYSTEMIC RISK SANDBOX · 延伸演練</p>
+        <h2 id="sandbox-title">制度連鎖沙盒｜虛構港灣合議會</h2>
+        <p>調整虛構情境中的到期席次、審議狀態、備援機制與救濟條件，觀察「正常輪替、功能受限、監督失衡風險、連鎖失能與保留未知」如何產生。所有參數皆為合成假設，非真實法律判定。</p>
+
+        <div id="sandbox-app" class="sb-grid">
+          <div class="panel sb-controls">
+            <label for="sb-exp">本輪到期席次（虛構編制 11 席、期初 10 席在任）</label>
+            <select id="sb-exp">
+              <option value="0">0 席到期（無交接變動）</option>
+              <option value="4" selected>4 席到期</option>
+              <option value="5">5 席到期（跌破半數門檻風險）</option>
+              <option value="6">6 席到期</option>
+            </select>
+
+            <label for="sb-conf">同意權審議狀態</label>
+            <select id="sb-conf">
+              <option value="confirmed" selected>完成同意任命（正常輪替）</option>
+              <option value="rejected_repeatedly">反覆否決（合法職權）</option>
+              <option value="no_vote_overdue">逾期未表決</option>
+              <option value="unknown">未知</option>
+            </select>
+
+            <label for="sb-backup">備援／修復機制</label>
+            <select id="sb-backup">
+              <option value="none" selected>無備援機制</option>
+              <option value="acting_chair">臨時代理（僅限行政維運）</option>
+              <option value="limited_holdover">有限延任（附法定落日）</option>
+              <option value="prevetted_reserve">事先審查備援名單</option>
+              <option value="unlimited_executive_interim">無期限行政單方代理（反向風險）</option>
+            </select>
+
+            <label for="sb-denom">適用分母假設</label>
+            <select id="sb-denom">
+              <option value="statutory" selected>法定編制 11 席（半數為 6 席）</option>
+              <option value="active_with_floor">現有在任數（附半數底線假設）</option>
+              <option value="unknown">未知（尚未確認分母）</option>
+            </select>
+
+            <label for="sb-remedy">外部司法／憲法救濟機關</label>
+            <select id="sb-remedy">
+              <option value="functional" selected>正常運作（可救濟）</option>
+              <option value="constrained">同時受限（檢驗連鎖影響）</option>
+              <option value="unknown">現況未知</option>
+            </select>
+
+            <button type="button" id="sb-normal-btn">重設為「正常輪替」反例</button>
+          </div>
+
+          <div class="panel sb-readout" id="sb-readout" data-status="operational">
+            <div class="sb-top">
+              <span id="sb-seats">可用席次：10 / 11 席</span>
+              <span class="sb-badge" id="sb-badge">✓ 正常運作</span>
+            </div>
+            <output id="sb-status" aria-live="polite">正常運作（無連鎖失能）</output>
+            <p id="sb-summary"></p>
+            <ol id="sb-chain" class="sb-chain" aria-label="模擬依賴鏈結果"></ol>
+          </div>
+        </div>
+
+        <div class="sb-verify">
+          <div class="sb-verify-head">
+            <h3>系統思考驗收（3 題實作確認）</h3>
+            <span id="sb-progress" class="muted" role="status">已完成 0 / 3 項系統思考驗證</span>
+          </div>
+          <p id="sb-achievement" class="achievement" hidden>成就已取得｜系統思考者（可辨識依賴鏈、比較備援利弊並區分情境與證據） · <a href="../observatory/#stress-lab">開啟觀測台壓力測試 →</a></p>
+          <div id="sb-challenges" class="sb-challenges"></div>
+        </div>
       </section>
 
       <section id="evidence" class="area" aria-labelledby="evidence-title">
