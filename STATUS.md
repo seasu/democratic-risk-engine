@@ -158,5 +158,7 @@
 - 實跑 16 項門檻算術測試、2 項證據契約測試與 4 項雙入口 Chromium 測試（320×700、390×844、1440×900）全數通過，並更新 `evidence/clean-rebuild/observatory-*.jpg` 畫面證據。實機手機觀感待公開部署後驗證。無新增費用。
 - 導入自託管開源古典碑刻字型 **Cinzel**（SIL OFL 1.1，[docs/assets/fonts/](docs/assets/fonts/)，600/700 合計約 30.4 KB、以 `unicode-range` 僅套用拉丁字母、零外部字型請求），統一首頁、觀測台與簡易試煉頁的英文品牌與古典 RPG 標語風格；更新 `evidence/clean-rebuild/{home,observatory}-*.jpg` 並通過全套 Chromium 驗收。
 
+## 2026-12-04 — 系統性民主風險產品初心確認
 
-
+- 所有者確認原有民主風險觀測與遊戲教育使命，具體化為系統性風險、制度依賴、連鎖失能與合法修復學習。README、AGENTS、RESEARCH、GAME-DESIGN 保存產品方向、研究方法及玩法候選；沿用雙入口、完整洋流基底、教育中立及公開資料原則。
+- 僅文件更新，未修改程式、未建立新章節、未驗證新資料或執行瀏覽器測試；現有工程優先級不變，後續依既有 Issue 與證據安排。
