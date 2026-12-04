@@ -88,3 +88,81 @@ test('legacy anchors, old progress and evidence failure', async t => {
   await page.getByRole('link', { name: '返回首頁' }).click();
   await page.getByRole('link', { name: '繼續探索' }).waitFor();
 });
+
+test('systemic risk stress-test simulator and journey sandbox work independently across viewports', async t => {
+  for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
+    const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+    t.after(() => page.close());
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('https://raw.githubusercontent.com/**', route => route.abort());
+    await page.goto(url + 'observatory/#stress-lab');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `observatory overflow at ${width}`);
+    assert.equal(await page.locator('#sr-output').getAttribute('data-status'), 'operational');
+    assert.equal(await page.locator('#sr-chain li').count(), 4);
+
+    // Dual-organ cascade scenario
+    await page.locator('[data-scenario="dual-organ-cascade"]').click();
+    assert.equal(await page.locator('#sr-output').getAttribute('data-status'), 'cascading_risk');
+    const beforeSwap = await page.locator('#sr-result').textContent();
+    await page.locator('#swap-actors').click();
+    assert.equal(await page.locator('#sr-result').textContent(), beforeSwap);
+    assert.match(await page.locator('#symmetry-note').textContent(), /完全對稱/);
+
+    // Executive bypass reverse risk scenario
+    await page.locator('[data-scenario="executive-bypass-risk"]').click();
+    assert.equal(await page.locator('#sr-output').getAttribute('data-status'), 'oversight_risk');
+    if (width === 1440 || width === 390) {
+      await page.locator('#stress-lab').scrollIntoViewIfNeeded();
+      await capture(page, 'stress-lab-' + width);
+    }
+
+    // Unknown denominator returns honest unknown (under non-bypass scenario)
+    await page.locator('[data-scenario="overdue-no-vote"]').click();
+    await page.locator('#sr-denom').selectOption('unknown');
+    assert.equal(await page.locator('#sr-output').getAttribute('data-status'), 'unknown');
+
+    // Backup mechanism trade-off table has 5 paths
+    await page.locator('.backup-compare summary').click();
+    assert.equal(await page.locator('#sr-backup-grid .backup-item').count(), 5);
+    assert.deepEqual(errors, []);
+  }
+
+  // Civic Journey Systemic Sandbox operates cleanly even when observatory is unreachable
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  t.after(() => page.close());
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.route('**/observatory/**', route => route.abort());
+  await page.goto(url + 'journey/lesson.html#sandbox');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sandbox overflow at 390');
+  assert.equal(await page.locator('#sb-readout').getAttribute('data-status'), 'operational');
+  assert.equal(await page.locator('#sb-achievement').isVisible(), false);
+
+  const cards = page.locator('.sb-challenge');
+  assert.equal(await cards.count(), 3);
+  // Test scenario trigger + wrong answer feedback + correct answers across all 3 challenges
+  await cards.nth(0).locator('.sb-try').click();
+  assert.equal(await page.locator('#sb-readout').getAttribute('data-status'), 'cascading_risk');
+  await cards.nth(0).locator('.sb-opt').nth(0).click();
+  assert.match(await cards.nth(0).locator('.feedback').textContent(), /正常輪替不會失能/);
+  await cards.nth(0).locator('.sb-opt').nth(1).click();
+
+  await cards.nth(1).locator('.sb-try').click();
+  assert.equal(await page.locator('#sb-readout').getAttribute('data-status'), 'oversight_risk');
+  await cards.nth(1).locator('.sb-opt').nth(1).click();
+
+  await cards.nth(2).locator('.sb-try').click();
+  assert.equal(await page.locator('#sb-readout').getAttribute('data-status'), 'unknown');
+  await cards.nth(2).locator('.sb-opt').nth(0).click();
+
+  assert.equal(await page.locator('#sb-achievement').isVisible(), true);
+  await page.locator('#sandbox').scrollIntoViewIfNeeded();
+  await capture(page, 'sandbox-390');
+
+  // Verify local persistence across reload
+  await page.reload();
+  assert.equal(await page.locator('#sb-achievement').isVisible(), true);
+  assert.deepEqual(errors, []);
+});
+

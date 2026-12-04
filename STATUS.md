@@ -162,3 +162,11 @@
 
 - 所有者確認原有民主風險觀測與遊戲教育使命，具體化為系統性風險、制度依賴、連鎖失能與合法修復學習。README、AGENTS、RESEARCH、GAME-DESIGN 保存產品方向、研究方法及玩法候選；沿用雙入口、完整洋流基底、教育中立及公開資料原則。
 - 僅文件更新，未修改程式、未建立新章節、未驗證新資料或執行瀏覽器測試；現有工程優先級不變，後續依既有 Issue 與證據安排。
+
+## 2026-12-04 — 系統性民主風險引擎、觀測台壓力測試與制度連鎖沙盒
+
+- **系統性民主風險引擎**（[docs/assets/resilience.js](docs/assets/resilience.js)、[prototype/resilience.js](prototype/resilience.js)、[prototype/resilience.test.js](prototype/resilience.test.js)）：沿用 `threshold.js` 通用算術，建立可重現的 4 階段制度依賴鏈（提名與同意鏈 → 備援與監督檢核 → 決議門檻算術 → 司法／憲法救濟連鎖），內建 7 組合成情境（含正常輪替反例、行政提名延誤、反覆合法否決、逾期不表決、有限備援恢復、無期限行政代理反向監督風險、雙機關連鎖受限），並納入 `unknown` 分母／狀態誠實回傳及自動化政黨角色互換對稱檢驗（納入 `npm test`）。
+- **民主制度觀測台壓力測試工作台**（[docs/observatory/index.html](docs/observatory/index.html)、[docs/observatory/observatory.css](docs/observatory/observatory.css)、[docs/observatory/observatory.js](docs/observatory/observatory.js)）：於 `#lab` 新增 `#stress-lab` 互動情境壓力測試、政黨角色互換驗證鍵、4 步非僅色彩依賴鏈與 5 種備援／修復路徑利弊比較表；於 `#research` 新增可反駁性與更正入口。全數明示為合成假設，不取代真實機關現況或法律判定。
+- **Civic Journey 制度連鎖沙盒**（[docs/journey/systemic-sandbox.js](docs/journey/systemic-sandbox.js)、[docs/journey/lesson.html](docs/journey/lesson.html)、[docs/journey/lesson.css](docs/journey/lesson.css)、[docs/journey/index.html](docs/journey/index.html)）：於 `lesson.html#sandbox`（並自 3D 遊戲設定選單直連）提供虛構港灣合議會互動沙盒與 3 題實作驗收（辨識依賴與正常反例、比較備援與反向濫用風險、區分情境假設與未知證據），本機獨立保存進度（`dre.civic-journey.systemic.v1`）並頒發「系統思考者」成就；完全不依賴觀測台服務，不更動既有兩章六站存檔與 `ocean-flow` 原 repo。
+- **驗證**：本機通過 16 項門檻測試、系統性風險引擎與對稱性測試、2 項證據契約測試及 320×700／390×844／1440×900 Chromium 測試（含觀測台壓力測試與離線沙盒全流程），並更新 `evidence/clean-rebuild/stress-lab-*.jpg` 與 `sandbox-390.jpg`。實機手機體驗與真實中選會最新任期／函釋資料接入仍待後續驗證。無新增費用。
+
