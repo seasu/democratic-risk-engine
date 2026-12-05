@@ -177,5 +177,7 @@
   - **使命解說區（`#why` — Why We Built This）**：以三張卡片說明核心初衷——（01）在制度失能之前先看懂連鎖風險、（02）教人怎麼思考、不教人該相信誰（含同標準與容許反駁我們自己）、（03）為什麼同時做遊戲與觀測台。
   - **雙入口銜接（`#start` — Choose Your Path）**：明確說明「適合第一次來」與「適合直接查證」的差異與自由存取原則，完整保留既有的兩大主入口（`開始探索`/`繼續探索` → `journey/`、`開始觀測` → `observatory/`）、舊錨點導轉、六站進度光點與低動態支援。
 - **驗證**：本機通過 16 項門檻測試、系統性風險與對稱性測試、2 項證據契約測試，以及 5/5 項雙入口與響應式 Chromium 測試（320×700、390×844、1440×900 零水平溢出、鍵盤與舊進度回復）；目視檢查桌機與手機全頁截圖後修正宣言孤字斷行、320px 導覽膠囊換行與手機圖示對齊，並更新 `evidence/clean-rebuild/home-{320,390,1440}.jpg`。實機 iOS Safari／Android Chrome 閱讀節奏仍待公開部署後確認。無新增費用，未修改 `ocean-flow` 原 repo。
+- **首頁 4 頁動畫投影片改版**（[docs/index.html](docs/index.html)、[docs/assets/home.css](docs/assets/home.css)、[docs/assets/home-story.js](docs/assets/home-story.js)、[tests/product.test.cjs](tests/product.test.cjs)）：依所有者回饋大幅精簡首頁文字，將原長文解說改為 4 頁互動動畫投影片（01 初衷・3D 羅盤島嶼 → 02 連鎖風險・4 節點動畫流程與備援路徑 → 03 中立查證・動態平衡天平 → 04 兩種入口・象靈與海龜光流橋接），支援頂部進度條自動輪播、點選切換、鍵盤左右鍵、手機左右滑動、暫停輪播與 `prefers-reduced-motion` 自動停播；桌機 1440×900 一屏內完整呈現投影片與雙入口，零長文負擔。已補齊 320/390/1440 四頁切換自動化斷言與全四頁截圖目視檢核，更新 `evidence/clean-rebuild/home-{320,390,1440}.jpg`。
+
 
 

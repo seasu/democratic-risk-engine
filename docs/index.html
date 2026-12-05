@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#071526">
-  <meta name="description" content="不應該只有國家領導人知道國家運作是否正常，人民也應該有能力知道。DRE Taiwan 以公開證據與遊戲化試煉，陪每個人看懂民主制度的運作、風險與修復途徑。">
+  <meta name="description" content="不應該只有國家領導人知道國家運作是否正常，人民也應該有能力知道。DRE Taiwan 以公開證據與遊戲探索，陪每個人看懂民主制度運作與風險。">
   <link rel="icon" type="image/png" sizes="32x32" href="journey/icons/favicon-32.png">
   <link rel="apple-touch-icon" href="journey/icons/apple-touch-icon.png">
   <link rel="preload" as="image" href="journey/img/poster.jpg" fetchpriority="high">
@@ -56,133 +56,277 @@
         <img class="crest" src="journey/icons/icon-192.png" alt="" width="38" height="38" decoding="async">
         <span class="wordmark-text"><strong>DRE</strong> <span>Taiwan</span></span>
       </a>
-      <nav class="mast-nav" aria-label="首頁導覽">
-        <a class="nav-link" href="#why">為什麼做這個</a>
-        <a class="nav-link" href="#start">選擇入口</a>
-        <a class="nav-book" href="observatory/#about">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/>
-            <path d="M12 6v13.5"/>
-          </svg>
-          <span>傳承之書</span>
-          <span class="ext" aria-hidden="true">↗</span>
-        </a>
-      </nav>
+      <a class="nav-book" href="observatory/#about">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/>
+          <path d="M12 6v13.5"/>
+        </svg>
+        <span>傳承之書</span>
+        <span class="ext" aria-hidden="true">↗</span>
+      </a>
     </header>
 
     <main id="main">
-      <section class="intro" aria-labelledby="hero-title">
-        <div class="intro-copy">
-          <p class="tagline" lang="en">Pass Democracy Forward.</p>
-          <h1 id="hero-title">讓民主精神<br>世代相傳<span aria-hidden="true">。</span></h1>
-          <blockquote class="manifesto-quote">
-            「不應該只有國家領導人知道國家運作是否正常，人民也應該有能力知道。」
-          </blockquote>
-          <p class="lead">
-            <strong>DRE（民主制度風控引擎）</strong>是一個源於台灣的開放公民科技專案。民主制度的風險往往藏在艱澀的法條、決議門檻與跨機關連鎖程序裡；我們不替你決定該相信哪個政黨，而是用公開證據與遊戲探索，讓每個人都能看懂制度怎麼運作、並靠自己查證判斷。
-          </p>
-          <div class="hero-cues">
-            <a class="cue-primary" href="#why">先了解我們的初衷 <span aria-hidden="true">↓</span></a>
-            <a class="cue-secondary" href="#start">直接前往探索與觀測 <span aria-hidden="true">↓</span></a>
+      <!-- Interactive Visual Story Deck (4 concise animated slides) -->
+      <section class="story-stage" id="story-deck" aria-roledescription="簡報故事" aria-label="四頁看懂 DRE Taiwan">
+        <div class="story-steps" role="tablist" aria-label="介紹章節">
+          <button type="button" class="step-tab is-active" role="tab" id="tab-0" aria-selected="true" aria-controls="slide-0" data-slide="0">
+            <span class="step-track" aria-hidden="true"><i class="step-fill"></i></span>
+            <span class="step-label"><em lang="en">01</em> 初衷</span>
+          </button>
+          <button type="button" class="step-tab" role="tab" id="tab-1" aria-selected="false" aria-controls="slide-1" data-slide="1">
+            <span class="step-track" aria-hidden="true"><i class="step-fill"></i></span>
+            <span class="step-label"><em lang="en">02</em> 連鎖風險</span>
+          </button>
+          <button type="button" class="step-tab" role="tab" id="tab-2" aria-selected="false" aria-controls="slide-2" data-slide="2">
+            <span class="step-track" aria-hidden="true"><i class="step-fill"></i></span>
+            <span class="step-label"><em lang="en">03</em> 中立查證</span>
+          </button>
+          <button type="button" class="step-tab" role="tab" id="tab-3" aria-selected="false" aria-controls="slide-3" data-slide="3">
+            <span class="step-track" aria-hidden="true"><i class="step-fill"></i></span>
+            <span class="step-label"><em lang="en">04</em> 兩種入口</span>
+          </button>
+        </div>
+
+        <div class="slides-viewport" id="slides-viewport" aria-live="off">
+          <!-- Slide 1: Why DRE -->
+          <article class="slide is-active" id="slide-0" role="tabpanel" aria-labelledby="tab-0" data-index="0">
+            <div class="slide-copy">
+              <p class="slide-kicker" lang="en">01 / 04 · Pass Democracy Forward.</p>
+              <h1>讓民主精神<br>世代相傳<span aria-hidden="true">。</span></h1>
+              <blockquote class="slide-quote">「不應該只有國家領導人知道國家運作是否正常，人民也應該有能力知道。」</blockquote>
+              <p class="slide-caption">源於台灣的開放公民科技——用看得懂的方式，陪你認識民主制度怎麼運作。</p>
+            </div>
+            <figure class="slide-visual" aria-hidden="true">
+              <div class="diorama">
+                <svg class="compass-ring" viewBox="0 0 360 360" fill="none">
+                  <circle cx="180" cy="180" r="168" stroke="rgba(255,207,90,.24)" stroke-width="1" stroke-dasharray="3 9"/>
+                  <circle cx="180" cy="180" r="148" stroke="rgba(111,227,255,.16)" stroke-width="1"/>
+                  <path d="M180 4 L185 18 L180 24 L175 18 Z" fill="#ffcf5a" opacity=".78"/>
+                  <path d="M356 180 L342 185 L336 180 L342 175 Z" fill="#6fe3ff" opacity=".55"/>
+                  <path d="M4 180 L18 185 L24 180 L18 175 Z" fill="#6fe3ff" opacity=".55"/>
+                  <path d="M180 356 L185 342 L180 336 L175 342 Z" fill="#ffcf5a" opacity=".45"/>
+                </svg>
+                <div class="island-window">
+                  <img class="island-art" src="journey/img/poster.jpg" alt="" fetchpriority="high">
+                  <div class="island-mist"></div>
+                </div>
+                <div class="companions">
+                  <img class="char char-liu" src="journey/img/cast/liu.png" alt="" width="176" height="176" decoding="async">
+                  <img class="char char-xi" src="journey/img/cast/xi.png" alt="" width="176" height="176" decoding="async">
+                </div>
+              </div>
+            </figure>
+          </article>
+
+          <!-- Slide 2: Systemic Risk Chain Animation -->
+          <article class="slide" id="slide-1" role="tabpanel" aria-labelledby="tab-1" data-index="1" hidden>
+            <div class="slide-copy">
+              <p class="slide-kicker" lang="en">02 / 04 · Systemic Risk</p>
+              <h2>一個環節卡住，<br>可能引發連鎖失能</h2>
+              <p class="slide-caption">人事、門檻、預算與救濟環環相扣——提早看見風險，才能依法修復。</p>
+              <ul class="key-pills" aria-label="核心觀察維度">
+                <li>制度依賴</li>
+                <li>連鎖影響</li>
+                <li>合法備援</li>
+              </ul>
+            </div>
+            <figure class="slide-visual" aria-hidden="true">
+              <div class="motion-canvas">
+                <svg class="diagram-svg chain-svg" viewBox="0 0 400 280" fill="none">
+                  <defs>
+                    <linearGradient id="amber-flow" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#ffcf5a"/>
+                      <stop offset="100%" stop-color="#ff8c69"/>
+                    </linearGradient>
+                    <linearGradient id="cyan-repair" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#6fe3ff"/>
+                      <stop offset="100%" stop-color="#58e6b8"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Subtle orbital halo -->
+                  <circle cx="200" cy="140" r="118" stroke="rgba(111,227,255,.12)" stroke-dasharray="4 8"/>
+                  <!-- Connecting chain arrows between nodes -->
+                  <path class="chain-link" d="M 94 106 L 122 106 M 117 101 L 123 106 L 117 111" stroke="rgba(111,227,255,.65)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path class="chain-link cascade-pulse" d="M 186 106 L 214 106" stroke="url(#amber-flow)" stroke-width="3" stroke-dasharray="6 4"/>
+                  <path d="M 210 101 L 216 106 L 210 111" stroke="#ffae60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path class="chain-link cascade-pulse" d="M 276 106 L 304 106" stroke="url(#amber-flow)" stroke-width="3" stroke-dasharray="6 4"/>
+                  <path d="M 300 101 L 306 106 L 300 111" stroke="#ff8c69" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Repair bypass arc -->
+                  <path class="repair-arc" d="M 80 134 C 128 214, 272 214, 320 134" stroke="url(#cyan-repair)" stroke-width="2.4" stroke-dasharray="6 6"/>
+                  <g class="repair-tag">
+                    <rect x="136" y="198" width="128" height="28" rx="14" fill="rgba(9,35,54,.92)" stroke="rgba(111,227,255,.5)"/>
+                    <text x="200" y="216" text-anchor="middle" fill="#a8f0ff" font-size="12" font-weight="700">合法備援・修復路徑</text>
+                  </g>
+                  <!-- Node 1: Nomination -->
+                  <g class="chain-node n1">
+                    <circle cx="64" cy="106" r="28" fill="#0d2942" stroke="#6fe3ff" stroke-width="2"/>
+                    <text x="64" y="102" text-anchor="middle" fill="#6fe3ff" font-size="10" font-weight="700">01</text>
+                    <text x="64" y="117" text-anchor="middle" fill="#f1f6fb" font-size="12" font-weight="700">提名</text>
+                  </g>
+                  <!-- Node 2: Stalled Threshold (pulsing warning) -->
+                  <g class="chain-node n2">
+                    <circle class="pulse-ring" cx="154" cy="106" r="34" stroke="#ffcf5a" stroke-width="1.8" opacity=".65"/>
+                    <circle cx="154" cy="106" r="28" fill="#2c2410" stroke="#ffcf5a" stroke-width="2.4"/>
+                    <text x="154" y="102" text-anchor="middle" fill="#ffcf5a" font-size="10" font-weight="800">卡關</text>
+                    <text x="154" y="117" text-anchor="middle" fill="#fff4d4" font-size="12" font-weight="800">門檻</text>
+                  </g>
+                  <!-- Node 3: Budget -->
+                  <g class="chain-node n3">
+                    <circle cx="246" cy="106" r="28" fill="#231c18" stroke="#ff9d6c" stroke-width="2"/>
+                    <text x="246" y="102" text-anchor="middle" fill="#ffb892" font-size="10" font-weight="700">受限</text>
+                    <text x="246" y="117" text-anchor="middle" fill="#f1f6fb" font-size="12" font-weight="700">預算</text>
+                  </g>
+                  <!-- Node 4: Remedy -->
+                  <g class="chain-node n4">
+                    <circle cx="336" cy="106" r="28" fill="#231c18" stroke="#ff8c69" stroke-width="2"/>
+                    <text x="336" y="102" text-anchor="middle" fill="#ffa88f" font-size="10" font-weight="700">連鎖</text>
+                    <text x="336" y="117" text-anchor="middle" fill="#f1f6fb" font-size="12" font-weight="700">救濟</text>
+                  </g>
+                </svg>
+              </div>
+            </figure>
+          </article>
+
+          <!-- Slide 3: Neutral Evidence Balance Scale Animation -->
+          <article class="slide" id="slide-2" role="tabpanel" aria-labelledby="tab-2" data-index="2" hidden>
+            <div class="slide-copy">
+              <p class="slide-kicker" lang="en">03 / 04 · Teach How to Think</p>
+              <h2>教人怎麼思考，<br>不教人該相信誰</h2>
+              <p class="slide-caption">對任何政黨採一致證據標準；就算你拿證據反駁我們，也算這裡成功。</p>
+              <ul class="key-pills" aria-label="核心查證原則">
+                <li>來源可追溯</li>
+                <li>未知即標未知</li>
+                <li>容許反駁我們</li>
+              </ul>
+            </div>
+            <figure class="slide-visual" aria-hidden="true">
+              <div class="motion-canvas">
+                <svg class="diagram-svg scale-svg" viewBox="0 0 400 280" fill="none">
+                  <circle cx="200" cy="140" r="118" stroke="rgba(255,207,90,.15)" stroke-dasharray="4 8"/>
+                  <!-- Fulcrum pillar -->
+                  <path d="M 164 226 L 236 226" stroke="#ffcf5a" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M 200 92 L 200 226" stroke="rgba(255,207,90,.65)" stroke-width="3"/>
+                  <circle cx="200" cy="92" r="8" fill="#ffcf5a"/>
+                  <!-- Gently balancing beam -->
+                  <g class="scale-beam">
+                    <line x1="88" y1="92" x2="312" y2="92" stroke="#ffe194" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Left pan -->
+                    <line x1="98" y1="92" x2="78" y2="150" stroke="rgba(111,227,255,.55)" stroke-width="1.6"/>
+                    <line x1="98" y1="92" x2="118" y2="150" stroke="rgba(111,227,255,.55)" stroke-width="1.6"/>
+                    <path d="M 66 150 Q 98 170 130 150 Z" fill="rgba(111,227,255,.22)" stroke="#6fe3ff" stroke-width="2"/>
+                    <text x="98" y="142" text-anchor="middle" fill="#effbff" font-size="13" font-weight="700">立場 A</text>
+                    <!-- Right pan -->
+                    <line x1="302" y1="92" x2="282" y2="150" stroke="rgba(111,227,255,.55)" stroke-width="1.6"/>
+                    <line x1="302" y1="92" x2="322" y2="150" stroke="rgba(111,227,255,.55)" stroke-width="1.6"/>
+                    <path d="M 270 150 Q 302 170 334 150 Z" fill="rgba(111,227,255,.22)" stroke="#6fe3ff" stroke-width="2"/>
+                    <text x="302" y="142" text-anchor="middle" fill="#effbff" font-size="13" font-weight="700">立場 B</text>
+                  </g>
+                  <!-- Center badge -->
+                  <rect x="134" y="42" width="132" height="30" rx="15" fill="rgba(11,34,57,.94)" stroke="rgba(255,207,90,.62)"/>
+                  <text x="200" y="61" text-anchor="middle" fill="#ffe194" font-size="12.5" font-weight="700">同一套證據標準</text>
+                  <!-- Floating trust chips -->
+                  <g class="float-chip c1">
+                    <rect x="44" y="200" width="96" height="26" rx="13" fill="rgba(13,41,66,.92)" stroke="rgba(111,227,255,.4)"/>
+                    <text x="92" y="217" text-anchor="middle" fill="#c7dceb" font-size="11.5" font-weight="700">? 未知即標未知</text>
+                  </g>
+                  <g class="float-chip c2">
+                    <rect x="260" y="200" width="96" height="26" rx="13" fill="rgba(13,41,66,.92)" stroke="rgba(255,207,90,.42)"/>
+                    <text x="308" y="217" text-anchor="middle" fill="#ffe194" font-size="11.5" font-weight="700">✓ 可質疑可更正</text>
+                  </g>
+                </svg>
+              </div>
+            </figure>
+          </article>
+
+          <!-- Slide 4: Dual Portals Visual Bridge -->
+          <article class="slide" id="slide-3" role="tabpanel" aria-labelledby="tab-3" data-index="3" hidden>
+            <div class="slide-copy">
+              <p class="slide-kicker" lang="en">04 / 04 · Two Ways In</p>
+              <h2>先玩故事上手，<br>或直接查證資料</h2>
+              <p class="slide-caption">3D 島嶼遊戲陪你從故事輕鬆學會查證；觀測台免登入、免通關隨時開放。</p>
+              <ul class="key-pills" aria-label="雙入口特色">
+                <li>故事修煉入門</li>
+                <li>開放原始查證</li>
+                <li>全程免費免帳號</li>
+              </ul>
+            </div>
+            <figure class="slide-visual" aria-hidden="true">
+              <div class="dual-bridge">
+                <div class="bridge-orb orb-game">
+                  <img src="journey/img/beasts/elephant.png" alt="" width="120" height="120" decoding="async">
+                  <span>3D 島嶼修煉</span>
+                </div>
+                <div class="bridge-stream">
+                  <span class="stream-line"></span>
+                  <span class="stream-badge">同一份公開證據</span>
+                </div>
+                <div class="bridge-orb orb-obs">
+                  <img src="journey/img/beasts/turtle.png" alt="" width="120" height="120" decoding="async">
+                  <span>公開觀測台</span>
+                </div>
+              </div>
+            </figure>
+          </article>
+        </div>
+
+        <div class="story-controls">
+          <div class="story-nav">
+            <button type="button" class="ctrl-btn" id="story-prev" aria-label="上一頁">
+              <span aria-hidden="true">‹</span> 上一頁
+            </button>
+            <button type="button" class="ctrl-btn ctrl-next" id="story-next" aria-label="下一頁">
+              <span id="story-next-label">下一頁</span> <span aria-hidden="true">›</span>
+            </button>
+          </div>
+          <div class="story-meta">
+            <span class="story-counter" id="story-counter">1 / 4</span>
+            <button type="button" class="ctrl-toggle" id="story-toggle" aria-pressed="false">暫停輪播</button>
           </div>
         </div>
+      </section>
 
-        <figure class="diorama" aria-hidden="true">
-          <svg class="compass-ring" viewBox="0 0 360 360" fill="none">
-            <circle cx="180" cy="180" r="168" stroke="rgba(255,207,90,.24)" stroke-width="1" stroke-dasharray="3 9"/>
-            <circle cx="180" cy="180" r="148" stroke="rgba(111,227,255,.16)" stroke-width="1"/>
-            <path d="M180 4 L185 18 L180 24 L175 18 Z" fill="#ffcf5a" opacity=".78"/>
-            <path d="M356 180 L342 185 L336 180 L342 175 Z" fill="#6fe3ff" opacity=".55"/>
-            <path d="M4 180 L18 185 L24 180 L18 175 Z" fill="#6fe3ff" opacity=".55"/>
-            <path d="M180 356 L185 342 L180 336 L175 342 Z" fill="#ffcf5a" opacity=".45"/>
-          </svg>
-          <div class="island-window">
-            <img class="island-art" src="journey/img/poster.jpg" alt="" fetchpriority="high">
-            <div class="island-mist"></div>
+      <!-- Two Main Product Portals (Always directly accessible) -->
+      <div class="portals" id="start">
+        <section class="portal game" aria-labelledby="portal-game-title">
+          <div class="portal-head">
+            <div>
+              <div class="portal-name" lang="en">Civic Journey</div>
+              <h2 id="portal-game-title">民主修煉之旅</h2>
+            </div>
+            <div class="portal-art" aria-hidden="true">
+              <img src="journey/img/beasts/elephant.png" alt="" width="168" height="168" decoding="async">
+            </div>
           </div>
-          <div class="companions">
-            <img class="char char-liu" src="journey/img/cast/liu.png" alt="" width="176" height="176" decoding="async">
-            <img class="char char-xi" src="journey/img/cast/xi.png" alt="" width="176" height="176" decoding="async">
+          <p class="portal-desc">與阿流、阿汐探索 3D 島嶼，透過故事試煉與連鎖沙盒輕鬆學會查證。</p>
+          <div class="voyage-meta">
+            <span class="voyage-chips" id="journey-chips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span id="journey-status">6 站島嶼試煉＋連鎖沙盒｜免登入</span>
           </div>
-        </figure>
-      </section>
+          <a class="action" href="journey/"><span id="play">開始探索</span><b aria-hidden="true">→</b></a>
+        </section>
 
-      <section class="why-section" id="why" aria-labelledby="why-title">
-        <div class="section-head">
-          <p class="section-kicker" lang="en">Why We Built This</p>
-          <h2 id="why-title">為什麼要做 DRE？這個網站想解決什麼？</h2>
-          <p class="section-lead">民主不是一次選完就永遠穩固的制度，而是需要世代共同維護的進行式。我們把這件事拆成三個最關鍵的起點：</p>
-        </div>
-
-        <ol class="why-grid">
-          <li class="why-card">
-            <span class="why-num" lang="en">01</span>
-            <h3>在制度失能之前，先看懂連鎖風險</h3>
-            <p>法條門檻、人事缺額、司法救濟與預算資源環環相扣。當單一環節卡住時，不一定等於違法或停擺，但多個環節同時受限可能引發連鎖影響。我們用公開證據與條件式情境，讓大家提早看懂風險出在哪裡。</p>
-          </li>
-          <li class="why-card">
-            <span class="why-num" lang="en">02</span>
-            <h3>教人怎麼思考，不教人該相信誰</h3>
-            <p>不論你支持哪個政黨，這裡對各方採用同一套證據標準，不對人物或政黨打分數，沒有足夠證據就誠實標示「未知」。就算有一天你用這裡學到的方法，拿出證據反駁我們自己的觀點，我們也視為這裡的成功。</p>
-          </li>
-          <li class="why-card">
-            <span class="why-num" lang="en">03</span>
-            <h3>為什麼同時做遊戲與觀測台？</h3>
-            <p>生硬的法規與議事紀錄讓人望之卻步，因此我們先用 <strong>3D 島嶼修煉遊戲</strong> 陪你從故事輕鬆學會查證與制度模擬，再把同樣的 <strong>公開觀測台與原始資料</strong> 完整保留給你——隨時能直接查閱、不靠誰的片面說法。</p>
-          </li>
-        </ol>
-      </section>
-
-      <section class="start-section" id="start" aria-labelledby="start-title">
-        <div class="section-head">
-          <p class="section-kicker" lang="en">Choose Your Path</p>
-          <h2 id="start-title">兩種方式，走進同一份公開證據</h2>
-          <p class="section-lead">想從故事與互動試煉輕鬆上手，可以從「民主修煉之旅」踏上島嶼；想直接查閱台灣法源、壓力測試與原始紀錄，「民主制度觀測台」免登入、免通關隨時開放。</p>
-        </div>
-
-        <div class="portals">
-          <section class="portal game" aria-labelledby="portal-game-title">
-            <div class="portal-head">
-              <div>
-                <div class="portal-name" lang="en">Civic Journey</div>
-                <h3 id="portal-game-title">民主修煉之旅</h3>
-              </div>
-              <div class="portal-art" aria-hidden="true">
-                <img src="journey/img/beasts/elephant.png" alt="" width="168" height="168" decoding="async">
-              </div>
+        <section class="portal observatory" aria-labelledby="portal-obs-title">
+          <div class="portal-head">
+            <div>
+              <div class="portal-name" lang="en">Democracy Observatory</div>
+              <h2 id="portal-obs-title">民主制度觀測台</h2>
             </div>
-            <p class="portal-role">適合第一次來 · 從故事體驗中學會查證與制度思維</p>
-            <p class="portal-desc">與阿流、阿汐在 3D 島嶼尋找線索，透過虛構案件與制度連鎖沙盒，親手練習判讀門檻、比對版本更正與辨識未知。</p>
-            <div class="voyage-meta">
-              <span class="voyage-chips" id="journey-chips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-              <span id="journey-status">2 章・6 站島嶼試煉＋制度連鎖沙盒｜免登入</span>
+            <div class="portal-art" aria-hidden="true">
+              <img src="journey/img/beasts/turtle.png" alt="" width="168" height="168" decoding="async">
             </div>
-            <a class="action" href="journey/"><span id="play">開始探索</span><b aria-hidden="true">→</b></a>
-          </section>
-
-          <section class="portal observatory" aria-labelledby="portal-obs-title">
-            <div class="portal-head">
-              <div>
-                <div class="portal-name" lang="en">Democracy Observatory</div>
-                <h3 id="portal-obs-title">民主制度觀測台</h3>
-              </div>
-              <div class="portal-art" aria-hidden="true">
-                <img src="journey/img/beasts/turtle.png" alt="" width="168" height="168" decoding="async">
-              </div>
-            </div>
-            <p class="portal-role">適合直接查證 · 開放原始來源與系統性壓力測試</p>
-            <p class="portal-desc">無須通關即可自由查閱台灣制度的官方法源、研究限制與反證入口，並親自操作決議門檻模擬器與制度依賴壓力測試。</p>
-            <div class="voyage-meta">
-              <svg class="meta-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z"/>
-              </svg>
-              <span>公開原始來源 · 未知即標示未知 · 規則對稱可檢驗</span>
-            </div>
-            <a class="action" href="observatory/">開始觀測<b aria-hidden="true">→</b></a>
-          </section>
-        </div>
-      </section>
+          </div>
+          <p class="portal-desc">免通關直接查閱官方法源、決議門檻模擬與制度依賴壓力測試。</p>
+          <div class="voyage-meta">
+            <svg class="meta-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z"/>
+            </svg>
+            <span>開放原始來源 · 未知即標未知 · 免帳號</span>
+          </div>
+          <a class="action" href="observatory/">開始觀測<b aria-hidden="true">→</b></a>
+        </section>
+      </div>
     </main>
 
     <footer class="site-footer">
@@ -192,6 +336,7 @@
   </div>
 
   <script src="assets/learning-progress.js"></script>
+  <script src="assets/home-story.js"></script>
   <script>
     function showJourneyEntry() {
       const done = getLearningProgress();
@@ -200,7 +345,7 @@
       if (status) {
         status.textContent = done
           ? `本機修煉進度・已完成 ${done} / 6 站`
-          : '2 章・6 站島嶼試煉＋制度連鎖沙盒｜免登入';
+          : '6 站島嶼試煉＋連鎖沙盒｜免登入';
       }
       document.querySelectorAll('#journey-chips i').forEach((dot, idx) => {
         dot.classList.toggle('done', idx < done);
