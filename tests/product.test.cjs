@@ -49,6 +49,15 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     assert.equal(await page.getByRole('link', { name: '開始探索' }).getAttribute('href'), 'journey/');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await capture(page, 'home-' + width);
+    assert.equal(await page.locator('#story-counter').textContent(), '1 / 4');
+    for (let step = 1; step <= 3; step++) {
+      await page.locator('#story-next').click();
+      assert.equal(await page.locator('#story-counter').textContent(), `${step + 1} / 4`);
+      assert.equal(await page.locator(`#slide-${step}`).isVisible(), true);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await page.locator('#tab-0').click();
+    assert.equal(await page.locator('#story-counter').textContent(), '1 / 4');
     await page.getByRole('link', { name: '開始觀測' }).focus();
     await page.keyboard.press('Enter');
     await page.waitForURL(url + 'observatory/');
