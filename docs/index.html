@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#071526">
-  <meta name="description" content="源於台灣，為民主而生。與阿流、阿汐在 3D 島嶼展開民主修煉之旅，或自由進入民主制度觀測台查閱台灣制度原始資料與驗算決議門檻。">
+  <meta name="description" content="不應該只有國家領導人知道國家運作是否正常，人民也應該有能力知道。DRE Taiwan 以公開證據與遊戲化試煉，陪每個人看懂民主制度的運作、風險與修復途徑。">
   <link rel="icon" type="image/png" sizes="32x32" href="journey/icons/favicon-32.png">
   <link rel="apple-touch-icon" href="journey/icons/apple-touch-icon.png">
   <link rel="preload" as="image" href="journey/img/poster.jpg" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cinzel-latin-600.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cinzel-latin-700.woff2" crossorigin>
-  <title>DRE Taiwan｜民主修煉之旅與民主制度觀測台</title>
+  <title>DRE Taiwan｜民主制度風控引擎・民主修煉之旅與制度觀測台</title>
   <link rel="stylesheet" href="assets/home.css">
   <script>
     function followLegacyLink() {
@@ -56,14 +56,18 @@
         <img class="crest" src="journey/icons/icon-192.png" alt="" width="38" height="38" decoding="async">
         <span class="wordmark-text"><strong>DRE</strong> <span>Taiwan</span></span>
       </a>
-      <a class="nav-book" href="observatory/#about">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/>
-          <path d="M12 6v13.5"/>
-        </svg>
-        <span>傳承之書</span>
-        <span class="ext" aria-hidden="true">↗</span>
-      </a>
+      <nav class="mast-nav" aria-label="首頁導覽">
+        <a class="nav-link" href="#why">為什麼做這個</a>
+        <a class="nav-link" href="#start">選擇入口</a>
+        <a class="nav-book" href="observatory/#about">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/>
+            <path d="M12 6v13.5"/>
+          </svg>
+          <span>傳承之書</span>
+          <span class="ext" aria-hidden="true">↗</span>
+        </a>
+      </nav>
     </header>
 
     <main id="main">
@@ -71,8 +75,16 @@
         <div class="intro-copy">
           <p class="tagline" lang="en">Pass Democracy Forward.</p>
           <h1 id="hero-title">讓民主精神<br>世代相傳<span aria-hidden="true">。</span></h1>
-          <p class="pillars">探索<span aria-hidden="true">・</span>理解<span aria-hidden="true">・</span>維護<span aria-hidden="true">・</span>傳承</p>
-          <p class="lead">在 3D 島嶼試煉中練習核對證據與獨立思考，也能隨時進入觀測台查閱公開法源與決議門檻。</p>
+          <blockquote class="manifesto-quote">
+            「不應該只有國家領導人知道國家運作是否正常，人民也應該有能力知道。」
+          </blockquote>
+          <p class="lead">
+            <strong>DRE（民主制度風控引擎）</strong>是一個源於台灣的開放公民科技專案。民主制度的風險往往藏在艱澀的法條、決議門檻與跨機關連鎖程序裡；我們不替你決定該相信哪個政黨，而是用公開證據與遊戲探索，讓每個人都能看懂制度怎麼運作、並靠自己查證判斷。
+          </p>
+          <div class="hero-cues">
+            <a class="cue-primary" href="#why">先了解我們的初衷 <span aria-hidden="true">↓</span></a>
+            <a class="cue-secondary" href="#start">直接前往探索與觀測 <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
 
         <figure class="diorama" aria-hidden="true">
@@ -95,46 +107,82 @@
         </figure>
       </section>
 
-      <div class="portals">
-        <section class="portal game" aria-labelledby="portal-game-title">
-          <div class="portal-head">
-            <div>
-              <div class="portal-name" lang="en">Civic Journey</div>
-              <h2 id="portal-game-title">民主修煉之旅</h2>
-            </div>
-            <div class="portal-art" aria-hidden="true">
-              <img src="journey/img/beasts/elephant.png" alt="" width="168" height="168" decoding="async">
-            </div>
-          </div>
-          <p class="portal-desc">與阿流、阿汐探索 3D 島嶼，在獸靈的試煉中核對原始紀錄、辨識未知與發現線索。</p>
-          <div class="voyage-meta">
-            <span class="voyage-chips" id="journey-chips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <span id="journey-status">2 章・6 站島嶼試煉｜無須登入</span>
-          </div>
-          <a class="action" href="journey/"><span id="play">開始探索</span><b aria-hidden="true">→</b></a>
-        </section>
+      <section class="why-section" id="why" aria-labelledby="why-title">
+        <div class="section-head">
+          <p class="section-kicker" lang="en">Why We Built This</p>
+          <h2 id="why-title">為什麼要做 DRE？這個網站想解決什麼？</h2>
+          <p class="section-lead">民主不是一次選完就永遠穩固的制度，而是需要世代共同維護的進行式。我們把這件事拆成三個最關鍵的起點：</p>
+        </div>
 
-        <section class="portal observatory" aria-labelledby="portal-obs-title">
-          <div class="portal-head">
-            <div>
-              <div class="portal-name" lang="en">Democracy Observatory</div>
-              <h2 id="portal-obs-title">民主制度觀測台</h2>
+        <ol class="why-grid">
+          <li class="why-card">
+            <span class="why-num" lang="en">01</span>
+            <h3>在制度失能之前，先看懂連鎖風險</h3>
+            <p>法條門檻、人事缺額、司法救濟與預算資源環環相扣。當單一環節卡住時，不一定等於違法或停擺，但多個環節同時受限可能引發連鎖影響。我們用公開證據與條件式情境，讓大家提早看懂風險出在哪裡。</p>
+          </li>
+          <li class="why-card">
+            <span class="why-num" lang="en">02</span>
+            <h3>教人怎麼思考，不教人該相信誰</h3>
+            <p>不論你支持哪個政黨，這裡對各方採用同一套證據標準，不對人物或政黨打分數，沒有足夠證據就誠實標示「未知」。就算有一天你用這裡學到的方法，拿出證據反駁我們自己的觀點，我們也視為這裡的成功。</p>
+          </li>
+          <li class="why-card">
+            <span class="why-num" lang="en">03</span>
+            <h3>為什麼同時做遊戲與觀測台？</h3>
+            <p>生硬的法規與議事紀錄讓人望之卻步，因此我們先用 <strong>3D 島嶼修煉遊戲</strong> 陪你從故事輕鬆學會查證與制度模擬，再把同樣的 <strong>公開觀測台與原始資料</strong> 完整保留給你——隨時能直接查閱、不靠誰的片面說法。</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="start-section" id="start" aria-labelledby="start-title">
+        <div class="section-head">
+          <p class="section-kicker" lang="en">Choose Your Path</p>
+          <h2 id="start-title">兩種方式，走進同一份公開證據</h2>
+          <p class="section-lead">想從故事與互動試煉輕鬆上手，可以從「民主修煉之旅」踏上島嶼；想直接查閱台灣法源、壓力測試與原始紀錄，「民主制度觀測台」免登入、免通關隨時開放。</p>
+        </div>
+
+        <div class="portals">
+          <section class="portal game" aria-labelledby="portal-game-title">
+            <div class="portal-head">
+              <div>
+                <div class="portal-name" lang="en">Civic Journey</div>
+                <h3 id="portal-game-title">民主修煉之旅</h3>
+              </div>
+              <div class="portal-art" aria-hidden="true">
+                <img src="journey/img/beasts/elephant.png" alt="" width="168" height="168" decoding="async">
+              </div>
             </div>
-            <div class="portal-art" aria-hidden="true">
-              <img src="journey/img/beasts/turtle.png" alt="" width="168" height="168" decoding="async">
+            <p class="portal-role">適合第一次來 · 從故事體驗中學會查證與制度思維</p>
+            <p class="portal-desc">與阿流、阿汐在 3D 島嶼尋找線索，透過虛構案件與制度連鎖沙盒，親手練習判讀門檻、比對版本更正與辨識未知。</p>
+            <div class="voyage-meta">
+              <span class="voyage-chips" id="journey-chips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span id="journey-status">2 章・6 站島嶼試煉＋制度連鎖沙盒｜免登入</span>
             </div>
-          </div>
-          <p class="portal-desc">無須通關即可自由查閱台灣制度的原始資料、規則與限制，並親自驗算決議門檻。</p>
-          <div class="voyage-meta">
-            <svg class="meta-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"/>
-              <path d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z"/>
-            </svg>
-            <span>公開原始來源・未知即標示未知</span>
-          </div>
-          <a class="action" href="observatory/">開始觀測<b aria-hidden="true">→</b></a>
-        </section>
-      </div>
+            <a class="action" href="journey/"><span id="play">開始探索</span><b aria-hidden="true">→</b></a>
+          </section>
+
+          <section class="portal observatory" aria-labelledby="portal-obs-title">
+            <div class="portal-head">
+              <div>
+                <div class="portal-name" lang="en">Democracy Observatory</div>
+                <h3 id="portal-obs-title">民主制度觀測台</h3>
+              </div>
+              <div class="portal-art" aria-hidden="true">
+                <img src="journey/img/beasts/turtle.png" alt="" width="168" height="168" decoding="async">
+              </div>
+            </div>
+            <p class="portal-role">適合直接查證 · 開放原始來源與系統性壓力測試</p>
+            <p class="portal-desc">無須通關即可自由查閱台灣制度的官方法源、研究限制與反證入口，並親自操作決議門檻模擬器與制度依賴壓力測試。</p>
+            <div class="voyage-meta">
+              <svg class="meta-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z"/>
+              </svg>
+              <span>公開原始來源 · 未知即標示未知 · 規則對稱可檢驗</span>
+            </div>
+            <a class="action" href="observatory/">開始觀測<b aria-hidden="true">→</b></a>
+          </section>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -152,7 +200,7 @@
       if (status) {
         status.textContent = done
           ? `本機修煉進度・已完成 ${done} / 6 站`
-          : '2 章・6 站島嶼試煉｜無須登入';
+          : '2 章・6 站島嶼試煉＋制度連鎖沙盒｜免登入';
       }
       document.querySelectorAll('#journey-chips i').forEach((dot, idx) => {
         dot.classList.toggle('done', idx < done);
