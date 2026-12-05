@@ -170,3 +170,12 @@
 - **Civic Journey 制度連鎖沙盒**（[docs/journey/systemic-sandbox.js](docs/journey/systemic-sandbox.js)、[docs/journey/lesson.html](docs/journey/lesson.html)、[docs/journey/lesson.css](docs/journey/lesson.css)、[docs/journey/index.html](docs/journey/index.html)）：於 `lesson.html#sandbox`（並自 3D 遊戲設定選單直連）提供虛構港灣合議會互動沙盒與 3 題實作驗收（辨識依賴與正常反例、比較備援與反向濫用風險、區分情境假設與未知證據），本機獨立保存進度（`dre.civic-journey.systemic.v1`）並頒發「系統思考者」成就；完全不依賴觀測台服務，不更動既有兩章六站存檔與 `ocean-flow` 原 repo。
 - **驗證**：本機通過 16 項門檻測試、系統性風險引擎與對稱性測試、2 項證據契約測試及 320×700／390×844／1440×900 Chromium 測試（含觀測台壓力測試與離線沙盒全流程），並更新 `evidence/clean-rebuild/stress-lab-*.jpg` 與 `sandbox-390.jpg`。實機手機體驗與真實中選會最新任期／函釋資料接入仍待後續驗證。無新增費用。
 
+## 2026-12-05 — 首頁產品使命與雙入口引導重構
+
+- 依所有者體驗回饋重構統一首頁（[docs/index.html](docs/index.html)、[docs/assets/home.css](docs/assets/home.css)），避免初次造訪者直接面對「遊戲」與「觀測台」兩張入口卻不清楚為何要使用本專案：
+  - **首屏定調**：保留深海黑潮、Cinzel 古典英文字體與 3D 羅盤島嶼／阿流阿汐主視覺，加入核心宣言「不應該只有國家領導人知道國家運作是否正常，人民也應該有能力知道。」、白話 DRE 專案定位說明與兩組平滑導覽錨點（`先了解我們的初衷 ↓`／`直接前往探索與觀測 ↓`）。
+  - **使命解說區（`#why` — Why We Built This）**：以三張卡片說明核心初衷——（01）在制度失能之前先看懂連鎖風險、（02）教人怎麼思考、不教人該相信誰（含同標準與容許反駁我們自己）、（03）為什麼同時做遊戲與觀測台。
+  - **雙入口銜接（`#start` — Choose Your Path）**：明確說明「適合第一次來」與「適合直接查證」的差異與自由存取原則，完整保留既有的兩大主入口（`開始探索`/`繼續探索` → `journey/`、`開始觀測` → `observatory/`）、舊錨點導轉、六站進度光點與低動態支援。
+- **驗證**：本機通過 16 項門檻測試、系統性風險與對稱性測試、2 項證據契約測試，以及 5/5 項雙入口與響應式 Chromium 測試（320×700、390×844、1440×900 零水平溢出、鍵盤與舊進度回復）；目視檢查桌機與手機全頁截圖後修正宣言孤字斷行、320px 導覽膠囊換行與手機圖示對齊，並更新 `evidence/clean-rebuild/home-{320,390,1440}.jpg`。實機 iOS Safari／Android Chrome 閱讀節奏仍待公開部署後確認。無新增費用，未修改 `ocean-flow` 原 repo。
+
+

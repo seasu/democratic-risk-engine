@@ -21,6 +21,7 @@
   --sea-deep: #061321;
   --sea-mid: #0b2239;
   --sea-horizon: #13395a;
+  --panel-story: linear-gradient(160deg, rgba(13, 37, 59, 0.78), rgba(7, 19, 34, 0.9));
   --panel-game: linear-gradient(155deg, rgba(16, 49, 74, 0.86), rgba(8, 22, 38, 0.95));
   --panel-obs: linear-gradient(155deg, rgba(12, 37, 60, 0.84), rgba(7, 19, 34, 0.95));
   --ink: #f1f6fb;
@@ -43,6 +44,11 @@
 
 *, *::before, *::after {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
 }
 
 html, body {
@@ -90,7 +96,7 @@ a:focus-visible {
   top: 0.75rem;
 }
 
-/* Oceanic currents & subtle spirit motes kept clear of typography */
+/* Oceanic currents & subtle spirit motes */
 .ocean-backdrop {
   position: fixed;
   inset: 0;
@@ -192,6 +198,7 @@ a:focus-visible {
   text-decoration: none;
   padding: 6px 2px;
   min-height: 44px;
+  flex: none;
 }
 
 .crest {
@@ -223,6 +230,26 @@ a:focus-visible {
   letter-spacing: 0.12em;
 }
 
+.mast-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-link {
+  display: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 6px 4px;
+  transition: color 0.18s ease;
+}
+
+.nav-link:hover {
+  color: #fff;
+}
+
 .nav-book {
   display: inline-flex;
   align-items: center;
@@ -237,6 +264,8 @@ a:focus-visible {
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.03em;
+  white-space: nowrap;
+  flex: none;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
@@ -264,17 +293,20 @@ main {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 0.95rem 0 1.4rem;
-  gap: 1.05rem;
+  padding: clamp(1.2rem, 3vw, 2.5rem) 0 clamp(2rem, 4vw, 3.2rem);
+  gap: clamp(2.1rem, 4.5vw, 3.5rem);
 }
 
-/* Hero Section */
+h1, h2, h3, p, figure, blockquote {
+  margin: 0;
+}
+
+/* Section 1: Hero */
 .intro {
   display: grid;
   grid-template-columns: 1fr;
   align-items: center;
-  gap: 0.85rem;
+  gap: clamp(1.25rem, 3vw, 2.4rem);
 }
 
 .intro-copy {
@@ -283,20 +315,16 @@ main {
 
 .tagline {
   margin: 0 0 0.5rem;
-  font: 600 clamp(0.96rem, 1.75vw, 1.24rem)/1.35 var(--display);
+  font: 600 clamp(0.94rem, 1.7vw, 1.2rem)/1.35 var(--display);
   color: var(--gold-soft);
   letter-spacing: 0.1em;
   text-shadow: 0 2px 14px rgba(255, 207, 90, 0.22);
 }
 
-h1, h2, p, figure {
-  margin: 0;
-}
-
 h1 {
   font-family: var(--serif);
   font-weight: 700;
-  font-size: clamp(2.05rem, 8.2vw, 4.15rem);
+  font-size: clamp(2.05rem, 8.2vw, 4.1rem);
   line-height: 1.15;
   letter-spacing: 0.02em;
   color: #f6faff;
@@ -308,26 +336,83 @@ h1 span {
   margin-left: -0.18em;
 }
 
-.pillars {
-  margin-top: 0.65rem;
-  font-size: clamp(0.9rem, 1.4vw, 1.04rem);
+.manifesto-quote {
+  margin-top: 1.1rem;
+  padding: 0.85rem 1.05rem;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 12px 12px 0;
+  background: rgba(255, 207, 90, 0.08);
+  font-family: var(--serif);
+  font-size: clamp(0.98rem, 1.38vw, 1.1rem);
   font-weight: 700;
-  letter-spacing: 0.2em;
-  color: var(--cyan);
+  line-height: 1.6;
+  color: #fff4d4;
+  max-width: 36em;
+  text-wrap: balance;
 }
 
 .lead {
-  margin-top: 0.6rem;
-  max-width: 33em;
-  font-size: clamp(0.9rem, 1.2vw, 1.02rem);
-  line-height: 1.72;
+  margin-top: 0.9rem;
+  max-width: 38em;
+  font-size: clamp(0.93rem, 1.25vw, 1.02rem);
+  line-height: 1.82;
   color: var(--ink-soft);
+}
+
+.lead strong {
+  color: #fff;
+  font-weight: 750;
+}
+
+.hero-cues {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 1.2rem;
+}
+
+.cue-primary,
+.cue-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.cue-primary {
+  background: rgba(111, 227, 255, 0.16);
+  border: 1px solid rgba(111, 227, 255, 0.45);
+  color: var(--cyan-soft);
+}
+
+.cue-primary:hover {
+  background: rgba(111, 227, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.cue-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hairline);
+  color: var(--ink-soft);
+}
+
+.cue-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  transform: translateY(-1px);
 }
 
 /* Game World Diorama: Circular Compass Lens + 3D Island + Liu & Xi */
 .diorama {
   position: relative;
-  width: min(74vw, 248px);
+  width: min(74vw, 256px);
   aspect-ratio: 1.12 / 1;
   margin: 0.15rem auto 0;
   display: grid;
@@ -417,7 +502,98 @@ h1 span {
   50% { transform: translateY(-6px); }
 }
 
-/* Two Main Portals */
+/* Shared Section Headers */
+.section-head {
+  margin-bottom: clamp(1.1rem, 2.2vw, 1.65rem);
+}
+
+.section-kicker {
+  margin: 0 0 0.35rem;
+  font: 600 0.84rem/1.35 var(--display);
+  letter-spacing: 0.13em;
+  color: var(--cyan);
+}
+
+.section-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.48rem, 3.3vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: #f6faff;
+}
+
+.section-lead {
+  margin-top: 0.55rem;
+  max-width: 54em;
+  font-size: clamp(0.92rem, 1.2vw, 1rem);
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+/* Section 2: Why We Built DRE */
+.why-section {
+  padding-top: clamp(1.4rem, 3vw, 2.2rem);
+  border-top: 1px solid var(--hairline);
+}
+
+.why-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.why-card {
+  position: relative;
+  background: var(--panel-story);
+  border: 1px solid var(--hairline);
+  border-radius: 20px;
+  padding: 1.35rem 1.4rem 1.45rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 16px 40px rgba(2, 10, 20, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+
+.why-num {
+  display: inline-block;
+  font-family: var(--display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin-bottom: 0.45rem;
+}
+
+.why-card h3 {
+  font-size: clamp(1.1rem, 2.2vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.4;
+  color: #fff;
+  margin-bottom: 0.55rem;
+}
+
+.why-card p {
+  font-size: 0.93rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.why-card strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Section 3: Choose Your Path + Two Main Portals */
+.start-section {
+  padding-top: clamp(1.4rem, 3vw, 2.2rem);
+  border-top: 1px solid var(--hairline);
+}
+
 .portals {
   display: grid;
   grid-template-columns: 1fr;
@@ -429,7 +605,7 @@ h1 span {
   isolation: isolate;
   overflow: hidden;
   border-radius: 22px;
-  padding: 1.2rem 1.25rem 1.25rem;
+  padding: 1.25rem 1.3rem 1.35rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -498,12 +674,27 @@ h1 span {
   color: var(--cyan);
 }
 
-.portal h2 {
+.portal h3 {
   font-size: clamp(1.42rem, 4.4vw, 1.95rem);
   font-weight: 850;
   line-height: 1.25;
   letter-spacing: 0.03em;
   color: #fff;
+}
+
+.portal-role {
+  margin-top: 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.portal.game .portal-role {
+  color: var(--gold-soft);
+}
+
+.portal.observatory .portal-role {
+  color: var(--cyan);
 }
 
 .portal-art {
@@ -548,19 +739,19 @@ h1 span {
   margin: 0.55rem 0 0.95rem;
   max-width: 28em;
   font-size: 0.94rem;
-  line-height: 1.68;
+  line-height: 1.72;
   color: var(--ink-soft);
 }
 
 /* Voyage / Observatory metadata strip */
 .voyage-meta {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
+  display: flex;
+  align-items: flex-start;
   gap: 8px;
-  margin-bottom: 1.05rem;
+  margin-bottom: 1.1rem;
   font-size: 0.84rem;
   font-weight: 600;
+  line-height: 1.5;
   color: var(--ink-dim);
   letter-spacing: 0.02em;
 }
@@ -569,6 +760,8 @@ h1 span {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  flex: none;
+  margin-top: 0.36em;
 }
 
 .voyage-chips i {
@@ -590,9 +783,10 @@ h1 span {
   height: 16px;
   color: var(--cyan);
   flex: none;
+  margin-top: 0.16em;
 }
 
-/* Action CTA buttons (matching Civic Journey tactile pills) */
+/* Action CTA buttons */
 .action {
   display: inline-flex;
   align-items: center;
@@ -651,7 +845,7 @@ h1 span {
   justify-content: space-between;
   gap: 6px 18px;
   border-top: 1px solid var(--hairline);
-  padding: 0.95rem 0 1.2rem;
+  padding: 1.05rem 0 1.4rem;
   font-size: 0.84rem;
   color: var(--ink-dim);
 }
@@ -679,15 +873,31 @@ h1 span {
     width: calc(100% - 24px);
   }
   .masthead {
-    min-height: 60px;
+    min-height: 58px;
+    gap: 8px;
+  }
+  .wordmark {
+    gap: 8px;
+  }
+  .crest {
+    width: 30px;
+    height: 30px;
+  }
+  .wordmark strong {
+    font-size: 1.2rem;
+  }
+  .wordmark-text span {
+    font-size: 0.78rem;
   }
   .nav-book {
-    padding: 6px 11px;
-    font-size: 0.84rem;
+    padding: 6px 10px;
+    gap: 5px;
+    font-size: 0.8rem;
   }
   .diorama {
     width: min(72vw, 212px);
   }
+  .why-card,
   .portal {
     padding: 1.05rem;
     border-radius: 18px;
@@ -696,8 +906,14 @@ h1 span {
     width: 68px;
     height: 68px;
   }
-  .action {
+  .action,
+  .cue-primary,
+  .cue-secondary {
     width: 100%;
+    justify-content: center;
+  }
+  .action {
+    justify-content: space-between;
   }
 }
 
@@ -708,22 +924,31 @@ h1 span {
   }
 
   .masthead {
-    min-height: 70px;
+    min-height: 74px;
   }
 
-  main {
-    padding: clamp(1rem, 2.2vh, 1.85rem) 0 clamp(1.1rem, 2.5vh, 1.9rem);
-    gap: clamp(1.35rem, 2.8vh, 2.1rem);
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
   }
 
   .intro {
-    grid-template-columns: minmax(0, 1.2fr) minmax(290px, 0.8fr);
-    gap: clamp(1.8rem, 4vw, 3.4rem);
+    grid-template-columns: minmax(0, 1.24fr) minmax(290px, 0.76fr);
+    gap: clamp(1.8rem, 4vw, 3.6rem);
   }
 
   .diorama {
-    width: min(100%, 368px);
+    width: min(100%, 380px);
     margin: 0 0 0 auto;
+  }
+
+  .why-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+
+  .why-card {
+    padding: 1.55rem 1.5rem 1.65rem;
   }
 
   .portals {
@@ -732,8 +957,8 @@ h1 span {
   }
 
   .portal {
-    min-height: 254px;
-    padding: 1.75rem 1.9rem 1.8rem;
+    min-height: 274px;
+    padding: 1.75rem 1.9rem 1.85rem;
   }
 
   .portal-art {
@@ -742,11 +967,11 @@ h1 span {
   }
 }
 
-/* Wide desktop: generous side-by-side guardian beast composition with tight text rhythm */
+/* Wide desktop */
 @media (min-width: 66rem) {
   .portal {
-    min-height: 262px;
-    padding: 1.85rem 11.5rem 1.9rem 2rem;
+    min-height: 282px;
+    padding: 1.85rem 11.5rem 1.95rem 2rem;
   }
 
   .portal-head {
@@ -764,7 +989,7 @@ h1 span {
   }
 
   .portal-desc {
-    margin: 0.7rem 0 1.05rem;
+    margin: 0.65rem 0 1.05rem;
     max-width: 24em;
   }
 
@@ -774,6 +999,9 @@ h1 span {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .mote,
   .compass-ring,
   .char {
@@ -783,7 +1011,9 @@ h1 span {
   .portal-art img,
   .action,
   .action b,
-  .nav-book {
+  .nav-book,
+  .cue-primary,
+  .cue-secondary {
     transition: none !important;
   }
 }
