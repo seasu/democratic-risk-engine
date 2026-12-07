@@ -64,10 +64,22 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     assert.equal(await page.locator('#shortcut').isVisible(), false);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.waitForFunction(() => document.querySelector('#evidence-list details') !== null);
+    assert.equal(await page.locator('#cards .risk-card').count(), 5);
     await capture(page, 'observatory-' + width);
-    await page.getByRole('link', { name: '風控實驗室' }).click();
+    // Drill down into Risk 01 detail page (Layer 2) and return
+    await page.locator('#cards .risk-card').first().locator('.card-cta').click();
+    assert.equal(await page.locator('#risk-detail').isVisible(), true);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.locator('.dtab[data-dtab="evidence"]').click();
+    assert.ok(await page.locator('#detail-indicators .indicator-row').count() >= 3);
+    await page.locator('#detail-back').click();
+    assert.equal(await page.locator('#dashboard').isVisible(), true);
+    // Switch to Constitutional Cascade Simulator & verify collapsible arithmetic tool
+    await page.getByRole('link', { name: '憲政連鎖模擬' }).click();
+    await page.locator('#arith-drawer summary').click();
     await page.locator('#obs').fill('2');
     assert.equal(await page.locator('#result').textContent(), '未達假設算術門檻');
+    // Switch to Research & Evidence vault
     await page.getByRole('link', { name: '研究與證據' }).click();
     await page.locator('#evidence-list summary').first().click();
     await page.getByRole('link', { name: '查閱官方原文' }).first().waitFor();
@@ -108,27 +120,26 @@ test('systemic risk stress-test simulator and journey sandbox work independently
     await page.goto(url + 'observatory/#stress-lab');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `observatory overflow at ${width}`);
     assert.equal(await page.locator('#sr-output').getAttribute('data-status'), 'operational');
-    assert.equal(await page.locator('#sr-chain li').count(), 4);
+    assert.equal(await page.locator('#organ-topology .organ-node').count(), 4);
 
-    // Dual-organ cascade scenario
-    await page.locator('[data-scenario="dual-organ-cascade"]').click();
-    assert.equal(await page.locator('#sr-output').getAttribute('data-status'), 'cascading_risk');
+    // Multi-organ systemic crisis scenario (Court x CEC x NCC x Budget)
+    await page.locator('[data-scenario="tri-organ-cascade"]').click();
+    assert.equal(await page.locator('#sr-output').getAttribute('data-status'), 'systemic_crisis');
     const beforeSwap = await page.locator('#sr-result').textContent();
     await page.locator('#swap-actors').click();
     assert.equal(await page.locator('#sr-result').textContent(), beforeSwap);
     assert.match(await page.locator('#symmetry-note').textContent(), /完全對稱/);
-
-    // Executive bypass reverse risk scenario
-    await page.locator('[data-scenario="executive-bypass-risk"]').click();
-    assert.equal(await page.locator('#sr-output').getAttribute('data-status'), 'oversight_risk');
     if (width === 1440 || width === 390) {
-      await page.locator('#stress-lab').scrollIntoViewIfNeeded();
       await capture(page, 'stress-lab-' + width);
     }
 
-    // Unknown denominator returns honest unknown (under non-bypass scenario)
-    await page.locator('[data-scenario="overdue-no-vote"]').click();
-    await page.locator('#sr-denom').selectOption('unknown');
+    // Executive bypass reverse oversight risk scenario
+    await page.locator('[data-scenario="executive-bypass"]').click();
+    assert.equal(await page.locator('#sr-output').getAttribute('data-status'), 'oversight_risk');
+
+    // Unknown Court seats returns honest unknown under baseline scenario
+    await page.locator('[data-scenario="baseline-healthy"]').click();
+    await page.locator('#unk-court').check();
     assert.equal(await page.locator('#sr-output').getAttribute('data-status'), 'unknown');
 
     // Backup mechanism trade-off table has 5 paths
