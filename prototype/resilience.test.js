@@ -1,7 +1,14 @@
 const assert = require('node:assert/strict');
-const { evaluateResilience, SCENARIOS, BACKUP_META } = require('./resilience.js');
+const {
+  evaluateResilience,
+  evaluateConstitutionalCascade,
+  SCENARIOS,
+  CASCADE_SCENARIOS,
+  BACKUP_META,
+} = require('./resilience.js');
 
 const byId = id => SCENARIOS.find(s => s.id === id);
+const cascadeById = id => CASCADE_SCENARIOS.find(s => s.id === id);
 
 // 1. All 7 built-in synthetic scenarios from RESEARCH.md produce expected deterministic states
 assert.equal(evaluateResilience(byId('normal-rotation').params).status, 'operational');
@@ -89,4 +96,35 @@ for (const scenario of SCENARIOS) {
   assert.ok(res.limitations.length >= 2);
 }
 
-console.log(`Resilience engine tests passed (${SCENARIOS.length} scenarios + symmetry + unknown + floor + invalid cases)`);
+// 11. Multi-organ Constitutional Cascade scenarios (Court x CEC x NCC x Budget x Backups)
+assert.equal(evaluateConstitutionalCascade(cascadeById('baseline-healthy').params).status, 'operational');
+assert.equal(evaluateConstitutionalCascade(cascadeById('single-cec-stalled').params).status, 'constrained');
+assert.equal(evaluateConstitutionalCascade(cascadeById('cec-court-lock').params).status, 'cascading_risk');
+assert.equal(evaluateConstitutionalCascade(cascadeById('tri-organ-cascade').params).status, 'systemic_crisis');
+assert.equal(evaluateConstitutionalCascade(cascadeById('budget-cut-counterexample').params).status, 'operational');
+assert.equal(evaluateConstitutionalCascade(cascadeById('backup-recovery').params).status, 'operational');
+assert.equal(evaluateConstitutionalCascade(cascadeById('executive-bypass').params).status, 'oversight_risk');
+
+// 12. Multi-organ cascade party-swap symmetry invariant
+for (const sc of CASCADE_SCENARIOS) {
+  const a = evaluateConstitutionalCascade({ ...sc.params, actorLabels: { executive: '政黨甲', legislature: '政黨乙' } });
+  const b = evaluateConstitutionalCascade({ ...sc.params, actorLabels: { executive: '政黨乙', legislature: '政黨甲' } });
+  assert.deepEqual(a, b, `Cascade party-swap symmetry violated in ${sc.id}`);
+}
+
+// 13. Multi-organ cascade detects severed judicial remedy & unknown organs honestly
+const locked = evaluateConstitutionalCascade(cascadeById('cec-court-lock').params);
+assert.ok(locked.cascades.some(c => c.id === 'remedy-severed'));
+
+const unknownCourt = evaluateConstitutionalCascade({
+  ...cascadeById('baseline-healthy').params,
+  courtSeats: 'unknown',
+});
+assert.equal(unknownCourt.status, 'unknown');
+assert.equal(unknownCourt.organs.court.state, 'unknown');
+
+assert.equal(evaluateConstitutionalCascade({ courtSeats: 20 }).status, 'invalid');
+assert.equal(evaluateConstitutionalCascade({ budgetInfo: 'bad' }).status, 'invalid');
+
+console.log(`Resilience engine tests passed (${SCENARIOS.length} single-organ + ${CASCADE_SCENARIOS.length} multi-organ cascade + symmetry + unknown + invalid cases)`);
+

@@ -179,5 +179,14 @@
 - **驗證**：本機通過 16 項門檻測試、系統性風險與對稱性測試、2 項證據契約測試，以及 5/5 項雙入口與響應式 Chromium 測試（320×700、390×844、1440×900 零水平溢出、鍵盤與舊進度回復）；目視檢查桌機與手機全頁截圖後修正宣言孤字斷行、320px 導覽膠囊換行與手機圖示對齊，並更新 `evidence/clean-rebuild/home-{320,390,1440}.jpg`。實機 iOS Safari／Android Chrome 閱讀節奏仍待公開部署後確認。無新增費用，未修改 `ocean-flow` 原 repo。
 - **首頁 4 頁動畫投影片改版**（[docs/index.html](docs/index.html)、[docs/assets/home.css](docs/assets/home.css)、[docs/assets/home-story.js](docs/assets/home-story.js)、[tests/product.test.cjs](tests/product.test.cjs)）：依所有者回饋大幅精簡首頁文字，將原長文解說改為 4 頁互動動畫投影片（01 初衷・3D 羅盤島嶼 → 02 連鎖風險・4 節點動畫流程與備援路徑 → 03 中立查證・動態平衡天平 → 04 兩種入口・象靈與海龜光流橋接），支援頂部進度條自動輪播、點選切換、鍵盤左右鍵、手機左右滑動、暫停輪播與 `prefers-reduced-motion` 自動停播；桌機 1440×900 一屏內完整呈現投影片與雙入口，零長文負擔。已補齊 320/390/1440 四頁切換自動化斷言與全四頁截圖目視檢核，更新 `evidence/clean-rebuild/home-{320,390,1440}.jpg`。
 
+## 2026-12-06 — 觀測台 Mobile-First 兩層式五大風險雷達與多機關憲政連鎖模擬器
+
+- 依所有者確認之產品架構重構民主制度觀測台（[docs/observatory/index.html](docs/observatory/index.html)、[docs/observatory/observatory.css](docs/observatory/observatory.css)、[docs/observatory/observatory.js](docs/observatory/observatory.js)），解決原單頁資訊龐雜、缺乏明確風險指標與模擬器抽象的問題：
+  - **第一層：五大核心風險雷達總覽**（言簡意賅、Mobile-First 頂部三模式導覽）：直接列出 **01 選務機關停擺風險（中選會）**、**02 憲法救濟失能風險（憲法法庭大法官）**、**03 立法程序失真風險（立法院）**、**04 跨機關連鎖僵局風險（大法官 × 中選會 × NCC）**、**05 關鍵預算與公共資訊風險（公共資訊可及性）**，每張卡只呈現狀態標籤、一句觀測重點與 3 個關鍵指標膠囊。
+  - **第二層：單一風險專屬詳情頁（`#risk-cec` 等可分享網址）**：點擊任一卡片切換為無干擾詳情頁（附 `← 返回全部 5 項風險`），以四個子頁籤分層說明「怎麼評估（含反例）」、「指標與證據」、「連鎖模擬（一鍵帶入情境）」與「限制與反駁」。
+  - **多機關憲政連鎖模擬器**（擴充 [docs/assets/resilience.js](docs/assets/resilience.js)、[prototype/resilience.js](prototype/resilience.js)、[prototype/resilience.test.js](prototype/resilience.test.js)）：新增 `evaluateConstitutionalCascade` 與 7 組真實取向合成情境，可同時調整**憲法法庭大法官**、**中選會委員**、**NCC 委員**在任人數、**公共資訊與預算狀態**及**合法備援機制**，即時顯示四機關狀態板、救濟網斷裂／共同原因失效／反向行政規避監督等連鎖警示，並保留政黨角色互換對稱檢驗、未知誠實標示、5 種備援利弊比較與摺疊式底層算術計算機。
+- **驗證**：本機通過 16 項門檻測試、7 組單機關＋7 組多機關連鎖與政黨對稱測試、2 項證據契約測試，以及 320×700／390×844／1440×900 Chromium 測試（含五大風險卡片、單一風險詳情頁切換與多機關憲政連鎖模擬全流程），並目視檢查桌機與手機截圖、更新 `evidence/clean-rebuild/{observatory,stress-lab}-*.jpg`。實機手機滑動與實際機關即時資料接入仍待後續驗證。無新增費用。
+
+
 
 

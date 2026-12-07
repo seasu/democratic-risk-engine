@@ -467,9 +467,402 @@
     };
   }
 
+  const CASCADE_SCENARIOS = [
+    {
+      id: 'baseline-healthy',
+      title: '正常運作（反例）',
+      tag: '反例 · 運作正常',
+      riskRef: 'risk-cascade',
+      summary: '大法官、中選會與 NCC 均達假設門檻，公共資訊渠道正常，沒有連鎖風險。',
+      params: {
+        courtSeats: 15,
+        courtQuorum: 10,
+        cecSeats: 10,
+        cecQuorum: 6,
+        nccSeats: 7,
+        nccQuorum: 4,
+        budgetInfo: 'normal',
+        backupMechanism: 'none',
+      },
+    },
+    {
+      id: 'single-cec-stalled',
+      title: '中選會單點缺額（可救濟）',
+      tag: '單機關承壓',
+      riskRef: 'risk-cec',
+      summary: '中選會委員跌破假設決議門檻，但憲法法庭與其他機關正常運作，仍有合法救濟與修法修復路徑。',
+      params: {
+        courtSeats: 15,
+        courtQuorum: 10,
+        cecSeats: 4,
+        cecQuorum: 6,
+        nccSeats: 6,
+        nccQuorum: 4,
+        budgetInfo: 'normal',
+        backupMechanism: 'none',
+      },
+    },
+    {
+      id: 'cec-court-lock',
+      title: '中選會 × 大法官雙重鎖死',
+      tag: '救濟網斷裂',
+      riskRef: 'risk-court',
+      summary: '選務委員缺額受限，同時憲法法庭大法官亦不足假設評議門檻——日常決議與最終憲法救濟同步卡住。',
+      params: {
+        courtSeats: 8,
+        courtQuorum: 10,
+        cecSeats: 4,
+        cecQuorum: 6,
+        nccSeats: 6,
+        nccQuorum: 4,
+        budgetInfo: 'normal',
+        backupMechanism: 'none',
+      },
+    },
+    {
+      id: 'tri-organ-cascade',
+      title: '大法官 × 中選會 × NCC × 預算連鎖',
+      tag: '系統性危機',
+      riskRef: 'risk-cascade',
+      summary: '共同的提名同意僵局使憲法法庭、中選會與 NCC 同步缺額，再疊加公共資訊缺乏替代渠道，形成系統性憲政韌性危機。',
+      params: {
+        courtSeats: 8,
+        courtQuorum: 10,
+        cecSeats: 4,
+        cecQuorum: 6,
+        nccSeats: 3,
+        nccQuorum: 4,
+        budgetInfo: 'constrained_no_alt',
+        backupMechanism: 'none',
+      },
+    },
+    {
+      id: 'budget-cut-counterexample',
+      title: '預算變動反例（服務未受損）',
+      tag: '反例 · 不推定危機',
+      riskRef: 'risk-budget',
+      summary: '公共宣導預算部分刪減或凍結，但機關以替代渠道維持必要資訊觸及且三大合議機關正常——預算刪減不等於民主受損。',
+      params: {
+        courtSeats: 15,
+        courtQuorum: 10,
+        cecSeats: 10,
+        cecQuorum: 6,
+        nccSeats: 7,
+        nccQuorum: 4,
+        budgetInfo: 'reduced_with_alt',
+        backupMechanism: 'none',
+      },
+    },
+    {
+      id: 'backup-recovery',
+      title: '啟動有限合法備援（韌性恢復）',
+      tag: '合法修復路徑',
+      riskRef: 'risk-cascade',
+      summary: '面對大法官、中選會與 NCC 任期銜接缺額，透過具法定落日的有限延任或預審備援名單暫維運作並保留國會監督。',
+      params: {
+        courtSeats: 8,
+        courtQuorum: 10,
+        cecSeats: 4,
+        cecQuorum: 6,
+        nccSeats: 3,
+        nccQuorum: 4,
+        budgetInfo: 'normal',
+        backupMechanism: 'limited_holdover',
+      },
+    },
+    {
+      id: 'executive-bypass',
+      title: '無期限行政代理（反向風險）',
+      tag: '監督失衡反例',
+      riskRef: 'risk-cascade',
+      summary: '若允許行政端單方無限期指派代理行使合議表決，表面上席次補足，實質上卻架空國會同意權監督。',
+      params: {
+        courtSeats: 8,
+        courtQuorum: 10,
+        cecSeats: 4,
+        cecQuorum: 6,
+        nccSeats: 3,
+        nccQuorum: 4,
+        budgetInfo: 'normal',
+        backupMechanism: 'unlimited_executive_interim',
+      },
+    },
+  ];
+
+  function evalOrgan(name, seats, quorum, statutoryMax, backup) {
+    if (seats === 'unknown' || quorum === 'unknown') {
+      return {
+        name,
+        state: 'unknown',
+        badge: '? 未知',
+        seats: null,
+        quorum: quorum === 'unknown' ? null : quorum,
+        statutoryMax,
+        detail: '在任人數或適用門檻為未知，不推定達標或停擺。',
+      };
+    }
+    if (
+      !Number.isSafeInteger(seats) ||
+      !Number.isSafeInteger(quorum) ||
+      seats < 0 ||
+      seats > statutoryMax ||
+      quorum < 1 ||
+      quorum > statutoryMax
+    ) {
+      return {
+        name,
+        state: 'invalid',
+        badge: '! 不合法',
+        seats,
+        quorum,
+        statutoryMax,
+        detail: '席次或門檻超出合理範圍。',
+      };
+    }
+    if (seats >= quorum) {
+      return {
+        name,
+        state: 'ok',
+        badge: '✓ 達假設門檻',
+        seats,
+        quorum,
+        statutoryMax,
+        detail: `假設在任 ${seats} / ${statutoryMax} 席（達假設門檻 ${quorum} 席）。`,
+      };
+    }
+    if (backup.oversightRisk) {
+      return {
+        name,
+        state: 'risk',
+        badge: '! 監督失衡',
+        seats,
+        quorum,
+        statutoryMax,
+        detail: `原僅 ${seats} 席低於 ${quorum} 席，雖由行政單方代理補位，卻衍生規避國會監督風險。`,
+      };
+    }
+    if (backup.restoresVoting) {
+      return {
+        name,
+        state: 'recovered',
+        badge: '✓ 備援維運',
+        seats,
+        quorum,
+        statutoryMax,
+        detail: `原僅 ${seats} 席低於 ${quorum} 席，暫由「${backup.name}」維持決議並受期限監督。`,
+      };
+    }
+    return {
+      name,
+      state: 'constrained',
+      badge: '✕ 決議受限',
+      seats,
+      quorum,
+      statutoryMax,
+      detail: `假設在任 ${seats} / ${statutoryMax} 席，低於假設門檻 ${quorum} 席，核心合議決議受限。`,
+    };
+  }
+
+  function evaluateConstitutionalCascade(input = {}) {
+    const {
+      courtSeats = 15,
+      courtQuorum = 10,
+      cecSeats = 10,
+      cecQuorum = 6,
+      nccSeats = 7,
+      nccQuorum = 4,
+      budgetInfo = 'normal',
+      backupMechanism = 'none',
+    } = input;
+
+    // Actor/party labels are intentionally ignored (party-swap symmetry invariant).
+    const backup = BACKUP_META[backupMechanism];
+    if (
+      !backup ||
+      !['normal', 'reduced_with_alt', 'constrained_no_alt', 'unknown'].includes(budgetInfo)
+    ) {
+      return {
+        status: 'invalid',
+        label: '輸入參數不合法',
+        badge: '! 參數不合法',
+        summary: '請確認各機關假設席次、預算狀態與備援機制選項。',
+        organs: {},
+        cascades: [],
+        limitations: ['輸入未通過基本選項檢查。'],
+      };
+    }
+
+    const court = evalOrgan('憲法法庭（大法官）', courtSeats, courtQuorum, 15, backup);
+    const cec = evalOrgan('中選會（選務委員）', cecSeats, cecQuorum, 11, backup);
+    const ncc = evalOrgan('NCC（通訊傳播委員）', nccSeats, nccQuorum, 7, backup);
+
+    if ([court, cec, ncc].some(o => o.state === 'invalid')) {
+      return {
+        status: 'invalid',
+        label: '輸入參數不合法',
+        badge: '! 參數不合法',
+        summary: '請確認各機關在任席次與假設門檻皆在法定編制合理範圍內。',
+        organs: { court, cec, ncc },
+        cascades: [],
+        limitations: ['席次或門檻超出合理範圍。'],
+      };
+    }
+
+    const budgetMap = {
+      normal: {
+        name: '公共資訊與預算',
+        state: 'ok',
+        badge: '✓ 運作正常',
+        detail: '預算執行與必要公共資訊渠道運作平順。',
+      },
+      reduced_with_alt: {
+        name: '公共資訊與預算',
+        state: 'ok',
+        badge: '✓ 反例・替代維持',
+        detail: '預算雖有刪減或凍結，但機關透過既有替代渠道維持必要資訊觸及，不直接推定功能受損。',
+      },
+      constrained_no_alt: {
+        name: '公共資訊與預算',
+        state: 'constrained',
+        badge: '✕ 資訊觸及受限',
+        detail: '關鍵預算凍結／撥付受限且缺乏替代傳播渠道，必要公共告知與即時澄清能力承壓。',
+      },
+      unknown: {
+        name: '公共資訊與預算',
+        state: 'unknown',
+        badge: '? 影響待查',
+        detail: '預算版本與實際服務觸及證據尚未查齊，保留未知狀態。',
+      },
+    };
+    const budget = budgetMap[budgetInfo];
+
+    const organs = { court, cec, ncc, budget };
+    const constrainedOrgans = [court, cec, ncc].filter(o => o.state === 'constrained');
+    const unknownPillars = [court, cec, ncc, budget].filter(o => o.state === 'unknown');
+    const recoveredOrgans = [court, cec, ncc].filter(o => o.state === 'recovered');
+    const cascades = [];
+
+    if (backup.oversightRisk) {
+      cascades.push({
+        id: 'oversight-bypass',
+        severity: 'risk',
+        title: '反向風險：行政權規避國會監督',
+        detail: '無期限行政單方代理雖在表面上補足席次，但跳過立法同意程序，破壞權力分立與獨立機關正當性。',
+      });
+    }
+
+    if (court.state === 'constrained' && (cec.state === 'constrained' || ncc.state === 'constrained')) {
+      const affected = [cec, ncc].filter(o => o.state === 'constrained').map(o => o.name.split('（')[0]).join('、');
+      cascades.push({
+        id: 'remedy-severed',
+        severity: 'fail',
+        title: `最終救濟網斷裂：${affected} × 憲法法庭雙重鎖死`,
+        detail: `${affected}已無法正常決議，而作為憲政爭議最終仲裁者的憲法法庭同時低於假設門檻，使爭議失去合法司法救濟通道。`,
+      });
+    }
+
+    if (cec.state === 'constrained' && ncc.state === 'constrained') {
+      cascades.push({
+        id: 'election-media-common-cause',
+        severity: 'fail',
+        title: '共同原因失效：選務（中選會）× 通訊監管（NCC）同步卡關',
+        detail: '兩個獨立機關仰賴同一套提名與同意鏈，同步缺額時將使選舉程序公告與媒體／廣電監管雙雙承壓。',
+      });
+    }
+
+    if (budget.state === 'constrained' && (ncc.state === 'constrained' || cec.state === 'constrained')) {
+      cascades.push({
+        id: 'info-resilience-squeeze',
+        severity: 'warn',
+        title: '公共資訊韌性雙重夾擊：預算受限 × 獨立機關缺額',
+        detail: '必要公共資訊觸及渠道受限，又逢通訊監管或選務機關運作受限，將削弱緊急澄清與選務告知能力。',
+      });
+    }
+
+    if (recoveredOrgans.length > 0 && !backup.oversightRisk) {
+      cascades.push({
+        id: 'legal-backup-active',
+        severity: 'ok',
+        title: `合法備援切斷連鎖：${backup.name}`,
+        detail: `已針對 ${recoveredOrgans.map(o => o.name.split('（')[0]).join('、')} 暫時恢復基本合議能力；須搭配法定落日與強制審查期限防止長期化。`,
+      });
+    }
+
+    if (budgetInfo === 'reduced_with_alt' && constrainedOrgans.length === 0 && !backup.oversightRisk) {
+      cascades.push({
+        id: 'budget-counterexample',
+        severity: 'ok',
+        title: '重要反例：預算變動不等於制度失能',
+        detail: '刪減或凍結若可由效率改善與替代渠道維持服務，不應武斷判定為民主危機；仍須持續追蹤實際觸及證據。',
+      });
+    }
+
+    const totalConstrained = constrainedOrgans.length + (budget.state === 'constrained' ? 1 : 0);
+    let status, label, badge, summary;
+    if (backup.oversightRisk) {
+      status = 'oversight_risk';
+      label = '反向監督失衡風險';
+      badge = '! 監督失衡風險';
+      summary = '雖透過行政單方無期限代理維持表面運作，卻造成行政權規避國會監督的反向制度風險；合法備援必須附明確落日與監督機制。';
+    } else if (totalConstrained >= 3) {
+      status = 'systemic_crisis';
+      label = '系統性憲政韌性危機';
+      badge = '✕ 系統性連鎖危機';
+      summary = '三個以上憲政與獨立機關環節在同一套人事／資源依賴下同步受限，救濟與公共資訊韌性同時承壓，已超出單一機關可自行消化的範圍。';
+    } else if (totalConstrained === 2) {
+      status = 'cascading_risk';
+      label = court.state === 'constrained'
+        ? '雙重鎖死危機（憲法救濟網斷裂）'
+        : '跨機關雙重連鎖風險';
+      badge = '✕ 雙重連鎖風險';
+      summary = court.state === 'constrained'
+        ? '獨立機關與憲法法庭同步低於假設門檻，使日常運作與最終憲法救濟同時受阻；須及時透過合法提名審查或附落日備援修復。'
+        : '兩個關鍵制度環節同時受限並產生交互影響；若未及時透過合法提名、審查或具落日條款的備援修復，風險可能持續擴大。';
+    } else if (totalConstrained === 1) {
+      status = 'constrained';
+      const targetName = (constrainedOrgans[0] || budget).name;
+      label = `單點承壓：${targetName}（尚具外部救濟）`;
+      badge = '◆ 單點功能承壓';
+      summary = `${targetName}在此假設情境下受限，但其他憲政機關（特別是救濟與監督機制）仍正常運作，不等於全面失能。`;
+    } else if (unknownPillars.length > 0) {
+      status = 'unknown';
+      label = '部分關鍵機關資料未知';
+      badge = '? 狀態未知';
+      summary = `${unknownPillars.map(o => o.name).join('、')}之在任人數、適用門檻或實際影響尚未查明，誠實標示未知而不臆測正常或危機。`;
+    } else if (recoveredOrgans.length > 0) {
+      status = 'operational';
+      label = '合法備援維運中（已阻斷連鎖）';
+      badge = '✓ 備援維運中';
+      summary = '雖出現多機關任期銜接缺額，但因啟動附落日與監督條件的合法備援，成功避免憲政救濟網斷裂。';
+    } else {
+      status = 'operational';
+      label = '整體憲政運作正常（反例）';
+      badge = '✓ 整體運作正常';
+      summary = '憲法法庭、中選會、NCC 均達假設門檻，公共資訊渠道亦維持運作，無跨機關連鎖失能風險。';
+    }
+
+    return {
+      status,
+      label,
+      badge,
+      summary,
+      organs,
+      cascades,
+      backup,
+      constrainedCount: constrainedOrgans.length + (budget.state === 'constrained' ? 1 : 0),
+      limitations: [
+        '所有席次、門檻與預算條件均為「合成壓力測試假設」，並非對任何真實機關現況、法定分母解釋或政黨動機之正式判定。',
+        '規則完全對稱：互換執政／在野陣營視角不影響任何系統性風險結論。',
+        '缺額不等同停擺、合法否決不等同違法、預算刪減不等同服務受損；真實判斷須依最新官方法源與實證紀錄。',
+      ],
+    };
+  }
+
   const api = {
     evaluateResilience,
+    evaluateConstitutionalCascade,
     SCENARIOS,
+    CASCADE_SCENARIOS,
     BACKUP_META,
     QUORUM_RATIOS,
   };
@@ -480,3 +873,4 @@
     root.dreResilience = api;
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);
+

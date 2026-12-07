@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#071526">
-  <meta name="description" content="DRE Taiwan 民主制度觀測台：免登入自由查閱台灣制度原始資料、限制與反證，並於風控實驗室親自驗算決議門檻。">
+  <meta name="description" content="DRE Taiwan 民主制度觀測台：以五大核心風險指標與多機關憲政連鎖模擬，免登入檢視台灣制度依賴、證據來源與限制。">
   <link rel="icon" type="image/png" sizes="32x32" href="../journey/icons/favicon-32.png">
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/cinzel-latin-600.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/cinzel-latin-700.woff2" crossorigin>
@@ -32,84 +32,51 @@
     </svg>
   </div>
 
-  <a class="skip" href="#dashboard">跳至主要內容</a>
+  <a class="skip" href="#obs-main">跳至主要內容</a>
 
-  <header class="rail">
-    <div class="rail-top">
-      <div class="brand">
-        <img class="crest" src="../journey/icons/icon-192.png" alt="" width="40" height="40" decoding="async">
+  <!-- Mobile-first sticky top header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#dashboard" id="brand-home">
+        <img class="crest" src="../journey/icons/icon-192.png" alt="" width="36" height="36" decoding="async">
         <div>
-          <div class="eyebrow">TAIWAN · OBSERVATORY</div>
+          <div class="eyebrow" lang="en">Taiwan · Observatory</div>
           <h1>民主制度觀測台</h1>
         </div>
+      </a>
+
+      <div class="top-links">
+        <a class="pill-link journey" href="../journey/">返回遊戲</a>
+        <a class="pill-link" href="../">返回首頁</a>
       </div>
     </div>
 
-    <div class="nav-group">
-      <div>
-        <div class="navlabel">觀測工作台</div>
-        <nav aria-label="主要導覽">
-          <a href="#dashboard">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z"/></svg>
-            <span>制度總覽</span>
-          </a>
-          <a href="#lab">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M8.5 14h7"/></svg>
-            <span>風控實驗室</span>
-          </a>
-          <a href="#research">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M9 8h7M9 12h5"/></svg>
-            <span>研究與證據</span>
-          </a>
-          <a href="#personal">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/></svg>
-            <span>個人觀測</span>
-          </a>
-          <a href="#about">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg>
-            <span>傳承之書</span>
-          </a>
-          <a href="#status">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h3l2.5-6 3 12 2.5-6H19"/></svg>
-            <span>開發進度</span>
-          </a>
-        </nav>
-      </div>
-
-      <div class="portal-switches">
-        <a class="switch-link journey" href="../journey/">
-          <span>返回遊戲</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a class="switch-link home" href="../">
-          <span>返回首頁</span>
-          <span aria-hidden="true">↩</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="sidefoot">
-      <p>Born in Taiwan.<br>Built for Democracy.</p>
-      <a href="https://github.com/seasu/democratic-risk-engine">GitHub 專案 ↗</a>
-    </div>
+    <nav class="mode-nav" aria-label="主要導覽">
+      <a class="mode-tab is-active" href="#dashboard" data-view="radar" aria-current="page">
+        <span class="tab-dot" aria-hidden="true"></span>
+        <span>五大風險總覽</span>
+      </a>
+      <a class="mode-tab" href="#lab" data-view="lab">
+        <span class="tab-dot" aria-hidden="true"></span>
+        <span>憲政連鎖模擬</span>
+      </a>
+      <a class="mode-tab" href="#research" data-view="vault">
+        <span class="tab-dot" aria-hidden="true"></span>
+        <span>研究與證據</span>
+      </a>
+    </nav>
   </header>
 
-  <main>
-    <div class="topline">
-      <span class="crumb">觀測工作台 / 台灣</span>
-      <span class="version">研究原型 · 公開查閱</span>
-    </div>
-
-    <section id="dashboard">
-      <div class="obs-hero">
-        <div class="obs-hero-copy">
-          <p class="section-kicker" lang="en">Democracy Observatory</p>
-          <h2>制度觀測總覽</h2>
-          <p class="muted">從可追溯的公開證據理解制度運作；不需登入、不需通關，所有資料與工具始終開放。</p>
-          <div class="notice" role="note">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg>
-            <span>資料接入中：目前為研究原型，未接入即時資料。未知不表示正常或異常。</span>
-          </div>
+  <main id="obs-main">
+    <!-- ===========================================================
+         VIEW 1: LAYER 1 — 5 CORE RISKS RADAR (Mobile-First Default)
+         =========================================================== -->
+    <section class="view-pane is-active" id="dashboard" data-pane="radar" aria-labelledby="radar-title">
+      <div class="radar-head">
+        <div class="radar-head-copy">
+          <p class="section-kicker" lang="en">Risk Radar · 5 Core Domains</p>
+          <h2 id="radar-title">我們正在觀測哪 5 項民主風險？</h2>
+          <p class="muted">先看清風險項目與關鍵指標，再點進任一張卡片，檢視評估邏輯、原始證據與連鎖模擬。</p>
         </div>
         <figure class="obs-emblem" aria-hidden="true">
           <svg viewBox="0 0 180 180" fill="none">
@@ -117,166 +84,230 @@
             <circle cx="90" cy="90" r="68" stroke="rgba(255,207,90,.16)" stroke-width="1"/>
             <path d="M90 3 L94 12 L90 16 L86 12 Z" fill="#ffcf5a" opacity=".75"/>
           </svg>
-          <img src="../journey/img/beasts/turtle.png" alt="" width="128" height="128" decoding="async">
+          <img src="../journey/img/beasts/turtle.png" alt="" width="112" height="112" decoding="async">
         </figure>
       </div>
 
-      <div class="metrics">
-        <div class="metric">
-          <span>展示項目</span>
-          <strong>4</strong>
-          <small>目前原型追蹤主題</small>
-        </div>
-        <div class="metric">
-          <span>待查證項目</span>
-          <strong>4</strong>
-          <small>缺乏即時完整證據</small>
-        </div>
-        <div class="metric">
-          <span>即時資料來源</span>
-          <strong>0</strong>
-          <small>尚待驗證官方管線</small>
-        </div>
+      <div class="proto-banner" role="note">
+        <span class="proto-mark" aria-hidden="true">?</span>
+        <span>研究原型：尚未接入即時官方法定現況，缺證據一律誠實標示「未知」；不對政黨或人物評分。</span>
       </div>
 
-      <div class="filter-bar">
+      <div class="radar-toolbar">
         <div class="filter-field">
-          <label for="filter">搜尋制度</label>
-          <input id="filter" type="search" placeholder="例如：選舉、憲法、立法">
+          <label class="sr-only" for="filter">搜尋風險或指標</label>
+          <input id="filter" type="search" placeholder="搜尋風險或機關，例如：中選會、大法官、NCC、預算">
         </div>
+        <p id="count" class="count-note" role="status">顯示 5 / 5 項核心風險</p>
       </div>
 
-      <div class="grid" id="cards">
-        <article class="panel">
-          <h3>選舉持續性</h3>
-          <span class="tag">未知</span>
-          <p>待確認適用法源、分母及機關現況。</p>
-          <a href="#research">查看研究依據 →</a>
-        </article>
-        <article class="panel">
-          <h3>憲法救濟</h3>
-          <span class="tag">未知</span>
-          <p>待確認法定門檻及實際資料。</p>
-        </article>
-        <article class="panel">
-          <h3>立法程序</h3>
-          <span class="tag">未知</span>
-          <p>待驗證議案資料、版本及時間戳。</p>
-          <a href="#research">查看資料研究 →</a>
-        </article>
-        <article class="panel">
-          <h3>權力制衡</h3>
-          <span class="tag">未知</span>
-          <p>待建立制度依賴及替代機制模型。</p>
-        </article>
-      </div>
-      <p id="count" role="status"></p>
+      <!-- 5 Concise Risk Radar Cards (rendered & enhanced by observatory.js) -->
+      <div class="risk-grid" id="cards"></div>
     </section>
 
-    <section id="lab">
-      <p class="section-kicker" lang="en">Threshold Verification Lab</p>
-      <h2>DRE Lab · 決議門檻模擬器</h2>
-      <p>以下為合成情境，並非任何真實機關的法律門檻或現況。自行指定適用分母、比例及觀察人數。</p>
-      <div class="grid">
-        <div class="panel">
-          <label for="den">假設適用分母</label>
-          <input id="den" type="number" min="1" max="1000" step="1" value="9">
-          <label for="obs">符合條件人數</label>
-          <input id="obs" type="number" min="0" max="1000" step="1" value="5">
-          <label for="ratio">假設門檻</label>
-          <select id="ratio">
-            <option value="majority">嚴格過半</option>
-            <option value="half">至少二分之一</option>
-            <option value="two-thirds">至少三分之二</option>
-            <option value="all">全數</option>
-          </select>
+    <!-- ===========================================================
+         VIEW 1B: LAYER 2 — SINGLE RISK DETAIL PAGE (Mobile-First)
+         =========================================================== -->
+    <section class="view-pane" id="risk-detail" data-pane="detail" aria-labelledby="detail-title" hidden>
+      <div class="detail-nav">
+        <button type="button" class="back-btn" id="detail-back">
+          <span aria-hidden="true">←</span> 返回全部 5 項風險
+        </button>
+        <span class="detail-code" id="detail-code" lang="en">RISK 01 / 05</span>
+      </div>
+
+      <header class="detail-hero">
+        <div class="detail-meta-row">
+          <span class="detail-domain" id="detail-domain"></span>
+          <span class="status-badge" id="detail-status"></span>
         </div>
-        <div class="panel lab-readout" id="lab-readout" data-status="unknown">
-          <div class="readout-head">
-            <h3>運算結果</h3>
-            <span class="status-pill" id="result-badge" aria-hidden="true">? 計算中</span>
-          </div>
-          <output id="result" aria-live="polite">等待運算</output>
-          <div class="meter" aria-hidden="true"><i id="lab-bar"></i></div>
-          <p id="detail"></p>
-          <p class="muted">僅驗證算術條件，不判定法律效力。缺少資料時不推定不合格。</p>
-          <a href="https://github.com/seasu/democratic-risk-engine/blob/main/docs/assets/threshold.js">查看運算原始碼 ↗</a>
+        <h2 id="detail-title"></h2>
+        <p class="detail-question" id="detail-question"></p>
+      </header>
+
+      <div class="detail-tabs" role="tablist" aria-label="風險評估分頁">
+        <button type="button" class="dtab is-active" role="tab" aria-selected="true" data-dtab="logic">怎麼評估</button>
+        <button type="button" class="dtab" role="tab" aria-selected="false" data-dtab="evidence">指標與證據</button>
+        <button type="button" class="dtab" role="tab" aria-selected="false" data-dtab="sim">連鎖模擬</button>
+        <button type="button" class="dtab" role="tab" aria-selected="false" data-dtab="limits">限制與反駁</button>
+      </div>
+
+      <!-- Sub-panel 1: How is this risk evaluated? -->
+      <div class="dpanel is-active" data-dpanel="logic">
+        <h3 class="subhead">評估依賴鏈：我們如何判斷這項風險？</h3>
+        <ol class="eval-steps" id="detail-steps"></ol>
+        <div class="counter-box">
+          <h4>哪些情況「不算」這項風險？（反例）</h4>
+          <ul id="detail-counter"></ul>
         </div>
       </div>
 
+      <!-- Sub-panel 2: Key Indicators & Official Evidence -->
+      <div class="dpanel" data-dpanel="evidence" hidden>
+        <h3 class="subhead">關鍵觀測指標與核實狀態</h3>
+        <div class="indicator-list" id="detail-indicators"></div>
+        <h3 class="subhead spaced">相關官方法源與查證入口</h3>
+        <div class="source-chips" id="detail-sources"></div>
+      </div>
+
+      <!-- Sub-panel 3: Jump into Pre-loaded Multi-Organ Simulation -->
+      <div class="dpanel" data-dpanel="sim" hidden>
+        <div class="sim-bridge-card">
+          <p class="section-kicker" lang="en">Systemic Cascade Link</p>
+          <h3 id="detail-sim-title">在多機關憲政連鎖模型中實測</h3>
+          <p class="muted" id="detail-sim-desc"></p>
+          <button type="button" class="primary-btn" id="detail-launch-sim">
+            載入此情境進入憲政連鎖模擬 <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-panel 4: Limitations & Rebuttal -->
+      <div class="dpanel" data-dpanel="limits" hidden>
+        <h3 class="subhead">目前已知限制與未知缺口</h3>
+        <ul class="limit-list" id="detail-limits"></ul>
+        <div class="dissent-box">
+          <h4>質疑我們的評估模型或提出反證</h4>
+          <p class="muted">若你發現法源版本已修正、數據口徑有誤，或有反證推翻上述評估路徑，歡迎直接提交檢驗。</p>
+          <a class="dissent-link" href="https://github.com/seasu/democratic-risk-engine/issues/new?title=%E7%95%B0%E8%AD%B0%E8%88%87%E6%9B%B4%E6%AD%A3%EF%BC%9A">
+            前往 GitHub 提出反證或更正 ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===========================================================
+         VIEW 2: MULTI-ORGAN CONSTITUTIONAL CASCADE SIMULATOR
+         =========================================================== -->
+    <section class="view-pane" id="lab" data-pane="lab" aria-labelledby="lab-title" hidden>
       <div class="stress-lab" id="stress-lab">
-        <p class="section-kicker" lang="en">Systemic Risk Stress-Test</p>
-        <h3>制度依賴與連鎖壓力測試（合成情境）</h3>
-        <p class="muted">探索提名延誤、反覆否決、逾期不表決、合法備援、權力濫用與雙機關連鎖受限等條件式情境。所有參數皆為合成假設，非真實機關判定；支援一鍵互換政黨角色以驗證規則對稱。</p>
+        <p class="section-kicker" lang="en">Constitutional Resilience Cascade Simulator</p>
+        <h2 id="lab-title">多機關憲政連鎖模擬器</h2>
+        <p class="muted">同時調整<strong>憲法法庭（大法官）</strong>、<strong>中選會</strong>、<strong>NCC</strong> 在任人數與<strong>公共資訊預算</strong>，觀察單一缺額如何在共同依賴下演變為憲政韌性危機。全數為合成壓力測試假設，非真實機關判定。</p>
 
-        <div class="scenario-bar" role="group" aria-label="預設合成情境" id="sr-presets"></div>
+        <!-- 1-Tap Realistic Scenarios -->
+        <div class="scenario-bar" role="group" aria-label="預設合成連鎖情境" id="mc-presets"></div>
 
+        <!-- Party-Swap Symmetry Verification -->
         <div class="symmetry-bar">
           <button type="button" class="swap-btn" id="swap-actors" aria-pressed="false">
             <span aria-hidden="true">⇄</span>
             <span id="swap-label">角色視角：甲陣營（提名）／乙陣營（同意）</span>
           </button>
-          <span class="symmetry-note" id="symmetry-note" role="status">對稱檢驗：點擊互換角色，同一規則結果完全一致。</span>
+          <span class="symmetry-note" id="symmetry-note" role="status">對稱檢驗：互換執政／在野陣營視角，連鎖結果完全一致。</span>
         </div>
 
-        <div class="stress-grid">
-          <div class="panel stress-controls">
-            <div class="seat-trio">
-              <div>
-                <label for="sr-stat">法定編制</label>
-                <input id="sr-stat" type="number" min="1" max="100" step="1" value="11">
-              </div>
-              <div>
-                <label for="sr-active">期初在任</label>
-                <input id="sr-active" type="number" min="0" max="100" step="1" value="10">
-              </div>
-              <div>
-                <label for="sr-exp">本輪到期</label>
-                <input id="sr-exp" type="number" min="0" max="100" step="1" value="4">
-              </div>
+        <!-- LIVE MULTI-ORGAN TOPOLOGY BOARD + SYSTEM VERDICT -->
+        <div class="cascade-stage" id="sr-output" data-status="operational">
+          <div class="verdict-head">
+            <div>
+              <span class="verdict-kicker">整體憲政韌性評估（合成情境）</span>
+              <output class="verdict-title" id="sr-result" aria-live="polite">整體憲政運作正常（反例）</output>
             </div>
-            <div class="ctrl-pair">
-              <div>
-                <label for="sr-nom">提名進度</label>
-                <select id="sr-nom">
-                  <option value="on_time">準時提名</option>
-                  <option value="delayed">提名延誤</option>
-                  <option value="missing">尚未提名</option>
-                  <option value="unknown">未知</option>
-                </select>
+            <span class="status-badge" id="sr-badge">✓ 整體運作正常</span>
+          </div>
+          <p class="verdict-summary" id="sr-summary"></p>
+
+          <!-- 4 Interconnected Institutional Pillars -->
+          <div class="organ-topology" id="organ-topology" aria-label="四大憲政環節即時狀態">
+            <article class="organ-node" id="node-court" data-state="ok">
+              <div class="organ-top">
+                <span class="organ-role">最終救濟網</span>
+                <span class="organ-pill" id="pill-court">✓ 達假設門檻</span>
               </div>
-              <div>
-                <label for="sr-conf">同意權審議狀態</label>
-                <select id="sr-conf">
-                  <option value="confirmed">完成同意任命</option>
-                  <option value="rejected_repeatedly">反覆否決（合法職權）</option>
-                  <option value="no_vote_overdue">逾期未表決</option>
-                  <option value="unknown">未知</option>
-                </select>
+              <h3>憲法法庭（大法官）</h3>
+              <div class="organ-meter"><i id="bar-court"></i></div>
+              <p class="organ-stat" id="stat-court">15 / 15 席（假設門檻 10）</p>
+            </article>
+
+            <article class="organ-node" id="node-cec" data-state="ok">
+              <div class="organ-top">
+                <span class="organ-role">選舉持續性</span>
+                <span class="organ-pill" id="pill-cec">✓ 達假設門檻</span>
               </div>
+              <h3>中選會（選務委員）</h3>
+              <div class="organ-meter"><i id="bar-cec"></i></div>
+              <p class="organ-stat" id="stat-cec">10 / 11 席（假設門檻 6）</p>
+            </article>
+
+            <article class="organ-node" id="node-ncc" data-state="ok">
+              <div class="organ-top">
+                <span class="organ-role">通訊傳播監管</span>
+                <span class="organ-pill" id="pill-ncc">✓ 達假設門檻</span>
+              </div>
+              <h3>NCC（通訊委員）</h3>
+              <div class="organ-meter"><i id="bar-ncc"></i></div>
+              <p class="organ-stat" id="stat-ncc">7 / 7 席（假設門檻 4）</p>
+            </article>
+
+            <article class="organ-node" id="node-budget" data-state="ok">
+              <div class="organ-top">
+                <span class="organ-role">資源與資訊觸及</span>
+                <span class="organ-pill" id="pill-budget">✓ 運作正常</span>
+              </div>
+              <h3>公共資訊與預算</h3>
+              <div class="organ-meter"><i id="bar-budget"></i></div>
+              <p class="organ-stat" id="stat-budget">預算與公共資訊渠道正常</p>
+            </article>
+          </div>
+
+          <!-- Triggered Cross-Organ Cascade Chains -->
+          <div class="cascade-alerts" id="mc-cascades" aria-label="觸發之連鎖效應與反例"></div>
+          <p class="muted small-note" id="sr-limit"></p>
+        </div>
+
+        <!-- Mobile-First Controls Grid -->
+        <div class="controls-grid">
+          <div class="ctrl-card">
+            <div class="ctrl-head">
+              <label for="mc-court">憲法法庭大法官在任數</label>
+              <strong id="val-court">15 / 15 席</strong>
             </div>
-            <div class="ctrl-pair">
-              <div>
-                <label for="sr-denom">適用分母假設</label>
-                <select id="sr-denom">
-                  <option value="statutory">法定編制總額</option>
-                  <option value="active_with_floor">現有在任數（附半數底線假設）</option>
-                  <option value="unknown">未知（尚未確認分母）</option>
-                </select>
-              </div>
-              <div>
-                <label for="sr-ratio">假設門檻比例</label>
-                <select id="sr-ratio">
-                  <option value="half">至少二分之一（含半數）</option>
-                  <option value="majority">嚴格過半（超過半數）</option>
-                  <option value="two-thirds">至少三分之二</option>
-                </select>
-              </div>
+            <input id="mc-court" type="range" min="0" max="15" step="1" value="15">
+            <div class="ctrl-foot">
+              <span>假設評議門檻：10 席</span>
+              <label class="unk-check"><input type="checkbox" id="unk-court"> 設為未知</label>
             </div>
-            <div class="ctrl-pair">
+          </div>
+
+          <div class="ctrl-card">
+            <div class="ctrl-head">
+              <label for="mc-cec">中選會委員在任數</label>
+              <strong id="val-cec">10 / 11 席</strong>
+            </div>
+            <input id="mc-cec" type="range" min="0" max="11" step="1" value="10">
+            <div class="ctrl-foot">
+              <span>假設決議門檻：6 席</span>
+              <label class="unk-check"><input type="checkbox" id="unk-cec"> 設為未知</label>
+            </div>
+          </div>
+
+          <div class="ctrl-card">
+            <div class="ctrl-head">
+              <label for="mc-ncc">NCC 委員在任數</label>
+              <strong id="val-ncc">7 / 7 席</strong>
+            </div>
+            <input id="mc-ncc" type="range" min="0" max="7" step="1" value="7">
+            <div class="ctrl-foot">
+              <span>假設決議門檻：4 席</span>
+              <label class="unk-check"><input type="checkbox" id="unk-ncc"> 設為未知</label>
+            </div>
+          </div>
+
+          <div class="ctrl-card">
+            <div class="ctrl-stack">
               <div>
-                <label for="sr-backup">備援／修復機制</label>
-                <select id="sr-backup">
+                <label for="mc-budget">公共資訊與預算狀態</label>
+                <select id="mc-budget">
+                  <option value="normal">預算與公共資訊渠道正常</option>
+                  <option value="reduced_with_alt">預算刪減／凍結，但有替代渠道（反例）</option>
+                  <option value="constrained_no_alt">預算大幅受限且缺乏替代渠道</option>
+                  <option value="unknown">預算版本與服務影響未知</option>
+                </select>
+              </div>
+              <div>
+                <label for="mc-backup">合法備援與監督機制</label>
+                <select id="mc-backup">
                   <option value="none">無備援機制</option>
                   <option value="acting_chair">臨時代理（僅限行政維運）</option>
                   <option value="limited_holdover">有限延任（附法定落日）</option>
@@ -285,227 +316,128 @@
                   <option value="unlimited_executive_interim">無期限行政單方代理（反向風險）</option>
                 </select>
               </div>
-              <div>
-                <label for="sr-remedy">司法／憲法救濟機關</label>
-                <select id="sr-remedy">
-                  <option value="functional">正常運作（可救濟）</option>
-                  <option value="constrained">同時受限（連鎖失能檢驗）</option>
-                  <option value="unknown">現況未知</option>
-                </select>
-              </div>
             </div>
-          </div>
-
-          <div class="panel stress-output" id="sr-output" data-status="operational">
-            <div class="readout-head">
-              <span class="sr-seats" id="sr-seats">轉銜後可用席次：—</span>
-              <span class="status-pill" id="sr-badge">✓ 正常運作</span>
-            </div>
-            <output id="sr-result" aria-live="polite">正常運作（無連鎖失能）</output>
-            <p id="sr-summary"></p>
-            <ol class="dep-chain" id="sr-chain" aria-label="制度依賴連鎖分析"></ol>
-            <p class="muted sr-limit" id="sr-limit"></p>
-            <a href="https://github.com/seasu/democratic-risk-engine/blob/main/docs/assets/resilience.js">查看系統性風險模擬原始碼 ↗</a>
           </div>
         </div>
 
-        <details class="backup-compare">
-          <summary>比較 5 種制度備援／修復路徑的利弊與濫用風險（不預設立場）</summary>
+        <!-- Collapsible Backup Trade-off Table -->
+        <details class="extra-drawer backup-compare">
+          <summary>比較 5 種合法備援與修復路徑的利弊（含反向濫用風險）</summary>
           <div class="backup-grid" id="sr-backup-grid"></div>
+        </details>
+
+        <!-- Collapsible Low-Level Threshold Arithmetic Verifier -->
+        <details class="extra-drawer" id="arith-drawer">
+          <summary>底層算術驗算：自訂分母與決議門檻計算機</summary>
+          <p class="muted small-note">純通用整數算術驗算，不預設任何真實機關的法定分母或法律效力。</p>
+          <div class="arith-grid">
+            <div class="panel">
+              <label for="den">假設適用分母</label>
+              <input id="den" type="number" min="1" max="1000" step="1" value="9">
+              <label for="obs">符合條件人數</label>
+              <input id="obs" type="number" min="0" max="1000" step="1" value="5">
+              <label for="ratio">假設門檻</label>
+              <select id="ratio">
+                <option value="majority">嚴格過半</option>
+                <option value="half">至少二分之一</option>
+                <option value="two-thirds">至少三分之二</option>
+                <option value="all">全數</option>
+              </select>
+            </div>
+            <div class="panel lab-readout" id="lab-readout" data-status="unknown">
+              <div class="readout-head">
+                <h3>運算結果</h3>
+                <span class="status-pill" id="result-badge" aria-hidden="true">? 計算中</span>
+              </div>
+              <output id="result" aria-live="polite">等待運算</output>
+              <div class="meter" aria-hidden="true"><i id="lab-bar"></i></div>
+              <p id="detail"></p>
+              <a href="https://github.com/seasu/democratic-risk-engine/blob/main/docs/assets/threshold.js">查看算術原始碼 ↗</a>
+            </div>
+          </div>
         </details>
       </div>
     </section>
 
-    <section id="research">
-      <p class="section-kicker" lang="en">Traceable Evidence &amp; Sources</p>
-      <h2>研究與證據</h2>
-      <div class="evidence-head">
-        <h3>中選會會議條件</h3>
-      </div>
-      <p>第 621 次會議的出席紀錄可查。個別議案表決當下的適用分母、在場及同意人數仍待確認。</p>
-      <p id="evidence-status" role="status">正在讀取來源紀錄…</p>
-      <div id="evidence-list"></div>
-      <p class="source-actions">
-        <a href="../journey/evidence.json">下載來源紀錄</a> ·
-        <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0000153">全國法規資料庫</a> ·
-        <a href="https://github.com/seasu/democratic-risk-engine/issues">查閱或回報更正</a>
-      </p>
-      <div class="grid">
-        <article class="panel">
-          <h3>立法院資料關聯</h3>
-          <p>候選議案鍵 billNo；實際匹配率與 API 回應仍待驗證。</p>
-          <div class="panel-links">
-            <a href="https://data.ly.gov.tw/getds.action?id=20">官方提案資料目錄</a> ·
-            <a href="https://data.ly.gov.tw/getds.action?id=46">委員會審議目錄</a>
-          </div>
-        </article>
-        <article class="panel">
-          <h3>中選會制度條件</h3>
-          <p>已建立法源研究紀錄；官方函釋、適用分母及現況仍待查證。</p>
-          <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0000153">官方法規 ↗</a>
-        </article>
-        <article class="panel">
-          <h3>既有公民科技</h3>
-          <p>優先採用現有資料與工具，驗證授權及功能缺口。</p>
-          <a href="https://github.com/seasu/democratic-risk-engine/blob/main/RESEARCH.md">完整研究紀錄 ↗</a>
-        </article>
-      </div>
-      <div class="dissent-box" role="note">
-        <strong>可反駁性與更正入口</strong>
-        <p>對支持或反駁 DRE 分析的證據採一致標準。若你找到更新的官方公報、函釋、反證或模型缺漏，歡迎附來源提出異議或更正。</p>
-        <a href="https://github.com/seasu/democratic-risk-engine/issues">提交反證或更正紀錄 ↗</a>
-      </div>
-      <p class="muted" style="margin-top:16px">證據、限制、反證及更正應可追溯；不對人物或政黨評分。</p>
-    </section>
+    <!-- ===========================================================
+         VIEW 3: EVIDENCE, SOURCES, LEARNING PROGRESS & PROJECT INFO
+         =========================================================== -->
+    <section class="view-pane" id="vault" data-pane="vault" aria-labelledby="vault-title" hidden>
+      <section id="research">
+        <p class="section-kicker" lang="en">Evidence & Primary Sources</p>
+        <h2 id="vault-title">研究與原始證據</h2>
+        <p class="muted">每筆已收錄資料皆保留機關、版本、查閱日期與限制；查無資料或待核對項目一律保留未知。</p>
+        <p id="evidence-status" class="muted" role="status">讀取中...</p>
+        <div id="evidence-list" class="evidence"></div>
 
-    <section id="personal" aria-labelledby="personal-title">
-      <div class="personal-card">
-        <div class="personal-copy">
-          <p class="section-kicker" lang="en">Civic Journey Bridge</p>
-          <h2 id="personal-title">個人觀測捷徑</h2>
-          <p id="learning-status">完成《失落的一席》可在這裡收藏決議門檻觀測捷徑。</p>
-          <div class="voyage-strip">
-            <span class="voyage-chips" id="obs-chips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <span id="obs-progress-label">本機修煉進度：0 / 6 站（無須通關仍可直接使用上方工具）</span>
+        <h3 class="subhead spaced">官方查證入口</h3>
+        <div class="source-chips">
+          <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0000153">全國法規資料庫（中選會組織法） ↗</a>
+          <a href="https://cons.judicial.gov.tw/">司法院憲法法庭 ↗</a>
+          <a href="https://data.ly.gov.tw/catelog.action">立法院開放資料目錄 ↗</a>
+          <a href="https://www.dgbas.gov.tw/">行政院主計總處（預決算） ↗</a>
+          <a href="https://github.com/seasu/democratic-risk-engine/blob/main/RESEARCH.md">完整研究紀錄 RESEARCH.md ↗</a>
+        </div>
+
+        <div class="dissent-box">
+          <h4>異議與更正入口（容許反駁我們自己）</h4>
+          <p class="muted">不論你支持哪個政黨，若發現來源缺漏、版本更動或有反證能推翻 DRE 任何分析，都歡迎直接提出。</p>
+          <a class="dissent-link" href="https://github.com/seasu/democratic-risk-engine/issues/new?title=%E7%95%B0%E8%AD%B0%E8%88%87%E6%9B%B4%E6%AD%A3%EF%BC%9A">
+            提交異議或反證（GitHub Issue） ↗
+          </a>
+        </div>
+      </section>
+
+      <section id="personal" class="vault-block">
+        <p class="section-kicker" lang="en">Civic Journey Progress</p>
+        <h3>個人修煉進度與觀測捷徑</h3>
+        <div class="panel personal-card">
+          <div class="personal-copy">
+            <p id="learning-status">完成《失落的一席》可在這裡收藏觀測捷徑。</p>
+            <div class="obs-progress">
+              <span class="obs-chips" id="obs-chips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span id="obs-progress-label">本機修煉進度：0 / 6 站（無須通關仍可自由使用觀測台）</span>
+            </div>
+            <div class="personal-actions">
+              <a class="primary-btn" id="shortcut" href="#lab" hidden>開啟已解鎖的連鎖模擬捷徑 →</a>
+              <a class="secondary-btn" href="../journey/">前往民主修煉之旅 →</a>
+            </div>
           </div>
-          <div class="personal-actions">
-            <a id="shortcut" class="pill-btn gold" href="#lab" hidden>開啟決議門檻觀測 →</a>
-            <a id="learn" class="pill-btn glass" href="../journey/">前往民主修煉之旅 →</a>
+          <img class="personal-beast" src="../journey/img/beasts/elephant.png" alt="" width="110" height="110" decoding="async">
+        </div>
+      </section>
+
+      <section id="about" class="vault-block">
+        <p class="section-kicker" lang="en">About DRE Taiwan</p>
+        <h3>傳承之書・關於本專案</h3>
+        <div class="panel">
+          <p>DRE Taiwan（民主制度風控引擎）以公開證據與制度功能為單位，區分事實、主張、法律解讀、假設及正式裁判。不對人物或政黨打分數，不收集個人政治傾向。</p>
+          <div class="source-chips">
+            <a href="https://github.com/seasu/democratic-risk-engine/blob/main/README.md">專案願景 README ↗</a>
+            <a href="https://github.com/seasu/democratic-risk-engine/blob/main/AGENTS.md">中立與安全規範 ↗</a>
           </div>
         </div>
-        <figure class="personal-art" aria-hidden="true">
-          <img src="../journey/img/beasts/elephant.png" alt="" width="120" height="120" decoding="async">
-        </figure>
-      </div>
-    </section>
+      </section>
 
-    <section id="about" aria-labelledby="legacy-title">
-      <div class="panel legacy-book">
-        <p class="legacy-kicker">THE BOOK OF LEGACY · 關於 DRE</p>
-        <h2 id="legacy-title">傳承之書</h2>
-        <p class="legacy-lead" lang="en">Pass Democracy Forward.</p>
-        <p><strong>讓民主精神世代相傳。</strong></p>
-        <p>台灣的民主得來不易，仰賴不同世代的人長期努力、堅持與維護。我們希望透過科技、公開知識與終身教育，傳承理解制度、查證資訊、獨立思考及依法維護民主的能力，而不是傳承特定政治立場。</p>
-        <div class="legacy-chapters">
-          <details open>
-            <summary>第一章｜為什麼存在</summary>
-            <p><strong>Build Democratic Resilience.</strong> 建立長期民主韌性。民主不是一個完成式，而是一個需要世代共同維護的進行式。</p>
-          </details>
-          <details>
-            <summary>第二章｜我們的使命</summary>
-            <p><strong>Make Democracy Observable.</strong> 讓民主制度可被觀測。</p>
-            <p><strong>Make Civic Literacy Accessible.</strong> 讓民主素養得以普及。每個人都能自由查閱公開資料，無須完成遊戲。</p>
-          </details>
-          <details>
-            <summary>第三章｜如何學習</summary>
-            <p><strong>Teach How to Think, Not What to Think.</strong> 教人如何思考，而不是教人應該相信什麼。</p>
-            <p>有趣而不說教，深入而不艱澀，引導而不操控。保持好奇、查閱證據、獨立思考；不要求認同任何政黨或開發者的政治立場。</p>
-          </details>
-          <details>
-            <summary>第四章｜何謂成功</summary>
-            <p>即使有一天，使用者運用 DRE 所教會他的能力，提出證據反駁 DRE 開發者自己的觀點，我們也應該視為教育的成功，而不是失敗。</p>
-            <p>DRE 必須容許自己被質疑、被反駁、被修正。</p>
-          </details>
-        </div>
-        <p><strong>Born in Taiwan. Built for Democracy.</strong></p>
-        <p class="source-actions" style="margin-bottom:10px">
-          <a href="https://github.com/seasu/democratic-risk-engine/blob/main/README.md">完整願景與產品說明</a> ·
-          <a href="https://github.com/seasu/democratic-risk-engine/blob/main/RESEARCH.md">研究紀錄與來源</a> ·
-          <a href="https://github.com/seasu/democratic-risk-engine/blob/main/AGENTS.md">協作與教育原則</a>
-        </p>
-        <p>傳承之書的查證札記已收錄於第一章。<a href="../journey/lesson.html#book">探索第一章札記 →</a></p>
-      </div>
-    </section>
-
-    <section id="status">
-      <p class="section-kicker" lang="en">Open Development Log</p>
-      <h2>開發進度</h2>
-      <p id="statusMessage" role="status">正在讀取最新公開進度…</p>
-      <details>
-        <summary>最新 STATUS.md（原文）</summary>
-        <pre id="statusText"></pre>
-      </details>
-      <p class="source-actions" style="margin-bottom:0">
-        <a href="https://github.com/seasu/democratic-risk-engine/blob/main/STATUS.md">GitHub 最新進度</a> ·
-        <a href="https://github.com/seasu/democratic-risk-engine/commits/main/">提交紀錄</a> ·
-        <a href="https://github.com/seasu/democratic-risk-engine/blob/main/README.md">產品規劃</a>
-      </p>
+      <section id="status" class="vault-block">
+        <p class="section-kicker" lang="en">Build Log</p>
+        <h3>公開開發進度</h3>
+        <details class="extra-drawer">
+          <summary>展開讀取最新 STATUS.md 紀錄</summary>
+          <pre id="status-log">讀取中...</pre>
+          <p><a href="https://github.com/seasu/democratic-risk-engine/blob/main/STATUS.md">在 GitHub 查看完整進度 ↗</a></p>
+        </details>
+      </section>
     </section>
   </main>
 
-  <footer>
-    <span lang="en">Born in Taiwan. Built for Democracy.</span>
-    <span>研究原型，非官方機關網站。</span>
+  <footer class="obs-footer">
+    <span class="motto" lang="en">Born in Taiwan. Built for Democracy.</span>
+    <a href="https://github.com/seasu/democratic-risk-engine">GitHub 開源專案 ↗</a>
   </footer>
 
   <script src="../assets/threshold.js"></script>
   <script src="../assets/resilience.js"></script>
-  <script>
-    const $ = id => document.getElementById(id);
-    const cards = [...document.querySelectorAll('#cards article')];
-    function filter() {
-      let n = 0;
-      const q = $('filter').value.trim();
-      for (const card of cards) {
-        card.hidden = !card.textContent.includes(q);
-        if (!card.hidden) n++;
-      }
-      $('count').textContent = '顯示 ' + n + ' 項制度';
-    }
-    $('filter').addEventListener('input', filter);
-    filter();
-
-    const ratios = { majority: [1, 2, true], half: [1, 2, false], 'two-thirds': [2, 3, false], all: [1, 1, false] };
-    function number(id) {
-      const el = $(id);
-      return el.value.trim() === '' ? null : el.valueAsNumber;
-    }
-    const statusText = { unknown: '未知：資料不足', invalid: '輸入不合法', met: '符合假設算術門檻', not_met: '未達假設算術門檻' };
-    const statusBadge = { unknown: '? 資料不足', invalid: '! 條件不合法', met: '✓ 達成門檻', not_met: '◆ 尚未達成' };
-    function calculate() {
-      const [numerator, divisor, strict] = ratios[$('ratio').value];
-      const observed = number('obs'), denominator = number('den');
-      const v = threshold({ denominator, numerator, divisor, strict, observed });
-      $('result').textContent = statusText[v.status];
-      const readout = $('lab-readout');
-      if (readout) readout.dataset.status = v.status;
-      const badge = $('result-badge');
-      if (badge) badge.textContent = statusBadge[v.status] || '? 計算中';
-      const bar = $('lab-bar');
-      if (bar) {
-        if (v.required && observed !== null && Number.isFinite(observed) && observed >= 0) {
-          bar.style.width = Math.min(100, Math.round((observed / v.required) * 100)) + '%';
-        } else {
-          bar.style.width = '0%';
-        }
-      }
-      $('detail').textContent = v.required === undefined
-        ? '請確認輸入條件。'
-        : '最低所需 ' + v.required + ' 人；尚缺 ' + Math.max(0, v.required - observed) + ' 人。';
-    }
-    for (const id of ['den', 'obs', 'ratio']) $(id).addEventListener('input', calculate);
-    calculate();
-
-    fetch('https://raw.githubusercontent.com/seasu/democratic-risk-engine/main/STATUS.md', { cache: 'no-store' })
-      .then(r => { if (!r.ok) throw Error('HTTP ' + r.status); return r.text(); })
-      .then(t => { $('statusText').textContent = t; $('statusMessage').textContent = '已讀取 GitHub main 最新公開進度。'; })
-      .catch(() => { $('statusMessage').textContent = '目前無法讀取進度，請使用下方 GitHub 連結。'; });
-
-    const navLinks = [...document.querySelectorAll('header.rail nav a')];
-    function setActiveNav(hash) {
-      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === hash));
-    }
-    setActiveNav(location.hash || '#dashboard');
-    addEventListener('hashchange', () => setActiveNav(location.hash || '#dashboard'));
-    if ('IntersectionObserver' in window) {
-      const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-      const io = new IntersectionObserver(entries => {
-        const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length) setActiveNav('#' + visible[0].target.id);
-      }, { rootMargin: '-12% 0px -65% 0px', threshold: 0 });
-      sections.forEach(s => io.observe(s));
-    }
-  </script>
   <script src="../assets/learning-progress.js"></script>
   <script src="observatory.js"></script>
 </body>
