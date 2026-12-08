@@ -392,13 +392,17 @@ function renderRiskCards(query = '') {
         chipRow.append(li);
       }
 
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'card-cta';
-      btn.innerHTML = '<span>查看評估方式</span><b aria-hidden="true">→</b>';
-      btn.addEventListener('click', () => openRiskDetail(risk.id, true));
+      const link = document.createElement('a');
+      link.href = '#' + risk.id;
+      link.className = 'card-cta';
+      link.setAttribute('aria-label', `查看「${risk.title}」評估方式`);
+      link.innerHTML = '<span>查看評估方式</span><b aria-hidden="true">→</b>';
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        openRiskDetail(risk.id, true);
+      });
 
-      card.append(top, title, domain, focus, chipRow, btn);
+      card.append(top, title, domain, focus, chipRow, link);
       return card;
     })
   );
