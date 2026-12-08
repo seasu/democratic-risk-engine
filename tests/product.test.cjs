@@ -123,7 +123,7 @@ test('systemic risk stress-test simulator and journey sandbox work independently
     assert.equal(await page.locator('#organ-topology .organ-node').count(), 4);
 
     // Multi-organ systemic crisis scenario (Court x CEC x NCC x Budget)
-    await page.locator('[data-scenario="tri-organ-cascade"]').click();
+    await page.locator('#mc-scenario').selectOption('tri-organ-cascade');
     assert.equal(await page.locator('#sr-output').getAttribute('data-status'), 'systemic_crisis');
     const beforeSwap = await page.locator('#sr-result').textContent();
     await page.locator('#swap-actors').click();
@@ -134,13 +134,14 @@ test('systemic risk stress-test simulator and journey sandbox work independently
     }
 
     // Executive bypass reverse oversight risk scenario
-    await page.locator('[data-scenario="executive-bypass"]').click();
+    await page.locator('#mc-scenario').selectOption('executive-bypass');
     assert.equal(await page.locator('#sr-output').getAttribute('data-status'), 'oversight_risk');
 
     // Unknown Court seats returns honest unknown under baseline scenario
-    await page.locator('[data-scenario="baseline-healthy"]').click();
+    await page.locator('#mc-scenario').selectOption('baseline-healthy');
     await page.locator('#unk-court').check();
     assert.equal(await page.locator('#sr-output').getAttribute('data-status'), 'unknown');
+    assert.equal(await page.locator('#mc-scenario').inputValue(), 'custom');
 
     // Backup mechanism trade-off table has 5 paths
     await page.locator('.backup-compare summary').click();

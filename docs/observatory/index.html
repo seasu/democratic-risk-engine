@@ -185,16 +185,19 @@
         <h2 id="lab-title">多機關憲政連鎖模擬器</h2>
         <p class="muted">同時調整<strong>憲法法庭（大法官）</strong>、<strong>中選會</strong>、<strong>NCC</strong> 在任人數與<strong>公共資訊預算</strong>，觀察單一缺額如何在共同依賴下演變為憲政韌性危機。全數為合成壓力測試假設，非真實機關判定。</p>
 
-        <!-- 1-Tap Realistic Scenarios -->
-        <div class="scenario-bar" role="group" aria-label="預設合成連鎖情境" id="mc-presets"></div>
-
-        <!-- Party-Swap Symmetry Verification -->
-        <div class="symmetry-bar">
-          <button type="button" class="swap-btn" id="swap-actors" aria-pressed="false">
-            <span aria-hidden="true">⇄</span>
-            <span id="swap-label">角色視角：甲陣營（提名）／乙陣營（同意）</span>
-          </button>
-          <span class="symmetry-note" id="symmetry-note" role="status">對稱檢驗：互換執政／在野陣營視角，連鎖結果完全一致。</span>
+        <!-- Scenario Dropdown + Symmetry Toolbar -->
+        <div class="sim-toolbar">
+          <div class="scenario-picker">
+            <label for="mc-scenario">選擇模擬情境</label>
+            <select id="mc-scenario" class="scenario-select" aria-label="選擇預設合成連鎖情境"></select>
+          </div>
+          <div class="symmetry-bar">
+            <button type="button" class="swap-btn" id="swap-actors" aria-pressed="false">
+              <span aria-hidden="true">⇄</span>
+              <span id="swap-label">角色視角：甲陣營（提名）／乙陣營（同意）</span>
+            </button>
+            <span class="symmetry-note" id="symmetry-note" role="status">對稱檢驗：互換執政／在野陣營視角，連鎖結果完全一致。</span>
+          </div>
         </div>
 
         <!-- LIVE MULTI-ORGAN TOPOLOGY BOARD + SYSTEM VERDICT -->
