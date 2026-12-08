@@ -534,8 +534,8 @@ showEvidence();
    =========================================================== */
 function initCascadeLab() {
   const engine = window.dreResilience;
-  const presetsRoot = document.getElementById('mc-presets');
-  if (!engine || !presetsRoot) return;
+  const scenarioSelect = document.getElementById('mc-scenario');
+  if (!engine || !scenarioSelect) return;
 
   const byId = id => document.getElementById(id);
   const sliders = {
@@ -554,20 +554,22 @@ function initCascadeLab() {
   let swapped = false;
   let activeScenarioId = engine.CASCADE_SCENARIOS[0].id;
 
-  const presetButtons = engine.CASCADE_SCENARIOS.map(sc => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'scenario-btn';
-    btn.dataset.scenario = sc.id;
-    btn.setAttribute('aria-pressed', 'false');
-    const strong = document.createElement('strong');
-    strong.textContent = sc.title;
-    const tag = document.createElement('span');
-    tag.textContent = sc.tag;
-    btn.append(strong, tag);
-    btn.addEventListener('click', () => applyPreset(sc.id));
-    presetsRoot.append(btn);
-    return btn;
+  const opts = engine.CASCADE_SCENARIOS.map(sc => {
+    const opt = document.createElement('option');
+    opt.value = sc.id;
+    opt.textContent = `${sc.title}（${sc.tag}）`;
+    return opt;
+  });
+  const customOpt = document.createElement('option');
+  customOpt.value = 'custom';
+  customOpt.textContent = '自訂參數（手動調整中）';
+  opts.push(customOpt);
+  scenarioSelect.replaceChildren(...opts);
+
+  scenarioSelect.addEventListener('change', () => {
+    if (scenarioSelect.value !== 'custom') {
+      applyPreset(scenarioSelect.value);
+    }
   });
 
   // Render 5 legal backup paths comparison inside collapsible drawer
@@ -694,9 +696,7 @@ function initCascadeLab() {
         : '對稱檢驗：互換執政／在野陣營視角，連鎖結果完全一致。';
     }
 
-    presetButtons.forEach(btn => {
-      btn.setAttribute('aria-pressed', String(btn.dataset.scenario === activeScenarioId));
-    });
+    scenarioSelect.value = activeScenarioId || 'custom';
   }
 
   function applyPreset(id) {
