@@ -226,6 +226,7 @@ function setView(paneName, opts = {}) {
     if (targetEl) targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
   } else if (!opts.preserveScroll) {
     window.scrollTo({ top: 0, behavior: 'auto' });
+    requestAnimationFrame(() => window.scrollTo(0, 0));
   }
 }
 

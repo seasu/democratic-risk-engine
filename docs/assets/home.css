@@ -1,45 +1,17 @@
-@font-face {
-  font-family: "Cinzel";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("fonts/cinzel-latin-600.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Cinzel";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("fonts/cinzel-latin-700.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+@import "tokens.css";
 
 :root {
-  color-scheme: dark;
-  --sea-deep: #061321;
+  --sea-deep: var(--surface-0);
   --sea-mid: #0b2239;
-  --sea-horizon: #13395a;
-  --panel-stage: linear-gradient(155deg, rgba(13, 38, 62, 0.72), rgba(6, 18, 32, 0.88));
-  --panel-game: linear-gradient(155deg, rgba(16, 49, 74, 0.86), rgba(8, 22, 38, 0.95));
-  --panel-obs: linear-gradient(155deg, rgba(12, 37, 60, 0.84), rgba(7, 19, 34, 0.95));
-  --ink: #f1f6fb;
-  --ink-soft: #c7dceb;
-  --ink-dim: #9ab7d0;
-  --gold: #ffcf5a;
-  --gold-soft: #ffe194;
-  --gold-ink: #271802;
-  --cyan: #6fe3ff;
-  --cyan-soft: #effbff;
-  --hairline: rgba(214, 236, 255, 0.15);
-  --hairline-strong: rgba(214, 236, 255, 0.28);
-  --sans: "Noto Sans TC", "PingFang TC", "Heiti TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
-  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
-  --display: "Cinzel", Georgia, "Times New Roman", serif;
+  --panel-stage: linear-gradient(155deg, rgba(13, 35, 57, 0.72), rgba(7, 19, 34, 0.86));
+  --panel-game: linear-gradient(155deg, rgba(16, 44, 68, 0.82), rgba(8, 21, 36, 0.92));
+  --panel-obs: linear-gradient(155deg, rgba(12, 35, 56, 0.8), rgba(7, 19, 34, 0.92));
+  --ink-dim: var(--ink-muted);
+  --hairline: var(--rule);
+  --hairline-strong: var(--rule-strong);
   font-family: var(--sans);
   color: var(--ink);
-  background: var(--sea-deep);
+  background: var(--surface-0);
 }
 
 *, *::before, *::after {
@@ -231,25 +203,22 @@ button:focus-visible {
   align-items: center;
   gap: 7px;
   min-height: 40px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--hairline);
-  color: var(--ink);
+  padding: 6px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
   text-decoration: none;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
   letter-spacing: 0.03em;
   white-space: nowrap;
   flex: none;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: color 0.18s ease;
 }
 
 .nav-book svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   color: var(--gold);
   flex: none;
 }
@@ -260,9 +229,8 @@ button:focus-visible {
 }
 
 .nav-book:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: var(--hairline-strong);
-  transform: translateY(-1px);
+  color: #fff;
+  text-decoration: underline;
 }
 
 main {
@@ -283,15 +251,15 @@ h1, h2, h3, p, figure, blockquote {
    ===================================================== */
 .story-stage {
   position: relative;
-  border-radius: 24px;
-  padding: clamp(0.9rem, 2vw, 1.35rem) clamp(1rem, 2.4vw, 1.85rem) clamp(0.9rem, 1.8vw, 1.2rem);
+  border-radius: 22px;
+  padding: clamp(0.95rem, 2vw, 1.4rem) clamp(1rem, 2.4vw, 1.85rem) clamp(0.9rem, 1.8vw, 1.2rem);
   background: var(--panel-stage);
-  border: 1px solid var(--hairline);
-  backdrop-filter: blur(18px) saturate(1.18);
-  -webkit-backdrop-filter: blur(18px) saturate(1.18);
+  border: 0;
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
   box-shadow:
-    0 22px 54px rgba(2, 10, 20, 0.46),
-    inset 0 1px 0 rgba(255, 255, 255, 0.13);
+    0 24px 56px rgba(2, 10, 20, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
 
@@ -473,22 +441,28 @@ h1, h2, h3, p, figure, blockquote {
 
 .key-pills {
   list-style: none;
-  margin: 0.85rem 0 0;
+  margin: 0.9rem 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 4px 0;
 }
 
 .key-pills li {
-  padding: 0.34rem 0.78rem;
-  border-radius: 999px;
-  background: rgba(111, 227, 255, 0.11);
-  border: 1px solid rgba(111, 227, 255, 0.3);
-  color: var(--cyan-soft);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-dim);
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.03em;
+}
+
+.key-pills li + li::before {
+  content: "·";
+  margin: 0 0.55rem;
+  color: rgba(214, 236, 255, 0.28);
 }
 
 /* Visual Stage (Right Column on Desktop) */
@@ -762,34 +736,32 @@ h1, h2, h3, p, figure, blockquote {
   align-items: center;
   gap: 6px;
   min-height: 40px;
-  padding: 0.45rem 0.95rem;
-  border-radius: 999px;
-  border: 1px solid var(--hairline);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--ink);
-  font: 700 0.86rem/1 var(--sans);
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font: 650 0.86rem/1 var(--sans);
   cursor: pointer;
-  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  transition: background 0.18s ease, color 0.18s ease;
 }
 
 .ctrl-btn:hover {
-  background: rgba(255, 255, 255, 0.13);
-  border-color: var(--hairline-strong);
-  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
 }
 
 .ctrl-btn.ctrl-next {
-  background: rgba(111, 227, 255, 0.16);
-  border-color: rgba(111, 227, 255, 0.48);
+  background: rgba(116, 214, 244, 0.12);
   color: var(--cyan-soft);
 }
 
 .ctrl-btn.ctrl-next:hover {
-  background: rgba(111, 227, 255, 0.25);
+  background: rgba(116, 214, 244, 0.2);
 }
 
 .story-counter {
-  font: 700 0.82rem/1 var(--display);
+  font: 600 0.8rem/1 var(--display);
   letter-spacing: 0.12em;
   color: var(--gold-soft);
   padding: 0 4px;
@@ -798,19 +770,19 @@ h1, h2, h3, p, figure, blockquote {
 .ctrl-toggle {
   appearance: none;
   min-height: 36px;
-  padding: 0.38rem 0.78rem;
-  border-radius: 999px;
-  border: 1px solid var(--hairline);
+  padding: 0.35rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 0;
   background: transparent;
   color: var(--ink-dim);
   font: 600 0.8rem/1 var(--sans);
   cursor: pointer;
-  transition: color 0.18s ease, border-color 0.18s ease;
+  transition: color 0.18s ease, background 0.18s ease;
 }
 
 .ctrl-toggle:hover {
   color: #fff;
-  border-color: var(--hairline-strong);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 /* =====================================================
@@ -826,19 +798,19 @@ h1, h2, h3, p, figure, blockquote {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 22px;
+  border-radius: 20px;
   padding: 1.15rem 1.25rem 1.25rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
-  border: 1px solid var(--hairline);
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border: 0;
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
   box-shadow:
-    0 18px 44px rgba(2, 10, 20, 0.44),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  transition: transform 0.26s cubic-bezier(0.22, 0.8, 0.24, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+    0 20px 48px rgba(2, 10, 20, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.26s var(--ease), box-shadow 0.26s ease;
 }
 
 .portal::before {
@@ -855,7 +827,7 @@ h1, h2, h3, p, figure, blockquote {
 }
 
 .portal.game::before {
-  background: radial-gradient(24rem 18rem at 92% 24%, rgba(255, 207, 90, 0.15), transparent 66%);
+  background: radial-gradient(24rem 18rem at 92% 24%, rgba(236, 196, 96, 0.12), transparent 66%);
 }
 
 .portal.observatory {
@@ -863,15 +835,14 @@ h1, h2, h3, p, figure, blockquote {
 }
 
 .portal.observatory::before {
-  background: radial-gradient(24rem 18rem at 92% 24%, rgba(111, 227, 255, 0.15), transparent 66%);
+  background: radial-gradient(24rem 18rem at 92% 24%, rgba(116, 214, 244, 0.12), transparent 66%);
 }
 
 .portal:hover {
   transform: translateY(-3px);
-  border-color: var(--hairline-strong);
   box-shadow:
-    0 24px 56px rgba(2, 10, 20, 0.56),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    0 26px 58px rgba(2, 10, 20, 0.54),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .portal-head {
@@ -1030,15 +1001,14 @@ h1, h2, h3, p, figure, blockquote {
 }
 
 .portal.observatory .action {
-  background: rgba(111, 227, 255, 0.2);
+  background: rgba(116, 214, 244, 0.16);
   color: var(--cyan-soft);
-  border: 1px solid rgba(111, 227, 255, 0.56);
-  box-shadow: 0 10px 24px rgba(4, 18, 34, 0.35);
+  border: 0;
+  box-shadow: 0 10px 24px rgba(4, 18, 34, 0.3);
 }
 
 .portal.observatory .action:hover {
-  background: rgba(111, 227, 255, 0.3);
-  border-color: rgba(111, 227, 255, 0.82);
+  background: rgba(116, 214, 244, 0.26);
   transform: translateY(-1px);
 }
 

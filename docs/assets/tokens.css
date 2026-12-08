@@ -1,0 +1,65 @@
+/* DRE Taiwan Shared Design Tokens — Kuroshio Editorial
+ * Single source of truth for typography, elevation surfaces, rules, and semantic tones.
+ * See DESIGN.md for usage guidelines.
+ */
+
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/cinzel-latin-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/cinzel-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Tonal ocean elevation (surface contrast replaces harsh borders) */
+  --surface-0: #06111e;
+  --surface-1: rgba(12, 29, 48, 0.78);
+  --surface-1-solid: #0c1d30;
+  --surface-2: rgba(20, 44, 70, 0.72);
+  --surface-hover: rgba(27, 56, 86, 0.64);
+  --surface-glass: linear-gradient(160deg, rgba(14, 34, 56, 0.74), rgba(8, 20, 34, 0.88));
+
+  /* Whisper-thin structural rules (never loud borders) */
+  --rule: rgba(214, 236, 255, 0.09);
+  --rule-strong: rgba(214, 236, 255, 0.17);
+
+  /* Ink hierarchy */
+  --ink: #f2f6fa;
+  --ink-soft: #bdd1e3;
+  --ink-muted: #84a0b8;
+
+  /* Restrained brand & semantic accents */
+  --gold: #ecc460;
+  --gold-soft: #f4d88c;
+  --gold-ink: #241703;
+  --cyan: #74d6f4;
+  --cyan-soft: #dff6ff;
+
+  --ok: #52d6a6;
+  --warn: #ecc460;
+  --danger: #f08070;
+
+  /* Typography */
+  --sans: "Noto Sans TC", "PingFang TC", "Heiti TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --display: "Cinzel", Georgia, "Times New Roman", serif;
+
+  /* Radii & motion */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+}

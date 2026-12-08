@@ -187,6 +187,15 @@
   - **多機關憲政連鎖模擬器**（擴充 [docs/assets/resilience.js](docs/assets/resilience.js)、[prototype/resilience.js](prototype/resilience.js)、[prototype/resilience.test.js](prototype/resilience.test.js)）：新增 `evaluateConstitutionalCascade` 與 7 組真實取向合成情境，可同時調整**憲法法庭大法官**、**中選會委員**、**NCC 委員**在任人數、**公共資訊與預算狀態**及**合法備援機制**，即時顯示四機關狀態板、救濟網斷裂／共同原因失效／反向行政規避監督等連鎖警示，並保留政黨角色互換對稱檢驗、未知誠實標示、5 種備援利弊比較與摺疊式底層算術計算機。
 - **驗證**：本機通過 16 項門檻測試、7 組單機關＋7 組多機關連鎖與政黨對稱測試、2 項證據契約測試，以及 320×700／390×844／1440×900 Chromium 測試（含五大風險卡片、單一風險詳情頁切換與多機關憲政連鎖模擬全流程），並目視檢查桌機與手機截圖、更新 `evidence/clean-rebuild/{observatory,stress-lab}-*.jpg`。實機手機滑動與實際機關即時資料接入仍待後續驗證。無新增費用。
 
+## 2026-12-07 — 全站高級感設計原則建立與去框線視覺重構（Kuroshio Editorial）
+
+- 依所有者視覺回饋（「太多有框線的按鈕與 label，太花」），正式建立全站唯一設計指南 [DESIGN.md](DESIGN.md)（黑潮紀實美學）與共享 CSS Tokens [docs/assets/tokens.css](docs/assets/tokens.css)，明訂 7 條設計鐵律：以明度層次與留白取代框線、嚴禁卡片套卡片、每屏最多一個黃銅金視覺主角、去膠囊化、底線分頁與無框狀態訊號。
+- 全面套用至 [docs/observatory/observatory.css](docs/observatory/observatory.css) 與 [docs/assets/home.css](docs/assets/home.css)：
+  - **觀測台**：將原單屏超過 20 個巢狀有框元素（頂部膠囊、三個大框分頁、七張外框情境卡、綠色大框內再套四個小綠框與提示框）重構為無框底線分頁、單條水平情境切換列、單一沉穩平面內以極細分隔線切成四欄的四機關狀態板（搭配 3px 精細量尺）與中點排版指標列。
+  - **首頁**：同步導入 `tokens.css`，去除「傳承之書」、投影片切換鍵與關鍵詞標籤的膠囊外框，改以極淡明度抬升承載 3D 島嶼、雙神獸與唯一金色主 CTA。
+- **驗證**：本機通過 5/5 項 Playwright 響應式測試（320×700、390×844、1440×900 零溢出、鍵盤與完整流程），並逐張目視比對改版前後的桌機與手機截圖、修正四欄間距對稱與錨點捲動定位，更新 `evidence/clean-rebuild/{home,observatory,stress-lab}-*.jpg`。無新增費用。
+
+
 
 
 
