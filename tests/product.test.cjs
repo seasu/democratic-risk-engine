@@ -187,3 +187,110 @@ test('systemic risk stress-test simulator and journey sandbox work independently
   assert.deepEqual(errors, []);
 });
 
+test('custom parameters stay a status hint and role swap keeps a loaded scenario', async t => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  t.after(() => page.close());
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.route('https://raw.githubusercontent.com/**', route => route.abort());
+
+  async function labSnapshot() {
+    return {
+      scenario: await page.locator('#mc-scenario').inputValue(),
+      status: await page.locator('#sr-output').getAttribute('data-status'),
+      result: await page.locator('#sr-result').textContent(),
+      court: await page.locator('#mc-court').inputValue(),
+      cec: await page.locator('#mc-cec').inputValue(),
+      ncc: await page.locator('#mc-ncc').inputValue(),
+      budget: await page.locator('#mc-budget').inputValue(),
+      backup: await page.locator('#mc-backup').inputValue(),
+    };
+  }
+
+  await page.goto(url + 'observatory/#stress-lab');
+  await page.locator('#mc-scenario').selectOption('tri-organ-cascade');
+  const preset = await labSnapshot();
+  assert.equal(preset.scenario, 'tri-organ-cascade');
+  assert.equal(await page.locator('#mc-scenario option[value="custom"]').isDisabled(), true);
+
+  await assert.rejects(
+    () => page.locator('#mc-scenario').selectOption('custom', { timeout: 1500 }),
+    /not enabled/
+  );
+  assert.deepEqual(await labSnapshot(), preset);
+
+  await page.locator('#mc-scenario').focus();
+  await page.keyboard.press('End');
+  const afterEnd = await labSnapshot();
+  assert.notEqual(afterEnd.scenario, 'custom');
+  assert.doesNotMatch(await page.locator('#mc-scenario option:checked').textContent(), /自訂參數/);
+  await page.locator('#mc-scenario').selectOption('baseline-healthy');
+  await page.locator('#mc-scenario').selectOption(afterEnd.scenario);
+  const reapplied = await labSnapshot();
+  assert.equal(reapplied.scenario, afterEnd.scenario);
+  assert.equal(reapplied.result, afterEnd.result);
+  assert.equal(reapplied.status, afterEnd.status);
+  assert.equal(reapplied.court, afterEnd.court);
+  assert.equal(reapplied.cec, afterEnd.cec);
+  assert.equal(reapplied.ncc, afterEnd.ncc);
+  assert.equal(reapplied.budget, afterEnd.budget);
+  assert.equal(reapplied.backup, afterEnd.backup);
+
+  await page.locator('#mc-scenario').selectOption('tri-organ-cascade');
+  await page.locator('#mc-scenario').evaluate(select => {
+    const hint = select.querySelector('option[value="custom"]');
+    hint.disabled = false;
+    select.value = 'custom';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  assert.deepEqual(await labSnapshot(), preset);
+  assert.equal(await page.locator('#mc-scenario option[value="custom"]').isDisabled(), true);
+
+  await page.locator('#mc-scenario').selectOption('baseline-healthy');
+  const healthy = await labSnapshot();
+  await page.locator('#mc-court').fill('8');
+  const edited = await labSnapshot();
+  assert.equal(edited.scenario, 'custom');
+  assert.equal(await page.locator('#mc-scenario option:checked').textContent(), '自訂參數（手動調整中）');
+  assert.equal(edited.court, '8');
+  assert.notEqual(edited.result, healthy.result);
+  assert.notEqual(edited.status, healthy.status);
+
+  await page.locator('#mc-scenario').selectOption('cec-court-lock');
+  const locked = await labSnapshot();
+  assert.equal(locked.scenario, 'cec-court-lock');
+  assert.equal(locked.court, '8');
+  assert.equal(locked.cec, '4');
+  assert.equal(await page.locator('#mc-scenario option[value="custom"]').isDisabled(), true);
+  await page.locator('#swap-actors').click();
+  const swappedLock = await labSnapshot();
+  assert.equal(swappedLock.scenario, 'cec-court-lock');
+  assert.equal(swappedLock.result, locked.result);
+  assert.equal(swappedLock.status, locked.status);
+  assert.equal(swappedLock.court, locked.court);
+  assert.equal(swappedLock.cec, locked.cec);
+
+  await page.goto(url + 'observatory/?loaded=risk-court#risk-court');
+  assert.equal(await page.locator('#detail-title').textContent(), '憲法救濟失能風險');
+  await page.locator('.dtab[data-dtab="sim"]').click();
+  await page.locator('#detail-launch-sim').click();
+  await page.locator('#stress-lab').waitFor();
+  assert.equal(await page.locator('#swap-actors').getAttribute('aria-pressed'), 'false');
+  const loaded = await labSnapshot();
+  assert.equal(loaded.scenario, 'cec-court-lock');
+  assert.equal(loaded.result, locked.result);
+  assert.equal(loaded.status, locked.status);
+  await page.locator('#swap-actors').click();
+  const afterRole = await labSnapshot();
+  assert.equal(await page.locator('#swap-actors').getAttribute('aria-pressed'), 'true');
+  assert.equal(afterRole.scenario, 'cec-court-lock');
+  assert.equal(afterRole.result, loaded.result);
+  assert.equal(afterRole.status, loaded.status);
+  assert.equal(afterRole.court, loaded.court);
+  assert.equal(afterRole.cec, loaded.cec);
+  assert.equal(afterRole.ncc, loaded.ncc);
+  assert.equal(afterRole.budget, loaded.budget);
+  assert.equal(afterRole.backup, loaded.backup);
+  assert.deepEqual(errors, []);
+});
+
