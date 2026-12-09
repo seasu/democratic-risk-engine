@@ -197,7 +197,7 @@
 
 ## 2026-12-09 — 觀測台「自訂參數」只在手動調整後顯示
 
-- 完成 [Issue #23](https://github.com/seasu/democratic-risk-engine/issues/23) 剩餘驗收。[PR #24](https://github.com/seasu/democratic-risk-engine/pull/24) 的原生下拉選單維持不變，未重做情境清單，也未改情境資料或模擬規則。
+- 完成 [Issue #23](https://github.com/seasu/democratic-risk-engine/issues/23) 剩餘驗收，交付 [PR #25](https://github.com/seasu/democratic-risk-engine/pull/25)。[PR #24](https://github.com/seasu/democratic-risk-engine/pull/24) 的原生下拉選單維持不變，未重做情境清單，也未改情境資料或模擬規則。
 - 「自訂參數（手動調整中）」改為狀態提示：輸入仍符合預設時，該項不可選，選單不會把未修改的預設改標成自訂。鍵盤在選單上按 End 會落到最後一個可選預設並套用它，不會停在自訂。手動調整輸入後，選單才顯示自訂參數；再選回預設會套用該預設並保留標籤。互換角色視角不改所選情境與運算結果。
 - **驗證**：`npm test` 於本機 Node v22.23.5、Playwright Chromium 通過（門檻算術 16 項、系統性風險與對稱測試、證據契約 2 項、產品測試 16/16）。CI 使用 Node 24，本次未在 Node 24 重跑。新回歸覆蓋上述兩項，以及從「憲法救濟失能風險」詳情載入「中選會 × 大法官雙重鎖死」後切換角色視角，情境與結果不變。另以 Chromium 目視 320×700、390×844、1440×900 的選單關閉狀態：預設名稱、自訂參數、詳情載入後的角色互換均正確，頁面無橫向溢出。長預設名稱在 320／390 的原生選單內仍會截斷，與 PR #24 相同，本次未改。實體手機與合併後的公開 Pages 尚未實測。無新增費用。
 
