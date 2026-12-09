@@ -563,13 +563,26 @@ function initCascadeLab() {
   const customOpt = document.createElement('option');
   customOpt.value = 'custom';
   customOpt.textContent = '自訂參數（手動調整中）';
+  // Status hint only. Disabled while inputs still match a preset so it cannot be chosen as a scenario.
+  customOpt.disabled = true;
   opts.push(customOpt);
   scenarioSelect.replaceChildren(...opts);
 
+  function showScenarioSelection() {
+    const manual = !activeScenarioId;
+    if (manual) customOpt.disabled = false;
+    const next = manual ? 'custom' : activeScenarioId;
+    if (scenarioSelect.value !== next) scenarioSelect.value = next;
+    customOpt.disabled = !manual;
+  }
+
   scenarioSelect.addEventListener('change', () => {
-    if (scenarioSelect.value !== 'custom') {
-      applyPreset(scenarioSelect.value);
+    const picked = scenarioSelect.value;
+    if (!picked || picked === 'custom') {
+      showScenarioSelection();
+      return;
     }
+    applyPreset(picked);
   });
 
   // Render 5 legal backup paths comparison inside collapsible drawer
@@ -696,7 +709,7 @@ function initCascadeLab() {
         : '對稱檢驗：互換執政／在野陣營視角，連鎖結果完全一致。';
     }
 
-    scenarioSelect.value = activeScenarioId || 'custom';
+    showScenarioSelection();
   }
 
   function applyPreset(id) {
