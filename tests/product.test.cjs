@@ -65,6 +65,14 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.waitForFunction(() => document.querySelector('#evidence-list details') !== null);
     assert.equal(await page.locator('#cards .risk-card').count(), 5);
+    // Official snapshot: every row carries a real / assumed / unknown label
+    assert.equal(await page.locator('#reality-list .reality-card').count(), 5);
+    const labels = await page.locator('#reality-list .reality-badge').allTextContents();
+    assert.ok(labels.length >= 15 && labels.every(text => /^(真實|假設|未知)/.test(text)), labels.join('|'));
+    for (const status of ['real', 'assumed', 'unknown']) {
+      assert.ok(await page.locator(`#reality-list .reality-row[data-status="${status}"]`).count() > 0, status);
+    }
+    assert.ok(await page.locator('#evidence-list details:not(:has(a))').count() >= 1, 'unknown record without a source is listed');
     await capture(page, 'observatory-' + width);
     // Drill down into Risk 01 detail page (Layer 2) and return
     await page.locator('#cards .risk-card').first().locator('.card-cta').click();
@@ -95,6 +103,7 @@ test('legacy anchors, old progress and evidence failure', async t => {
   t.after(() => page.close());
   await page.route('https://raw.githubusercontent.com/**', route => route.abort());
   await page.route('**/journey/evidence.json', route => route.fulfill({ status: 503, body: '' }));
+  await page.route('**/observatory/institutions.json', route => route.fulfill({ status: 503, body: '' }));
   await page.addInitScript(() => localStorage.setItem('dre.civic-journey.chapter-one.v1', '3'));
   for (const fragment of ['dashboard', 'lab', 'research', 'status', 'about']) {
     await page.goto(url + '#' + fragment);
@@ -103,6 +112,7 @@ test('legacy anchors, old progress and evidence failure', async t => {
   }
   assert.equal(await page.locator('#shortcut').isVisible(), true);
   await page.getByText('暫時無法讀取來源紀錄', { exact: false }).waitFor();
+  await page.getByText('暫時無法讀取機關現況快照', { exact: false }).waitFor({ state: 'attached' });
   await page.getByRole('link', { name: '全國法規資料庫' }).waitFor();
   await page.locator('#shortcut').click();
   await page.waitForURL(url + 'observatory/#lab');

@@ -6,8 +6,8 @@ const RISKS = [
     num: '01',
     title: '選務機關停擺風險',
     domain: '選舉持續性・中選會為首案',
-    status: '? 現況待查',
-    statusType: 'unknown',
+    status: '◆ 官網列 8 人（法定 9–11）',
+    statusType: 'ready',
     focus: '追蹤委員缺額是否跌破法定決議門檻，影響選舉公告與選務程序連續性。',
     question: '在委員任期交接與補缺期間，中選會是否仍具備法定合議決議能力？',
     chips: ['在任 / 法定編制', '會議決議門檻', '補缺與代理期限'],
@@ -25,8 +25,9 @@ const RISKS = [
     ],
     indicators: [
       { name: '法定編制與任期規範', state: '✓ 已核法源', stateType: 'ok', note: '已查核中選會組織法第 3、4、6、7 條（全國法規資料庫）。' },
-      { name: '現行在任委員與到期時程', state: '? 待接入核實', stateType: 'unknown', note: '尚未接入即時官方名冊與提名審查時間線。' },
-      { name: '法定分母官方函釋原文', state: '? 待查原始檔', stateType: 'unknown', note: '僅取得二手函釋轉載，正式分母規則保留未知。' },
+      { name: '官網列出的委員人數', state: '✓ 真實 · 2026-12-15', stateType: 'ok', note: '中選會官網委員簡介列出 8 人（主任委員 1、委員 7，未列副主任委員）；行政院 2026-04-27 新聞稿亦稱任命後共 8 人。低於組織法下限 9 人只是人數比較，不是法律效力判斷。' },
+      { name: '下一批任期屆滿', state: '◇ 假設 · 2027-11-03', stateType: 'unknown', note: '依行政院 2023 年 8 月提名文件所載任期推估 4 人於 2027-11-03 屆滿；尚未對照總統府公報任命令。' },
+      { name: '法定分母官方函釋原文', state: '? 未知', stateType: 'unknown', note: '僅取得二手函釋轉載，「全體委員」以法定或在任人數計算仍保留未知。' },
       { name: '公開會議出席紀錄樣本', state: '✓ 已收錄 1 筆', stateType: 'ok', note: '已收錄第 621 次會議首頁出席計數（10 人），不含表決當下細節。' },
     ],
     sources: [
@@ -38,7 +39,7 @@ const RISKS = [
     simTitle: '實測「中選會缺額」單點承壓 vs. 與大法官雙重鎖死',
     simDesc: '載入中選會僅剩 4 席的合成情境：先看憲法法庭正常時仍有救濟路徑，再試著同步調降大法官人數，觀察風險如何升級為雙重鎖死。',
     limits: [
-      '目前僅驗證組織法條文與單筆公開會議首頁，尚未建立即時在任名冊與逐案表決管線。',
+      '在任人數來自 2026-12-15 的官網快照，尚未建立每日自動更新與逐案表決管線。',
       '通用門檻算術不等於正式法律效力判定；分母解釋存在爭議時一律標示未知。',
     ],
   },
@@ -47,7 +48,7 @@ const RISKS = [
     num: '02',
     title: '憲法救濟失能風險',
     domain: '司法救濟・憲法法庭（大法官）',
-    status: '? 現況待查',
+    status: '? 現任人數未知',
     statusType: 'unknown',
     focus: '追蹤大法官在任人數與評議／宣告門檻，檢視憲政爭議最終救濟網是否暢通。',
     question: '當憲法法庭因缺額或門檻變動無法做成裁判時，憲政爭議還剩下哪些合法修復路徑？',
@@ -63,20 +64,22 @@ const RISKS = [
       '案件審理時間較長或合憲判決結果不符合特定立場，不等於司法救濟失能。',
     ],
     indicators: [
-      { name: '大法官在任人數與任期時間線', state: '? 待查核接入', stateType: 'unknown', note: '待建立以司法院公告為準之可追溯時間軸。' },
-      { name: '現行評議與宣告法定門檻', state: '? 待逐條核對', stateType: 'unknown', note: '待核對最新修正條文、生效日期與相關憲法判決（釋字 632、113 憲判 9 等）。' },
+      { name: '憲法所定人數與任期', state: '✓ 真實 · 法源', stateType: 'ok', note: '憲法增修條文第 5 條：大法官 15 人，任期 8 年，個別計算，不得連任。' },
+      { name: '現任大法官人數', state: '? 未知', stateType: 'unknown', note: '2026-12-15 無法連上司法院憲法法庭網站取得名冊；最近一筆官方數字是 2025-12-19 判決摘要所載的 8 人，之後是否變動未核實。' },
+      { name: '評議與宣告門檻', state: '? 適用門檻未知', stateType: 'unknown', note: '憲法訴訟法第 30 條條文（現有總額 2/3 參與、不得低於 10 人）與 114 年憲判字第 1 號（宣告部分規定失效）並存，各方見解不同；本站不判斷何者適用。' },
       { name: '跨機關救濟依賴模型', state: '✓ 合成模型就緒', stateType: 'ok', note: '已納入多機關憲政連鎖模擬器，可實測救濟網斷裂效應。' },
     ],
     sources: [
       { label: '司法院憲法法庭官方網站', url: 'https://cons.judicial.gov.tw/' },
-      { label: '全國法規資料庫（憲法訴訟法）', url: 'https://law.moj.gov.tw/' },
+      { label: '全國法規資料庫（憲法訴訟法）', url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030159' },
+      { label: '114 年憲判字第 1 號判決摘要（司法院）', url: 'https://www.judicial.gov.tw/tw/cp-1887-1463845-a7c4a-1.html' },
       { label: '德國基本法第 93 條（比較法參考）', url: 'https://www.gesetze-im-internet.de/gg/art_93.html' },
     ],
     simScenario: 'cec-court-lock',
     simTitle: '實測「大法官缺額 × 中選會」雙重鎖死效應',
     simDesc: '在多機關模擬器中觀察：當大法官跌破假設評議門檻時，獨立機關的爭議為何會失去最終憲法救濟網。',
     limits: [
-      '尚未逐條核對並接入最新憲法訴訟法修正後之實際收案與裁判統計。',
+      '現任人數查不到官方名冊，保留未知；尚未接入實際收案與裁判統計。',
       '比較法案例（如德國 2024 憲法法院改革）須明示兩院制差異，不可直接照搬套用於台灣。',
     ],
   },
@@ -102,7 +105,8 @@ const RISKS = [
     ],
     indicators: [
       { name: '立法院官方資料目錄與授權', state: '✓ 已核目錄', stateType: 'ok', note: '已查核 ID20 / ID46 欄位與政府資料開放授權第 1 版。' },
-      { name: '實測 API JSON 匹配率與缺值', state: '? 待雲端實測', stateType: 'unknown', note: '受限於測試環境網路，尚未實測 ID20/ID46 實際匹配率。' },
+      { name: 'ID46 JSON 實際讀取', state: '✓ 真實 · 2026-12-15', stateType: 'ok', note: '第 11 屆第 5 會期樣本回傳 dataList，含屆別、會期、會議編號、議案編號、案由與文件連結；授權為政府資料開放授權條款第 1 版。' },
+      { name: '議案編號匹配率與缺值', state: '? 未知', stateType: 'unknown', note: '目前只用瀏覽器讀取樣本，尚未批次抓取，也未與 ID20 計算匹配率。' },
       { name: '報告事項（ID23）與討論決議（ID24）對照鍵', state: '? 待補對照證據', stateType: 'unknown', note: '公開欄位未列 billNo，不可假設直接關聯。' },
     ],
     sources: [
@@ -114,7 +118,7 @@ const RISKS = [
     simTitle: '比較正常程序與僵局情境下的憲政連動',
     simDesc: '進入憲政連鎖模擬器，對照正常審議與逾期未表決在不同機關組合下的系統影響。',
     limits: [
-      '尚未完成官方 JSON 端點小樣本抓取與欄位完整性自動化檢驗。',
+      '已用瀏覽器讀到 ID46 樣本，但專案命令列網路連不到立法院網站，自動抓取與欄位完整性檢驗尚未建立。',
       '衍生平台（如民間或國會辦公室整理站）僅列候選參考，須回溯立法院原始公報核對。',
     ],
   },
@@ -143,7 +147,7 @@ const RISKS = [
     indicators: [
       { name: '大法官 × 中選會 × NCC 連鎖引擎', state: '✓ 已實作驗證', stateType: 'ok', note: '已建立 7 組合成連鎖情境並通過自動化政黨對稱測試。' },
       { name: '5 種合法備援利弊比較框架', state: '✓ 已建置完成', stateType: 'ok', note: '涵蓋正當性、獨立性、落日條件與濫用風險。' },
-      { name: '各機關真實即時在任與提名進度', state: '? 待接入實況', stateType: 'unknown', note: '目前僅供合成壓力測試，不代表真實機關現況。' },
+      { name: '各機關真實在任人數', state: '◆ 部分接入 · 2026-12-15', stateType: 'ready', note: 'NCC 在任 0 / 7（真實）、中選會官網列 8 人（真實）、大法官現任人數未知。模擬器數值仍是合成情境，見雷達頁「機關現況快照」。' },
     ],
     sources: [
       { label: '系統性民主風險研究紀錄（RESEARCH.md）', url: 'https://github.com/seasu/democratic-risk-engine/blob/main/RESEARCH.md' },
@@ -182,6 +186,7 @@ const RISKS = [
     indicators: [
       { name: '跨領域預算風險監測研究框架', state: '✓ 研究方法已定', stateType: 'ok', note: '已確認首案為「公共資訊可及性」與雙向證據準則。' },
       { name: '115 / 116 年度官方預算審議與凍結明細', state: '? 待逐筆查核', stateType: 'unknown', note: '新聞轉載數字未逐筆核對官方文件，不列為事實。' },
+      { name: 'NCC 115 年度基本行政經費', state: '◇ 機關自述', stateType: 'unknown', note: 'NCC 2026-08-17 新聞稿稱 8 至 12 月基本行政維持經費 5,782.3 萬元遭全數刪除；尚未比對立法院議決與預算書。' },
       { name: '實際服務觸及與替代渠道證據', state: '? 待建立首案', stateType: 'unknown', note: '待建立首筆來源可追溯之預算事件與功能影響紀錄。' },
     ],
     sources: [
@@ -420,6 +425,10 @@ function handleRoute() {
     openRiskDetail(hash.slice(1), false);
     return;
   }
+  if (hash === '#reality') {
+    setView('radar', { scrollTarget: '#reality' });
+    return;
+  }
   if (hash === '#lab' || hash === '#stress-lab') {
     setView('lab');
     return;
@@ -491,41 +500,123 @@ window.addEventListener('pageshow', refreshShortcut);
 window.addEventListener('storage', refreshShortcut);
 
 /* ===========================================================
-   3. Official Evidence Loader (with clean offline fallback)
+   3. Official Snapshot + Evidence Loader (with clean offline fallback)
    =========================================================== */
+const STATUS_TYPES = { '真實': 'real', '假設': 'assumed', '未知': 'unknown' };
+const VERIFICATION_LABELS = {
+  source_checked: '已核對官方原文',
+  corroborated: '已交叉核對',
+  disputed: '有爭議',
+  unverified: '尚未核實',
+  unknown: '查不到',
+};
+
+async function fetchJson(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(url + ' unavailable');
+  return response.json();
+}
+
+function renderSnapshot(snapshot) {
+  const listEl = document.getElementById('reality-list');
+  const statusEl = document.getElementById('reality-status');
+  const evidenceById = new Map(snapshot.evidence.map(record => [record.id, record]));
+  const cards = snapshot.organs.map(organ => {
+    const card = document.createElement('article');
+    card.className = 'reality-card';
+    card.dataset.organ = organ.id;
+    const title = document.createElement('h3');
+    title.textContent = organ.name;
+    const rows = document.createElement('dl');
+    rows.className = 'reality-rows';
+    for (const row of organ.rows) {
+      const wrap = document.createElement('div');
+      wrap.className = 'reality-row';
+      wrap.dataset.status = STATUS_TYPES[row.status] ?? 'unknown';
+      const label = document.createElement('dt');
+      label.textContent = row.label;
+      const value = document.createElement('dd');
+      value.textContent = row.value;
+      const meta = document.createElement('dd');
+      meta.className = 'reality-meta';
+      const badge = document.createElement('span');
+      badge.className = 'reality-badge';
+      badge.textContent = row.asOf ? `${row.status} · ${row.asOf}` : row.status;
+      meta.append(badge);
+      const sourced = row.evidenceIds.map(id => evidenceById.get(id)).find(record => record && record.source);
+      const link = document.createElement('a');
+      if (sourced) {
+        link.href = sourced.source.url;
+        link.textContent = `${sourced.source.publisher} ↗`;
+      } else {
+        link.href = '#research';
+        link.textContent = '查過哪些地方';
+      }
+      meta.append(link);
+      wrap.append(label, value, meta);
+      rows.append(wrap);
+    }
+    card.append(title, rows);
+    return card;
+  });
+  listEl.replaceChildren(...cards);
+  statusEl.textContent = `快照日期 ${snapshot.snapshotDate}。人數會變動，請以官方來源為準。`;
+}
+
+function renderEvidenceRecord(record) {
+  const details = document.createElement('details');
+  details.id = 'ev-' + record.id;
+  const summary = document.createElement('summary');
+  summary.textContent = record.source ? record.source.locator : '查不到官方來源（標示未知）';
+  const claim = document.createElement('p');
+  claim.textContent = record.claim;
+  const metadata = document.createElement('p');
+  metadata.className = 'ev-meta';
+  const verification = VERIFICATION_LABELS[record.verification] ?? record.verification;
+  metadata.textContent = record.source
+    ? [verification, record.source.publisher, record.source.version, record.source.retrievedOn + ' 查閱'].filter(Boolean).join(' · ')
+    : verification;
+  const limits = document.createElement('ul');
+  for (const note of record.limitations) {
+    const item = document.createElement('li');
+    item.textContent = note;
+    limits.append(item);
+  }
+  details.append(summary, claim, metadata, limits);
+  if (record.source) {
+    const original = document.createElement('a');
+    original.href = record.source.url;
+    original.textContent = '查閱官方原文';
+    details.append(original);
+  }
+  return details;
+}
+
 async function showEvidence() {
   const status = document.getElementById('evidence-status');
   const listEl = document.getElementById('evidence-list');
-  try {
-    const response = await fetch('../journey/evidence.json');
-    if (!response.ok) throw new Error('Evidence unavailable');
-    const records = await response.json();
-    const entries = records.map(record => {
-      const details = document.createElement('details');
-      const summary = document.createElement('summary');
-      summary.textContent = record.source.locator;
-      const claim = document.createElement('p');
-      claim.textContent = record.claim;
-      const metadata = document.createElement('p');
-      metadata.className = 'ev-meta';
-      metadata.textContent = [record.source.publisher, record.source.version, record.source.retrievedOn + ' 查閱'].join(' · ');
-      const limits = document.createElement('ul');
-      for (const note of record.limitations) {
-        const item = document.createElement('li');
-        item.textContent = note;
-        limits.append(item);
-      }
-      const original = document.createElement('a');
-      original.href = record.source.url;
-      original.textContent = '查閱官方原文';
-      details.append(summary, claim, metadata, limits, original);
-      return details;
-    });
-    listEl.replaceChildren(...entries);
-    status.textContent = entries.length ? `已收錄 ${entries.length} 筆官方法源與會議紀錄` : '目前沒有來源紀錄。';
-  } catch {
-    status.textContent = '暫時無法讀取來源紀錄，可直接查閱下方官方來源。';
+  const [snapshotResult, journeyResult] = await Promise.allSettled([
+    fetchJson('institutions.json'),
+    fetchJson('../journey/evidence.json'),
+  ]);
+
+  if (snapshotResult.status === 'fulfilled') {
+    renderSnapshot(snapshotResult.value);
+  } else {
+    document.getElementById('reality-status').textContent = '暫時無法讀取機關現況快照，可直接查閱各風險頁的官方來源。';
   }
+
+  const records = [
+    ...(snapshotResult.status === 'fulfilled' ? snapshotResult.value.evidence : []),
+    ...(journeyResult.status === 'fulfilled' ? journeyResult.value : []),
+  ];
+  if (!records.length) {
+    status.textContent = '暫時無法讀取來源紀錄，可直接查閱下方官方來源。';
+    return;
+  }
+  listEl.replaceChildren(...records.map(renderEvidenceRecord));
+  const unknown = records.filter(record => !record.source).length;
+  status.textContent = `已收錄 ${records.length} 筆來源紀錄` + (unknown ? `，其中 ${unknown} 筆查不到來源、標示未知` : '');
 }
 showEvidence();
 
