@@ -1,0 +1,784 @@
+{
+  "snapshotDate": "2026-12-15",
+  "note": "機關現況快照。每一列都標示「真實／假設／未知」與日期，並指向下方 evidence 紀錄；evidence 紀錄遵守 prototype/evidence.schema.json。本檔只存人數、條文與日期，不存個人姓名。",
+  "organs": [
+    {
+      "id": "cec",
+      "name": "中央選舉委員會",
+      "riskId": "risk-cec",
+      "rows": [
+        {
+          "label": "法定委員人數",
+          "value": "9 至 11 人（任期 4 年，得連任一次）",
+          "status": "真實",
+          "asOf": "2026-12-04",
+          "evidenceIds": [
+            "cec-organisation-law-2026-12"
+          ]
+        },
+        {
+          "label": "官網列出的委員",
+          "value": "8 人（主任委員 1、委員 7；未列副主任委員）",
+          "status": "真實",
+          "asOf": "2026-12-15",
+          "evidenceIds": [
+            "cec-commissioners-listed-2026-12",
+            "cec-appointments-2026-04"
+          ]
+        },
+        {
+          "label": "低於組織法下限（9 人）的起始日",
+          "value": "2026-04-27 任命後為 8 人，仍低於下限；2025-11-03 有 6 人任期屆滿，之後到 2026-04-27 之間的在任人數查不到，所以起始日未知",
+          "status": "未知",
+          "asOf": null,
+          "evidenceIds": [
+            "cec-meeting-622-acting-chair",
+            "cec-appointments-2026-04"
+          ]
+        },
+        {
+          "label": "下一批任期屆滿",
+          "value": "2027-11-03（4 人，依提名文件所載任期推估）",
+          "status": "假設",
+          "asOf": "2026-12-15",
+          "evidenceIds": [
+            "cec-nomination-terms-2023"
+          ]
+        },
+        {
+          "label": "一般會議門檻",
+          "value": "全體委員 1/2 以上出席、出席委員過半數同意",
+          "status": "真實",
+          "asOf": "2026-12-04",
+          "evidenceIds": [
+            "cec-organisation-law-2026-12"
+          ]
+        },
+        {
+          "label": "重大爭議案件門檻",
+          "value": "全體委員 2/3 以上出席、委員總額過半數同意",
+          "status": "真實",
+          "asOf": "2026-12-04",
+          "evidenceIds": [
+            "cec-organisation-law-2026-12"
+          ]
+        },
+        {
+          "label": "「全體委員」以法定或在任人數計算",
+          "value": "官方函釋原文尚未取得",
+          "status": "未知",
+          "asOf": null,
+          "evidenceIds": []
+        }
+      ]
+    },
+    {
+      "id": "court",
+      "name": "憲法法庭（大法官）",
+      "riskId": "risk-court",
+      "rows": [
+        {
+          "label": "憲法所定人數",
+          "value": "15 人（任期 8 年，個別計算，不得連任）",
+          "status": "真實",
+          "asOf": "2026-12-04",
+          "evidenceIds": [
+            "court-constitution-seats"
+          ]
+        },
+        {
+          "label": "在任大法官人數（官方最近一筆）",
+          "value": "8 人（2024 年 11 月至 2026 年 7 月）",
+          "status": "真實",
+          "asOf": "2026-07-31",
+          "evidenceIds": [
+            "court-justices-count-2026-07",
+            "court-judgment-114-1"
+          ]
+        },
+        {
+          "label": "低於憲法所定人數（15 人）的期間",
+          "value": "自 2024-11-01 起在任 8 人；官方數字只到 2026 年 7 月，之後未知",
+          "status": "真實",
+          "asOf": "2026-07-31",
+          "evidenceIds": [
+            "court-justices-count-2026-07",
+            "court-judgment-114-1"
+          ]
+        },
+        {
+          "label": "現任大法官人數（2026 年 8 月以後）",
+          "value": "查不到 2026 年 8 月以後的官方人數",
+          "status": "未知",
+          "asOf": null,
+          "evidenceIds": [
+            "court-current-count-unknown"
+          ]
+        },
+        {
+          "label": "憲法訴訟法第 30 條條文",
+          "value": "現有總額 2/3 以上參與評議、過半數同意；參與評議不得低於 10 人、宣告違憲不得低於 9 人",
+          "status": "真實",
+          "asOf": "2026-12-04",
+          "evidenceIds": [
+            "court-procedure-act-art30"
+          ]
+        },
+        {
+          "label": "114 年憲判字第 1 號",
+          "value": "2025-12-19 發布，主文宣告第 30 條第 2 項等規定違憲、自判決公告日起失效",
+          "status": "真實",
+          "asOf": "2025-12-19",
+          "evidenceIds": [
+            "court-judgment-114-1"
+          ]
+        },
+        {
+          "label": "目前實際適用的評議門檻",
+          "value": "條文與判決並存，各方見解不同；本站不判斷何者適用",
+          "status": "未知",
+          "asOf": null,
+          "evidenceIds": [
+            "court-procedure-act-art30",
+            "court-judgment-114-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncc",
+      "name": "國家通訊傳播委員會",
+      "riskId": "risk-cascade",
+      "rows": [
+        {
+          "label": "法定委員人數",
+          "value": "7 人（任期 4 年，得連任一次）",
+          "status": "真實",
+          "asOf": "2026-12-04",
+          "evidenceIds": [
+            "ncc-organisation-law"
+          ]
+        },
+        {
+          "label": "在任委員",
+          "value": "0 人（NCC 稱自 2026 年 8 月起無委員在任；2026-12-15 委員簡介頁顯示 0 筆）",
+          "status": "真實",
+          "asOf": "2026-12-15",
+          "evidenceIds": [
+            "ncc-no-commissioners-2026-08",
+            "ncc-commissioner-page-empty"
+          ]
+        },
+        {
+          "label": "低於決議門檻（委員總額過半，即 4 人）的期間",
+          "value": "至少自 2026 年 8 月起在任 0 人；2026-12-15 核對時仍為 0 人",
+          "status": "真實",
+          "asOf": "2026-12-15",
+          "evidenceIds": [
+            "ncc-no-commissioners-2026-08",
+            "ncc-commissioner-page-empty",
+            "ncc-organisation-law"
+          ]
+        },
+        {
+          "label": "委員會議決議門檻",
+          "value": "委員總額過半數同意",
+          "status": "真實",
+          "asOf": "2026-12-04",
+          "evidenceIds": [
+            "ncc-organisation-law"
+          ]
+        },
+        {
+          "label": "目前機關代表",
+          "value": "行政院 2026-08-13 指派主任秘書為機關代表人，維持基本運作（NCC 新聞稿所述）",
+          "status": "真實",
+          "asOf": "2026-08-17",
+          "evidenceIds": [
+            "ncc-no-commissioners-2026-08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ly",
+      "name": "立法院開放資料",
+      "riskId": "risk-leg",
+      "rows": [
+        {
+          "label": "委員會審議之議案（ID46）JSON",
+          "value": "可讀取；第 11 屆第 5 會期樣本回傳 dataList，欄位含屆別、會期、會議編號、議案編號、案由與文件連結",
+          "status": "真實",
+          "asOf": "2026-12-15",
+          "evidenceIds": [
+            "ly-opendata-id46-sample"
+          ]
+        },
+        {
+          "label": "授權",
+          "value": "政府資料開放授權條款第 1 版（需顯名）",
+          "status": "真實",
+          "asOf": "2026-12-15",
+          "evidenceIds": [
+            "ly-opendata-id46-sample"
+          ]
+        },
+        {
+          "label": "議案編號匹配率與缺值",
+          "value": "尚未批次抓取與計算",
+          "status": "未知",
+          "asOf": null,
+          "evidenceIds": []
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "name": "預算與公共資訊",
+      "riskId": "risk-budget",
+      "rows": [
+        {
+          "label": "NCC 115 年度基本行政經費",
+          "value": "NCC 稱 8 至 12 月「基本行政工作維持」經費 5,782.3 萬元遭全數刪除（機關說法，未比對預算書）",
+          "status": "假設",
+          "asOf": "2026-08-17",
+          "evidenceIds": [
+            "ncc-budget-claim-2026-08"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "cec-organisation-law-2026-12",
+      "kind": "fact",
+      "claim": "中選會組織法第 3 條規定置委員 9 至 11 人，由行政院院長提名、經立法院同意後任命，任期 4 年，得連任一次，同一黨籍不得超過委員總額三分之一；第 7 條規定一般會議須全體委員二分之一以上出席、出席委員過半數同意，重大爭議案件須全體委員三分之二以上出席、委員總額過半數同意。",
+      "asOf": "2026-12-04",
+      "verification": "source_checked",
+      "source": {
+        "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0000153",
+        "publisher": "法務部全國法規資料庫",
+        "retrievedOn": "2026-12-15",
+        "locator": "中央選舉委員會組織法第 3、4、7 條",
+        "version": "2009-06-10 公布，資料庫整編至 2026-12-04",
+        "publishedOn": "2009-06-10",
+        "license": null
+      },
+      "limitations": [
+        "條文本身不說明「全體委員」以法定總額或在任人數計算；官方函釋原文尚未取得。"
+      ],
+      "counterEvidenceIds": [],
+      "supersedes": null
+    },
+    {
+      "id": "cec-commissioners-listed-2026-12",
+      "kind": "fact",
+      "claim": "中選會官網「委員簡介」頁於 2026-12-15 列出 8 位委員：主任委員 1 位、委員 7 位，未列副主任委員。",
+      "asOf": "2026-12-15",
+      "verification": "source_checked",
+      "source": {
+        "url": "https://web.cec.gov.tw/central/article/62301",
+        "publisher": "中央選舉委員會",
+        "retrievedOn": "2026-12-15",
+        "locator": "中選會官網 委員簡介",
+        "version": null,
+        "publishedOn": null,
+        "license": null
+      },
+      "limitations": [
+        "頁面沒有標示更新日期，也沒有列出各委員的任期起訖。",
+        "8 人低於組織法所定 9 人下限，這只是人數比較，不代表本站對會議效力的法律判斷。",
+        "尚未對照總統府公報的任命令。"
+      ],
+      "counterEvidenceIds": [],
+      "supersedes": null
+    },
+    {
+      "id": "cec-appointments-2026-04",
+      "kind": "fact",
+      "claim": "行政院 2026-04-27 新聞稿表示，完成任命中選會主任委員與 3 位委員後，中選會委員共 8 人。",
+      "asOf": "2026-04-27",
+      "verification": "source_checked",
+      "source": {
+        "url": "https://www.ey.gov.tw/Page/9277F759E41CCD91/b7cf93e0-6996-427e-86a8-aa1d27c2212b",
+        "publisher": "行政院",
+        "retrievedOn": "2026-12-15",
+        "locator": "行政院新聞稿（2026-04-27）",
+        "version": null,
+        "publishedOn": "2026-04-27",
+        "license": null
+      },
+      "limitations": [
+        "新聞稿是機關說明，不是任命令本文。",
+        "之後是否有人員異動，需以中選會名冊與總統府公報再確認。"
+      ],
+      "counterEvidenceIds": [],
+      "supersedes": null
+    },
+    {
+      "id": "cec-meeting-622-acting-chair",
+      "kind": "fact",
+      "claim": "中選會公告第 622 次委員會議由現任委員互推代理主任委員，並記載主任委員、副主任委員及 4 位委員任期於 2025-11-03 屆滿。",
+      "asOf": "2025-11-03",
+      "verification": "source_checked",
+      "source": {
+        "url": "https://web.cec.gov.tw/central/article/61719",
+        "publisher": "中央選舉委員會",
+        "retrievedOn": "2026-12-15",
+        "locator": "中選會公告（第 622 次委員會議）",
+        "version": null,
+        "publishedOn": null,
+        "license": null
+      },
+      "limitations": [
+        "頁面沒有顯示發布日期，只能確定任期屆滿日。",
+        "這是 2025 年底的歷史狀態，不代表目前人數。"
+      ],
+      "counterEvidenceIds": [],
+      "supersedes": null
+    },
+    {
+      "id": "cec-nomination-terms-2023",
+      "kind": "interpretation",
+      "claim": "行政院 2023 年 8 月提名中選會委員的資料，所列任期為 2023-11-04 至 2027-11-03；中選會官網 2026-12 名單中有 4 人見於該提名資料，因此推估這 4 人任期於 2027-11-03 屆滿。",
+      "asOf": "2026-12-15",
+      "verification": "unverified",
+      "source": {
+        "url": "https://www.ey.gov.tw/File/CBD43EEA9DD0682C?A=C",
+        "publisher": "行政院",
+        "retrievedOn": "2026-12-15",
+        "locator": "行政院提名中選會委員名單（資料時間 112 年 8 月）",
+        "version": null,
+        "publishedOn": null,
+        "license": null
+      },
+      "limitations": [
+        "提名文件所載任期不等於實際任命令；尚未對照總統府公報。",
+        "本站只記錄人數與日期，不在資料檔保存個人姓名。"
+      ],
+      "counterEvidenceIds": [],
+      "supersedes": null
+    },
+    {
+      "id": "court-constitution-seats",
+      "kind": "fact",
+      "claim": "憲法增修條文第 5 條規定司法院設大法官 15 人，由總統提名、經立法院同意任命；大法官任期 8 年，不分屆次、個別計算，並不得連任。",
+      "asOf": "2026-12-04",
+      "verification": "source_checked",
+      "source": {
+        "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000002",
+        "publisher": "法務部全國法規資料庫",
+        "retrievedOn": "2026-12-15",
+        "locator": "中華民國憲法增修條文第 5 條",
+        "version": "2005-06-10 修正，資料庫整編至 2026-12-04",
+        "publishedOn": "2005-06-10",
+        "license": null
+      },
+      "limitations": [
+        "憲法所定人數不等於任一日期的實際在任人數。"
+      ],
+      "counterEvidenceIds": [],
+      "supersedes": null
+    },
+    {
+      "id": "court-procedure-act-art30",
+      "kind": "fact",
+      "claim": "全國法規資料庫所載憲法訴訟法第 30 條：判決應經大法官現有總額三分之二以上參與評議、過半數同意；參與評議人數不得低於 10 人，宣告違憲之同意人數不得低於 9 人。",
+      "asOf": "2026-12-04",
+      "verification": "source_checked",
+      "source": {
+        "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030159",
+        "publisher": "法務部全國法規資料庫",
+        "retrievedOn": "2026-12-15",
+        "locator": "憲法訴訟法第 30 條",
+        "version": "2025-01-23 修正，資料庫整編至 2026-12-04",
+        "publishedOn": "2025-01-23",
+        "license": null
+      },
+      "limitations": [
+        "資料庫頁面未註記失效，但 114 年憲判字第 1 號判決宣告部分規定失效；兩者並存，本站不判斷何者適用。"
+      ],
+      "counterEvidenceIds": [
+        "court-judgment-114-1"
+      ],
+      "supersedes": null
+    },
+    {
+      "id": "court-judgment-114-1",
+      "kind": "formal_decision",
+      "claim": "司法院 2025-12-19 發布 114 年憲判字第 1 號判決摘要：主文宣告憲法訴訟法第 30 條第 2 項等規定違憲，自判決公告之日起失效。摘要並記載自 2024-11-01 起在任大法官為 8 人。",
+      "asOf": "2025-12-19",
+      "verification": "source_checked",
+      "source": {
+        "url": "https://www.judicial.gov.tw/tw/cp-1887-1463845-a7c4a-1.html",
+        "publisher": "司法院",
+        "retrievedOn": "2026-12-15",
+        "locator": "114 年憲判字第 1 號判決摘要",
+        "version": null,
+        "publishedOn": "2025-12-19",
+        "license": null
+      },
+      "limitations": [
+        "只核對判決摘要，未逐段核對判決全文與意見書。",
+        "這份判決的評議方式與效力在公開討論中有不同見解；本站記錄正式決定的存在，不作法律結論。"
+      ],
+      "counterEvidenceIds": [
+        "court-procedure-act-art30"
+      ],
+      "supersedes": null
+    },
+    {
+      "id": "court-justices-count-2026-07",
+      "kind": "fact",
+      "claim": "司法院憲法法庭「案件收結統計月報」（統計至 115 年 7 月）記載：111 年 1 月至 113 年 10 月大法官人數維持法定總額 15 人；113 年 11 月至 115 年 7 月大法官人數僅為 8 人。",
+      "asOf": "2026-07-31",
+      "verification": "source_checked",
+      "source": {
+        "url": "https://cons.judicial.gov.tw/download/download.aspx?id=509351",
+        "publisher": "司法院憲法法庭",
+        "retrievedOn": "2026-12-15",
+        "locator": "憲法法庭案件收結統計月報（統計期間 111 年 1 月至 115 年 7 月）",
+        "version": null,
+        "publishedOn": null,
+        "license": null
+      },
+      "limitations": [
+        "透過網頁抓取工具讀到該檔的存放副本，抓取時間未標示；憲法法庭網站本身在 2026-12-15 連線逾時，無法開啟原頁面再核對。",
+        "月報只到 2026 年 7 月，8 月以後的人數另列為未知。",
+        "政治人物與新聞的公開說法只當搜尋線索，這筆人數以司法院統計月報為準。"
+      ],
+      "counterEvidenceIds": [],
+      "supersedes": null
+    },
+    {
+      "id": "court-current-count-unknown",
+      "kind": "fact",
+      "claim": "截至 2026-12-15，本站找不到 2026 年 8 月以後司法院公布的大法官人數，因此這段期間標為未知。",
+      "asOf": null,
+      "verification": "unknown",
+      "source": null,
+      "limitations": [
+        "2026-12-15 嘗試開啟司法院憲法法庭網站（cons.judicial.gov.tw）的大法官介紹頁，連線逾時。",
+        "搜尋司法院、總統府網站與 2026 年新聞，未找到 2026 年 8 月以後有大法官任命或卸任的官方消息；查不到不等於沒有變動。",
+        "最近一筆官方數字是憲法法庭統計月報所載 2026 年 7 月的 8 人。"
+      ],
+      "counterEvidenceIds": [],
+      "supersedes": null
+    },
+    {
+      "id": "ncc-organisation-law",
+      "kind": "fact",
+      "claim": "國家通訊傳播委員會組織法第 4 條規定置委員 7 人，均為專任，任期 4 年，得連任一次，由行政院院長提名、經立法院同意後任命；第 10 條規定委員會議之決議，應以委員總額過半數之同意行之。",
+      "asOf": "2026-12-04",
+      "verification": "source_checked",
+      "source": {
+        "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=P0000008",
+        "publisher": "法務部全國法規資料庫",
+        "retrievedOn": "2026-12-15",
+        "locator": "國家通訊傳播委員會組織法第 4、10 條",
+        "version": "2024-11-27 修正，資料庫整編至 2026-12-04",
+        "publishedOn": "2024-11-27",
+        "license": null
+      },
+      "limitations": [
+        "法定人數不等於任一日期的實際在任人數。"
+      ],
+      "counterEvidenceIds": [],
+      "supersedes": null
+    },
+    {
+      "id": "ncc-no-commissioners-2026-08",
+      "kind": "fact",
+      "claim": "NCC 2026-08-17 新聞稿表示，自 2026 年 8 月起該會無委員在任；行政院於 2026-08-13 指派主任秘書為機關代表人，維持基本運作。",
+      "asOf": "2026-08-17",
+      "verification": "corroborated",
+      "source": {
+        "url": "https://www.ncc.gov.tw/chncc/app/data/view?module=news&id=50&serno=cb75274b-7347-47ca-8ae1-132c9f47f7bc",
+        "publisher": "國家通訊傳播委員會",
+        "retrievedOn": "2026-12-15",
+        "locator": "NCC 新聞稿（2026-08-17）",
+        "version": null,
+        "publishedOn": "2026-08-17",
+        "license": null
+      },
+      "limitations": [
+        "新聞稿是機關說明；行政院指派文件本文尚未核對。",
+        "2026-12-15 另以 NCC 委員簡介頁交叉核對，見 ncc-commissioner-page-empty。"
+      ],
+      "counterEvidenceIds": [],
+      "supersedes": null
+    },
+    {
+      "id": "ncc-commissioner-page-empty",
+      "kind": "fact",
+      "claim": "NCC 官網「委員簡介」頁於 2026-12-15 顯示「共有 0 筆」。",
+      "asOf": "2026-12-15",
+      "verification": "source_checked",
+      "source": {
+        "url": "https://www.ncc.gov.tw/chncc/app/data/list_pic?id=779",
+        "publisher": "國家通訊傳播委員會",
+        "retrievedOn": "2026-12-15",
+        "locator": "NCC 官網 委員簡介",
+        "version": null,
+        "publishedOn": null,
+        "license": null
+      },
+      "limitations": [
+        "單看頁面筆數無法排除網站資料未更新，所以需與 NCC 新聞稿一起看。"
+      ],
+      "counterEvidenceIds": [],
+      "supersedes": null
+    },
+    {
+      "id": "ncc-budget-claim-2026-08",
+      "kind": "claim",
+      "claim": "NCC 2026-08-17 新聞稿稱，115 年度 8 至 12 月「基本行政工作維持」經費 5,782.3 萬元（約 56%）遭立法院全數刪除。",
+      "asOf": "2026-08-17",
+      "verification": "unverified",
+      "source": {
+        "url": "https://www.ncc.gov.tw/chncc/app/data/view?module=news&id=50&serno=cb75274b-7347-47ca-8ae1-132c9f47f7bc",
+        "publisher": "國家通訊傳播委員會",
+        "retrievedOn": "2026-12-15",
+        "locator": "NCC 新聞稿（2026-08-17）",
+        "version": null,
+        "publishedOn": "2026-08-17",
+        "license": null
+      },
+      "limitations": [
+        "這是機關自己的說法，尚未比對立法院議決與法定預算書。",
+        "刪減與凍結、後續追加預算需分開核對，不能由此推定功能受損程度。"
+      ],
+      "counterEvidenceIds": [],
+      "supersedes": null
+    },
+    {
+      "id": "ly-opendata-id46-sample",
+      "kind": "fact",
+      "claim": "2026-12-15 以瀏覽器讀取立法院開放資料 ID46「委員會審議之議案」：term=11&sessionPeriod=05 的 JSON 回傳 dataList，每筆含 term、sessionPeriod、meetingNo、billNo、billName、docUrl、selectTerm；term=11&sessionPeriod=01&sessionTimes=01 回傳空的 dataList。資料集頁標示共 68,470 筆、每日更新，最近更新 2026-12-15 03:57，授權為政府資料開放授權條款第 1 版。",
+      "asOf": "2026-12-15",
+      "verification": "source_checked",
+      "source": {
+        "url": "https://data.ly.gov.tw/getds.action?id=46",
+        "publisher": "立法院開放資料服務平台",
+        "retrievedOn": "2026-12-15",
+        "locator": "資料集 ID46 委員會審議之議案（API：/odw/ID46Action.action）",
+        "version": "資料集更新時間 2026-12-15 03:57:25",
+        "publishedOn": null,
+        "license": "政府資料開放授權條款第 1 版"
+      },
+      "limitations": [
+        "本專案的命令列網路無法連到 data.ly.gov.tw，這次只能用雲端瀏覽器讀取，尚未建立自動抓取。",
+        "單一會期回應約 120 萬字元，尚未計算筆數、缺值率或與 ID20 提案資料的匹配率。",
+        "空回應的參數組合原因未確認，不代表該會期沒有審議。"
+      ],
+      "counterEvidenceIds": [],
+      "supersedes": null
+    },
+    {
+      "id": "law-history-unread",
+      "kind": "fact",
+      "claim": "截至 2026-12-15，本站未能讀取全國法規資料庫的法規「沿革」頁，所以中選會組織法、NCC 組織法與憲法訴訟法在現行版本之前的修正日期與修正內容標為未知。",
+      "asOf": null,
+      "verification": "unknown",
+      "source": null,
+      "limitations": [
+        "2026-12-15 以網頁抓取工具開啟沿革頁，被該網站的自動存取規則拒絕；所有條文頁可讀，只能看到現行版本的公布或修正日期。",
+        "查不到修正紀錄不等於沒有修正；需改用人工查閱或立法院公報核對。"
+      ],
+      "counterEvidenceIds": [],
+      "supersedes": null
+    }
+  ],
+  "timelineNote": "時間線只列已收錄來源紀錄可支持的日期；人事（staffing）與規則（rule）分開標示。日期精度為日或月（precision），查不到的日期填 null 並標未知。",
+  "timeline": [
+    {
+      "organ": "court",
+      "type": "staffing",
+      "date": "2024-10",
+      "precision": "month",
+      "event": "統計月報記載 2022 年 1 月至 2024 年 10 月大法官人數維持 15 人",
+      "status": "真實",
+      "evidenceIds": [
+        "court-justices-count-2026-07"
+      ]
+    },
+    {
+      "organ": "court",
+      "type": "staffing",
+      "date": "2024-11-01",
+      "precision": "day",
+      "event": "在任大法官減為 8 人（法定 15 人）",
+      "status": "真實",
+      "evidenceIds": [
+        "court-judgment-114-1",
+        "court-justices-count-2026-07"
+      ]
+    },
+    {
+      "organ": "court",
+      "type": "staffing",
+      "date": null,
+      "precision": null,
+      "event": "2026 年 8 月以後的在任人數查不到官方數字",
+      "status": "未知",
+      "evidenceIds": [
+        "court-current-count-unknown"
+      ]
+    },
+    {
+      "organ": "court",
+      "type": "rule",
+      "date": "2005-06-10",
+      "precision": "day",
+      "event": "憲法增修條文第 5 條現行版本（大法官 15 人、任期 8 年）",
+      "status": "真實",
+      "evidenceIds": [
+        "court-constitution-seats"
+      ]
+    },
+    {
+      "organ": "court",
+      "type": "rule",
+      "date": "2025-01-23",
+      "precision": "day",
+      "event": "憲法訴訟法修正公布（全國法規資料庫所載第 30 條現行條文的版本日期）",
+      "status": "真實",
+      "evidenceIds": [
+        "court-procedure-act-art30"
+      ]
+    },
+    {
+      "organ": "court",
+      "type": "rule",
+      "date": "2025-12-19",
+      "precision": "day",
+      "event": "114 年憲判字第 1 號宣告第 30 條第 2 項等規定失效；與資料庫條文並存，本站不判斷何者適用",
+      "status": "真實",
+      "evidenceIds": [
+        "court-judgment-114-1"
+      ]
+    },
+    {
+      "organ": "court",
+      "type": "rule",
+      "date": null,
+      "precision": null,
+      "event": "憲法訴訟法在 2025-01-23 之前的修正內容尚未讀取",
+      "status": "未知",
+      "evidenceIds": [
+        "law-history-unread"
+      ]
+    },
+    {
+      "organ": "cec",
+      "type": "rule",
+      "date": "2009-06-10",
+      "precision": "day",
+      "event": "中選會組織法公布（所有條文頁未列修正日期）",
+      "status": "真實",
+      "evidenceIds": [
+        "cec-organisation-law-2026-12"
+      ]
+    },
+    {
+      "organ": "cec",
+      "type": "rule",
+      "date": null,
+      "precision": null,
+      "event": "是否另有修正紀錄尚未從沿革頁核對",
+      "status": "未知",
+      "evidenceIds": [
+        "law-history-unread"
+      ]
+    },
+    {
+      "organ": "cec",
+      "type": "staffing",
+      "date": "2025-11-03",
+      "precision": "day",
+      "event": "主任委員、副主任委員及 4 位委員任期屆滿；由現任委員互推代理主任委員",
+      "status": "真實",
+      "evidenceIds": [
+        "cec-meeting-622-acting-chair"
+      ]
+    },
+    {
+      "organ": "cec",
+      "type": "staffing",
+      "date": "2026-04-27",
+      "precision": "day",
+      "event": "行政院稱任命主任委員與 3 位委員後共 8 人（下限 9 人）",
+      "status": "真實",
+      "evidenceIds": [
+        "cec-appointments-2026-04"
+      ]
+    },
+    {
+      "organ": "cec",
+      "type": "staffing",
+      "date": "2027-11-03",
+      "precision": "day",
+      "event": "推估 4 人任期屆滿（依提名文件，未對照任命令）",
+      "status": "假設",
+      "evidenceIds": [
+        "cec-nomination-terms-2023"
+      ]
+    },
+    {
+      "organ": "ncc",
+      "type": "rule",
+      "date": "2024-11-27",
+      "precision": "day",
+      "event": "NCC 組織法修正公布（修正了哪些條文尚未讀取）",
+      "status": "真實",
+      "evidenceIds": [
+        "ncc-organisation-law"
+      ]
+    },
+    {
+      "organ": "ncc",
+      "type": "rule",
+      "date": null,
+      "precision": null,
+      "event": "2024-11-27 修正前後的條文差異尚未核對",
+      "status": "未知",
+      "evidenceIds": [
+        "law-history-unread"
+      ]
+    },
+    {
+      "organ": "ncc",
+      "type": "staffing",
+      "date": "2026-08",
+      "precision": "month",
+      "event": "NCC 稱自 8 月起無委員在任（法定 7 人）",
+      "status": "真實",
+      "evidenceIds": [
+        "ncc-no-commissioners-2026-08"
+      ]
+    },
+    {
+      "organ": "ncc",
+      "type": "staffing",
+      "date": "2026-08-13",
+      "precision": "day",
+      "event": "行政院指派主任秘書為機關代表人，維持基本運作（NCC 新聞稿所述）",
+      "status": "真實",
+      "evidenceIds": [
+        "ncc-no-commissioners-2026-08"
+      ]
+    },
+    {
+      "organ": "ncc",
+      "type": "staffing",
+      "date": "2026-12-15",
+      "precision": "day",
+      "event": "NCC 委員簡介頁顯示 0 筆",
+      "status": "真實",
+      "evidenceIds": [
+        "ncc-commissioner-page-empty"
+      ]
+    }
+  ]
+}

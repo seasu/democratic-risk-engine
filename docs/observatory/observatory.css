@@ -360,6 +360,174 @@ main {
   color: var(--ink-muted);
 }
 
+/* Official snapshot — counts, terms and thresholds with real / assumed / unknown labels */
+.reality {
+  margin-top: 2.4rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--rule);
+}
+
+.reality h2 {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.reality > .muted {
+  margin-bottom: 0.4rem;
+}
+
+#reality-status {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.reality-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.reality-card {
+  min-width: 0;
+  padding: 1rem 1.05rem 0.4rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+}
+
+.reality-card h3 {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.reality-row {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.reality-row dt {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.reality-row dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.reality-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.reality-meta a {
+  font-size: 0.8rem;
+  color: var(--cyan);
+}
+
+.reality-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.reality-row[data-status="real"] .reality-badge {
+  color: var(--ok);
+}
+
+.reality-row[data-status="assumed"] .reality-badge {
+  color: var(--warn);
+}
+
+.reality-row[data-status="unknown"] .reality-badge {
+  color: var(--cyan);
+}
+
+.reality-row[data-status="unknown"] .reality-badge::before {
+  content: "? ";
+}
+
+.reality-row[data-status="real"] .reality-badge::before {
+  content: "✓ ";
+}
+
+.reality-row[data-status="assumed"] .reality-badge::before {
+  content: "◇ ";
+}
+
+/* Per-organ timeline: staffing and rule changes, collapsed by default */
+.reality-timeline {
+  margin: 0.2rem 0 0.6rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.6rem;
+}
+
+.reality-timeline summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--cyan);
+  cursor: pointer;
+}
+
+.reality-timeline summary:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.reality-timeline ol {
+  list-style: none;
+  margin: 0.3rem 0 0;
+  padding: 0;
+}
+
+.reality-timeline li {
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.reality-timeline li p {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.timeline-date {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-right: 0.5rem;
+}
+
+.timeline-type {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.timeline-type::before {
+  content: "· ";
+}
+
+.reality-timeline li[data-status="real"] .reality-badge { color: var(--ok); }
+.reality-timeline li[data-status="assumed"] .reality-badge { color: var(--warn); }
+.reality-timeline li[data-status="unknown"] .reality-badge { color: var(--cyan); }
+.reality-timeline li[data-status="real"] .reality-badge::before { content: "✓ "; }
+.reality-timeline li[data-status="assumed"] .reality-badge::before { content: "◇ "; }
+.reality-timeline li[data-status="unknown"] .reality-badge::before { content: "? "; }
+
 /* 5 Risk Radar Cards — Tonal Elevation, Zero Border Clutter */
 .risk-grid {
   display: grid;
@@ -1569,6 +1737,11 @@ main {
   }
 
   .risk-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .reality-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
   }

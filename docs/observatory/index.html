@@ -90,7 +90,7 @@
 
       <div class="proto-banner" role="note">
         <span class="proto-mark" aria-hidden="true">?</span>
-        <span>研究原型：尚未接入即時官方法定現況，缺證據一律誠實標示「未知」；不對政黨或人物評分。</span>
+        <span>研究原型：機關人數與門檻已接入官方來源快照（2026-12-15 核對），查不到的一律標示「未知」；連鎖模擬器仍是合成情境；不對政黨或人物評分。</span>
       </div>
 
       <div class="radar-toolbar">
@@ -103,6 +103,15 @@
 
       <!-- 5 Concise Risk Radar Cards (rendered & enhanced by observatory.js) -->
       <div class="risk-grid" id="cards"></div>
+
+      <!-- Official snapshot: counts, terms and thresholds from institutions.json -->
+      <section class="reality" id="reality" aria-labelledby="reality-title">
+        <p class="section-kicker" lang="en">Official Snapshot</p>
+        <h2 id="reality-title">機關現況快照</h2>
+        <p class="muted">依官方來源核對的法定人數、在任人數與決議門檻。每一列都標示<strong>真實</strong>（已核對官方來源）、<strong>假設</strong>（依間接資料推估或機關自述）或<strong>未知</strong>（查不到），並附日期與來源。</p>
+        <p id="reality-status" class="muted" role="status">讀取中...</p>
+        <div id="reality-list" class="reality-grid"></div>
+      </section>
     </section>
 
     <!-- ===========================================================
@@ -183,7 +192,7 @@
       <div class="stress-lab" id="stress-lab">
         <p class="section-kicker" lang="en">Constitutional Resilience Cascade Simulator</p>
         <h2 id="lab-title">多機關憲政連鎖模擬器</h2>
-        <p class="muted">同時調整<strong>憲法法庭（大法官）</strong>、<strong>中選會</strong>、<strong>NCC</strong> 在任人數與<strong>公共資訊預算</strong>，觀察單一缺額如何在共同依賴下演變為憲政韌性危機。全數為合成壓力測試假設，非真實機關判定。</p>
+        <p class="muted">同時調整<strong>憲法法庭（大法官）</strong>、<strong>中選會</strong>、<strong>NCC</strong> 在任人數與<strong>公共資訊預算</strong>，觀察單一缺額如何在共同依賴下演變為憲政韌性危機。全數為合成壓力測試假設，非真實機關判定；官方核對的人數見雷達頁的<a href="#reality">機關現況快照</a>。</p>
 
         <!-- Scenario Dropdown + Symmetry Toolbar -->
         <div class="sim-toolbar">
