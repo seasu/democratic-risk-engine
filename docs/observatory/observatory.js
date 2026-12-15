@@ -26,6 +26,7 @@ const RISKS = [
     indicators: [
       { name: '法定編制與任期規範', state: '✓ 已核法源', stateType: 'ok', note: '已查核中選會組織法第 3、4、6、7 條（全國法規資料庫）。' },
       { name: '官網列出的委員人數', state: '✓ 真實 · 2026-12-15', stateType: 'ok', note: '中選會官網委員簡介列出 8 人（主任委員 1、委員 7，未列副主任委員）；行政院 2026-04-27 新聞稿亦稱任命後共 8 人。低於組織法下限 9 人只是人數比較，不是法律效力判斷。' },
+      { name: '低於組織法下限的起始日', state: '? 未知', stateType: 'unknown', note: '2025-11-03 有 6 人任期屆滿，2026-04-27 任命後為 8 人；兩者之間的在任人數查不到，所以何時開始低於 9 人仍未知。時間線見雷達頁「機關現況快照」。' },
       { name: '下一批任期屆滿', state: '◇ 假設 · 2027-11-03', stateType: 'unknown', note: '依行政院 2023 年 8 月提名文件所載任期推估 4 人於 2027-11-03 屆滿；尚未對照總統府公報任命令。' },
       { name: '法定分母官方函釋原文', state: '? 未知', stateType: 'unknown', note: '僅取得二手函釋轉載，「全體委員」以法定或在任人數計算仍保留未知。' },
       { name: '公開會議出席紀錄樣本', state: '✓ 已收錄 1 筆', stateType: 'ok', note: '已收錄第 621 次會議首頁出席計數（10 人），不含表決當下細節。' },
@@ -68,6 +69,7 @@ const RISKS = [
       { name: '在任大法官人數', state: '✓ 真實 · 至 2026-07', stateType: 'ok', note: '司法院憲法法庭統計月報記載 2024 年 11 月至 2026 年 7 月大法官人數為 8 人（法定 15 人）。' },
       { name: '2026 年 8 月以後的人數', state: '? 未知', stateType: 'unknown', note: '找不到 8 月以後的官方人數；憲法法庭網站 2026-12-15 連線逾時。查不到不等於沒有變動。' },
       { name: '評議與宣告門檻', state: '? 適用門檻未知', stateType: 'unknown', note: '憲法訴訟法第 30 條條文（現有總額 2/3 參與、不得低於 10 人）與 114 年憲判字第 1 號（宣告部分規定失效）並存，各方見解不同；本站不判斷何者適用。' },
+      { name: '規則變更時間線', state: '◆ 部分接入 · 2026-12-15', stateType: 'ready', note: '雷達頁「機關現況快照」的時間線列出憲法增修條文第 5 條、憲法訴訟法 2025-01-23 修正版本與 114 年憲判字第 1 號；更早的修正紀錄尚未讀取，標為未知。' },
       { name: '跨機關救濟依賴模型', state: '✓ 合成模型就緒', stateType: 'ok', note: '已納入多機關憲政連鎖模擬器，可實測救濟網斷裂效應。' },
     ],
     sources: [
@@ -109,6 +111,7 @@ const RISKS = [
       { name: 'ID46 JSON 實際讀取', state: '✓ 真實 · 2026-12-15', stateType: 'ok', note: '第 11 屆第 5 會期樣本回傳 dataList，含屆別、會期、會議編號、議案編號、案由與文件連結；授權為政府資料開放授權條款第 1 版。' },
       { name: '議案編號匹配率與缺值', state: '? 未知', stateType: 'unknown', note: '目前只用瀏覽器讀取樣本，尚未批次抓取，也未與 ID20 計算匹配率。' },
       { name: '報告事項（ID23）與討論決議（ID24）對照鍵', state: '? 待補對照證據', stateType: 'unknown', note: '公開欄位未列 billNo，不可假設直接關聯。' },
+      { name: '程序繞行（未經委員會審查即進入院會）', state: '? 規則待資料實測', stateType: 'unknown', note: '候選指標：統計未經委員會審查、逕付二讀或不經討論的議案比例，並與歷年同類程序比較。ID20 的議案狀態欄位可能值尚未實測（2026-12-15 試讀失敗），在欄位確認前不寫判斷規則；ID46 查無某案也可能只是資料缺口。' },
     ],
     sources: [
       { label: '立法院開放資料目錄', url: 'https://data.ly.gov.tw/catelog.action' },
@@ -148,12 +151,16 @@ const RISKS = [
     indicators: [
       { name: '大法官 × 中選會 × NCC 連鎖引擎', state: '✓ 已實作驗證', stateType: 'ok', note: '已建立 7 組合成連鎖情境並通過自動化政黨對稱測試。' },
       { name: '5 種合法備援利弊比較框架', state: '✓ 已建置完成', stateType: 'ok', note: '涵蓋正當性、獨立性、落日條件與濫用風險。' },
+      { name: '人事與規則變更時間線', state: '◆ 部分接入 · 2026-12-15', stateType: 'ready', note: '快照時間線並列各機關的缺額起訖與法規版本日期，例如 NCC 至少自 2026 年 8 月起 0 / 7 人、NCC 組織法 2024-11-27 修正；修正內容與更早沿革未讀取，標為未知。' },
       { name: '各機關真實在任人數', state: '◆ 部分接入 · 2026-12-15', stateType: 'ready', note: 'NCC 在任 0 / 7、中選會官網列 8 人、大法官至 2026 年 7 月在任 8 / 15（皆為真實），大法官 8 月以後人數未知。模擬器數值仍是合成情境，見雷達頁「機關現況快照」。' },
     ],
     sources: [
       { label: '系統性民主風險研究紀錄（RESEARCH.md）', url: 'https://github.com/seasu/democratic-risk-engine/blob/main/RESEARCH.md' },
       { label: '多機關連鎖引擎原始碼（resilience.js）', url: 'https://github.com/seasu/democratic-risk-engine/blob/main/docs/assets/resilience.js' },
       { label: '司法院憲法法庭', url: 'https://cons.judicial.gov.tw/' },
+      { label: '學理：Tushnet〈Constitutional Hardball〉（2004，憲法強硬球）', url: 'https://hls.harvard.edu/bibliography/constitutional-hardball' },
+      { label: '學理：Bermeo〈On Democratic Backsliding〉（2016，行政擴權）', url: 'https://www.journalofdemocracy.org/articles/on-democratic-backsliding/' },
+      { label: '學理：Weyland 評《Tyranny of the Minority》（2023，獨立機關作為防線）', url: 'https://revista.drclas.harvard.edu/a-review-of-tyranny-of-the-minority-why-american-democracy-reached-the-breaking-point' },
     ],
     simScenario: 'tri-organ-cascade',
     simTitle: '立即模擬：大法官 × 中選會 × NCC × 預算連鎖危機',
@@ -161,6 +168,7 @@ const RISKS = [
     limits: [
       '目前模擬器為「條件式合成壓力測試」，用以展示依賴結構與修復取捨，不等於即時預警或違法認定。',
       '尚未納入監察院、考試院等其他憲政機關之個別法定條文細部差異。',
+      '「憲法強硬球」、「行政擴權」等學理概念來自美國與比較政治研究，本站只借來描述規則與程序事件，不用來判斷任何政黨或人物的意圖；台灣是半總統制，不能直接套用。',
     ],
   },
   {
@@ -518,6 +526,66 @@ async function fetchJson(url) {
   return response.json();
 }
 
+const TIMELINE_TYPES = { staffing: '人事', rule: '規則' };
+
+// Dated events first in date order; events with an unknown date go last.
+function sortTimeline(events) {
+  return [...events].sort((a, b) => {
+    if (!a.date || !b.date) return (a.date ? 0 : 1) - (b.date ? 0 : 1);
+    return a.date.localeCompare(b.date);
+  });
+}
+
+function formatTimelineDate(event) {
+  if (!event.date) return '日期未知';
+  if (event.precision === 'month') {
+    const [year, month] = event.date.split('-');
+    return `${year} 年 ${Number(month)} 月`;
+  }
+  return event.date;
+}
+
+function renderTimeline(events, evidenceById) {
+  const details = document.createElement('details');
+  details.className = 'reality-timeline';
+  const summary = document.createElement('summary');
+  summary.textContent = `時間線（人事與規則變更，${events.length} 筆）`;
+  const list = document.createElement('ol');
+  for (const event of events) {
+    const item = document.createElement('li');
+    item.dataset.status = STATUS_TYPES[event.status] ?? 'unknown';
+    item.dataset.type = event.type;
+    const when = document.createElement('span');
+    when.className = 'timeline-date';
+    when.textContent = formatTimelineDate(event);
+    const tag = document.createElement('span');
+    tag.className = 'timeline-type';
+    tag.textContent = TIMELINE_TYPES[event.type] ?? event.type;
+    const text = document.createElement('p');
+    text.textContent = event.event;
+    const meta = document.createElement('p');
+    meta.className = 'reality-meta';
+    const badge = document.createElement('span');
+    badge.className = 'reality-badge';
+    badge.textContent = event.status;
+    meta.append(badge);
+    const sourced = event.evidenceIds.map(id => evidenceById.get(id)).find(record => record && record.source);
+    const link = document.createElement('a');
+    if (sourced) {
+      link.href = sourced.source.url;
+      link.textContent = `${sourced.source.publisher} ↗`;
+    } else {
+      link.href = '#research';
+      link.textContent = '查過哪些地方';
+    }
+    meta.append(link);
+    item.append(when, tag, text, meta);
+    list.append(item);
+  }
+  details.append(summary, list);
+  return details;
+}
+
 function renderSnapshot(snapshot) {
   const listEl = document.getElementById('reality-list');
   const statusEl = document.getElementById('reality-status');
@@ -558,6 +626,8 @@ function renderSnapshot(snapshot) {
       rows.append(wrap);
     }
     card.append(title, rows);
+    const events = sortTimeline((snapshot.timeline ?? []).filter(event => event.organ === organ.id));
+    if (events.length) card.append(renderTimeline(events, evidenceById));
     return card;
   });
   listEl.replaceChildren(...cards);

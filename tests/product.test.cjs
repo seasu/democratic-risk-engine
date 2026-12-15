@@ -73,6 +73,13 @@ for (const [width, height] of [[320, 700], [390, 844], [1440, 900]]) {
       assert.ok(await page.locator(`#reality-list .reality-row[data-status="${status}"]`).count() > 0, status);
     }
     assert.ok(await page.locator('#evidence-list details:not(:has(a))').count() >= 1, 'unknown record without a source is listed');
+    // Per-organ timeline: collapsed by default, opens with a labelled event list
+    const timeline = page.locator('#reality-list .reality-card[data-organ="ncc"] .reality-timeline');
+    assert.equal(await timeline.locator('ol').isVisible(), false);
+    await timeline.locator('summary').click();
+    assert.ok(await timeline.locator('li').count() >= 3);
+    assert.ok((await timeline.locator('li .reality-badge').allTextContents()).every(text => /^(真實|假設|未知)$/.test(text)));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await capture(page, 'observatory-' + width);
     // Drill down into Risk 01 detail page (Layer 2) and return
     await page.locator('#cards .risk-card').first().locator('.card-cta').click();

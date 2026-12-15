@@ -54,3 +54,38 @@ test('justice counts after the latest official report stay unknown instead of be
   assert.equal(record.source, null);
   assert.equal(record.verification, 'unknown');
 });
+
+test('timeline events are typed, dated or unknown, and real events rest on checked sources', () => {
+  const byId = new Map(snapshot.evidence.map(record => [record.id, record]));
+  const organs = new Set(snapshot.organs.map(organ => organ.id));
+  const MONTH = /^\d{4}-\d{2}$/;
+  assert.ok(Array.isArray(snapshot.timeline) && snapshot.timeline.length > 0);
+  for (const event of snapshot.timeline) {
+    const where = `${event.organ}: ${event.event}`;
+    assert.ok(organs.has(event.organ), where);
+    assert.ok(['staffing', 'rule'].includes(event.type), where);
+    assert.ok(STATUSES.has(event.status), where);
+    assert.ok(event.evidenceIds.length > 0, where);
+    for (const id of event.evidenceIds) assert.ok(byId.has(id), `${where} → ${id}`);
+    if (event.status === '未知') {
+      assert.equal(event.date, null, where);
+      assert.equal(event.precision, null, where);
+      continue;
+    }
+    assert.ok(event.precision === 'day' ? DATE.test(event.date) : event.precision === 'month' && MONTH.test(event.date), where);
+    if (event.status === '真實') assert.ok(event.evidenceIds.every(id => CHECKED.has(byId.get(id).verification)), where);
+  }
+  for (const organ of ['court', 'cec', 'ncc']) {
+    for (const type of ['staffing', 'rule']) {
+      assert.ok(snapshot.timeline.some(e => e.organ === organ && e.type === type), `${organ} ${type}`);
+    }
+  }
+});
+
+test('law revision history that was not read stays unknown', () => {
+  const record = snapshot.evidence.find(r => r.id === 'law-history-unread');
+  assert.equal(record.source, null);
+  assert.equal(record.verification, 'unknown');
+  const events = snapshot.timeline.filter(e => e.evidenceIds.includes('law-history-unread'));
+  assert.ok(events.length >= 3 && events.every(e => e.status === '未知' && e.date === null));
+});

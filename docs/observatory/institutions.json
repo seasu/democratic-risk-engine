@@ -27,6 +27,16 @@
           ]
         },
         {
+          "label": "低於組織法下限（9 人）的起始日",
+          "value": "2026-04-27 任命後為 8 人，仍低於下限；2025-11-03 有 6 人任期屆滿，之後到 2026-04-27 之間的在任人數查不到，所以起始日未知",
+          "status": "未知",
+          "asOf": null,
+          "evidenceIds": [
+            "cec-meeting-622-acting-chair",
+            "cec-appointments-2026-04"
+          ]
+        },
+        {
           "label": "下一批任期屆滿",
           "value": "2027-11-03（4 人，依提名文件所載任期推估）",
           "status": "假設",
@@ -79,6 +89,16 @@
         {
           "label": "在任大法官人數（官方最近一筆）",
           "value": "8 人（2024 年 11 月至 2026 年 7 月）",
+          "status": "真實",
+          "asOf": "2026-07-31",
+          "evidenceIds": [
+            "court-justices-count-2026-07",
+            "court-judgment-114-1"
+          ]
+        },
+        {
+          "label": "低於憲法所定人數（15 人）的期間",
+          "value": "自 2024-11-01 起在任 8 人；官方數字只到 2026 年 7 月，之後未知",
           "status": "真實",
           "asOf": "2026-07-31",
           "evidenceIds": [
@@ -147,6 +167,17 @@
           "evidenceIds": [
             "ncc-no-commissioners-2026-08",
             "ncc-commissioner-page-empty"
+          ]
+        },
+        {
+          "label": "低於決議門檻（委員總額過半，即 4 人）的期間",
+          "value": "至少自 2026 年 8 月起在任 0 人；2026-12-15 核對時仍為 0 人",
+          "status": "真實",
+          "asOf": "2026-12-15",
+          "evidenceIds": [
+            "ncc-no-commissioners-2026-08",
+            "ncc-commissioner-page-empty",
+            "ncc-organisation-law"
           ]
         },
         {
@@ -543,6 +574,211 @@
       ],
       "counterEvidenceIds": [],
       "supersedes": null
+    },
+    {
+      "id": "law-history-unread",
+      "kind": "fact",
+      "claim": "截至 2026-12-15，本站未能讀取全國法規資料庫的法規「沿革」頁，所以中選會組織法、NCC 組織法與憲法訴訟法在現行版本之前的修正日期與修正內容標為未知。",
+      "asOf": null,
+      "verification": "unknown",
+      "source": null,
+      "limitations": [
+        "2026-12-15 以網頁抓取工具開啟沿革頁，被該網站的自動存取規則拒絕；所有條文頁可讀，只能看到現行版本的公布或修正日期。",
+        "查不到修正紀錄不等於沒有修正；需改用人工查閱或立法院公報核對。"
+      ],
+      "counterEvidenceIds": [],
+      "supersedes": null
+    }
+  ],
+  "timelineNote": "時間線只列已收錄來源紀錄可支持的日期；人事（staffing）與規則（rule）分開標示。日期精度為日或月（precision），查不到的日期填 null 並標未知。",
+  "timeline": [
+    {
+      "organ": "court",
+      "type": "staffing",
+      "date": "2024-10",
+      "precision": "month",
+      "event": "統計月報記載 2022 年 1 月至 2024 年 10 月大法官人數維持 15 人",
+      "status": "真實",
+      "evidenceIds": [
+        "court-justices-count-2026-07"
+      ]
+    },
+    {
+      "organ": "court",
+      "type": "staffing",
+      "date": "2024-11-01",
+      "precision": "day",
+      "event": "在任大法官減為 8 人（法定 15 人）",
+      "status": "真實",
+      "evidenceIds": [
+        "court-judgment-114-1",
+        "court-justices-count-2026-07"
+      ]
+    },
+    {
+      "organ": "court",
+      "type": "staffing",
+      "date": null,
+      "precision": null,
+      "event": "2026 年 8 月以後的在任人數查不到官方數字",
+      "status": "未知",
+      "evidenceIds": [
+        "court-current-count-unknown"
+      ]
+    },
+    {
+      "organ": "court",
+      "type": "rule",
+      "date": "2005-06-10",
+      "precision": "day",
+      "event": "憲法增修條文第 5 條現行版本（大法官 15 人、任期 8 年）",
+      "status": "真實",
+      "evidenceIds": [
+        "court-constitution-seats"
+      ]
+    },
+    {
+      "organ": "court",
+      "type": "rule",
+      "date": "2025-01-23",
+      "precision": "day",
+      "event": "憲法訴訟法修正公布（全國法規資料庫所載第 30 條現行條文的版本日期）",
+      "status": "真實",
+      "evidenceIds": [
+        "court-procedure-act-art30"
+      ]
+    },
+    {
+      "organ": "court",
+      "type": "rule",
+      "date": "2025-12-19",
+      "precision": "day",
+      "event": "114 年憲判字第 1 號宣告第 30 條第 2 項等規定失效；與資料庫條文並存，本站不判斷何者適用",
+      "status": "真實",
+      "evidenceIds": [
+        "court-judgment-114-1"
+      ]
+    },
+    {
+      "organ": "court",
+      "type": "rule",
+      "date": null,
+      "precision": null,
+      "event": "憲法訴訟法在 2025-01-23 之前的修正內容尚未讀取",
+      "status": "未知",
+      "evidenceIds": [
+        "law-history-unread"
+      ]
+    },
+    {
+      "organ": "cec",
+      "type": "rule",
+      "date": "2009-06-10",
+      "precision": "day",
+      "event": "中選會組織法公布（所有條文頁未列修正日期）",
+      "status": "真實",
+      "evidenceIds": [
+        "cec-organisation-law-2026-12"
+      ]
+    },
+    {
+      "organ": "cec",
+      "type": "rule",
+      "date": null,
+      "precision": null,
+      "event": "是否另有修正紀錄尚未從沿革頁核對",
+      "status": "未知",
+      "evidenceIds": [
+        "law-history-unread"
+      ]
+    },
+    {
+      "organ": "cec",
+      "type": "staffing",
+      "date": "2025-11-03",
+      "precision": "day",
+      "event": "主任委員、副主任委員及 4 位委員任期屆滿；由現任委員互推代理主任委員",
+      "status": "真實",
+      "evidenceIds": [
+        "cec-meeting-622-acting-chair"
+      ]
+    },
+    {
+      "organ": "cec",
+      "type": "staffing",
+      "date": "2026-04-27",
+      "precision": "day",
+      "event": "行政院稱任命主任委員與 3 位委員後共 8 人（下限 9 人）",
+      "status": "真實",
+      "evidenceIds": [
+        "cec-appointments-2026-04"
+      ]
+    },
+    {
+      "organ": "cec",
+      "type": "staffing",
+      "date": "2027-11-03",
+      "precision": "day",
+      "event": "推估 4 人任期屆滿（依提名文件，未對照任命令）",
+      "status": "假設",
+      "evidenceIds": [
+        "cec-nomination-terms-2023"
+      ]
+    },
+    {
+      "organ": "ncc",
+      "type": "rule",
+      "date": "2024-11-27",
+      "precision": "day",
+      "event": "NCC 組織法修正公布（修正了哪些條文尚未讀取）",
+      "status": "真實",
+      "evidenceIds": [
+        "ncc-organisation-law"
+      ]
+    },
+    {
+      "organ": "ncc",
+      "type": "rule",
+      "date": null,
+      "precision": null,
+      "event": "2024-11-27 修正前後的條文差異尚未核對",
+      "status": "未知",
+      "evidenceIds": [
+        "law-history-unread"
+      ]
+    },
+    {
+      "organ": "ncc",
+      "type": "staffing",
+      "date": "2026-08",
+      "precision": "month",
+      "event": "NCC 稱自 8 月起無委員在任（法定 7 人）",
+      "status": "真實",
+      "evidenceIds": [
+        "ncc-no-commissioners-2026-08"
+      ]
+    },
+    {
+      "organ": "ncc",
+      "type": "staffing",
+      "date": "2026-08-13",
+      "precision": "day",
+      "event": "行政院指派主任秘書為機關代表人，維持基本運作（NCC 新聞稿所述）",
+      "status": "真實",
+      "evidenceIds": [
+        "ncc-no-commissioners-2026-08"
+      ]
+    },
+    {
+      "organ": "ncc",
+      "type": "staffing",
+      "date": "2026-12-15",
+      "precision": "day",
+      "event": "NCC 委員簡介頁顯示 0 筆",
+      "status": "真實",
+      "evidenceIds": [
+        "ncc-commissioner-page-empty"
+      ]
     }
   ]
 }

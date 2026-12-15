@@ -158,3 +158,28 @@ flowchart TD
 - **查不到、標為未知的**：2026 年 8 月以後的大法官人數（試過 cons.judicial.gov.tw 大法官介紹頁、司法院與總統府網站、2026 年新聞搜尋）；中選會「全體委員」分母的官方函釋原文；ID46 批次匹配率。
 - **網路限制**：專案命令列的出站代理拒絕上述政府網站，所以不能在 CI 或本機腳本自動抓取。後續若要每日更新，需先決定在哪個環境執行（例如 GitHub Actions 是否能連到這些網站），這會涉及權限與排程設定，需所有者決定。
 - **刻意不做的**：不保存個人姓名；不把「人數低於法定下限」寫成會議效力或違法判斷；不判斷 114 年憲判字第 1 號與第 30 條何者適用；NCC 預算數字只記為機關自述。
+
+## 2026-12-15 — 《How Democracies Die》與民主退化文獻：可借用的部分與界線
+
+完整研究見所有者的研究文件（Claude Doc，2026-12-15）；以下只保存方法、結論與來源，供之後的 AI 或協作者沿用。
+
+### 採用什麼
+- **「裁判、球員、規則」三種手法**（Levitsky 與 Ziblatt，2018）：掌控裁判（獨立機關、法院）、排擠對手、改寫規則。本站只取其中可用官方資料觀察的制度層：獨立機關的在任人數與缺額期間、提名與同意的時間線、選任／任期／門檻規則的修法紀錄、立法程序是否繞過常規審查。
+- **憲法強硬球**（Tushnet，2004）：合法但違背慣例的權力運用。只用來描述規則與程序事件的類型，不推定動機。
+- **行政擴權**（Bermeo，2016）：民主退化多半是逐步、經合法程序的改變，因此觀測重點放在時間線與規則版本，而不是單一事件。
+- **續作《Tyranny of the Minority》（2023）**：提出「半忠誠」與反多數制度的討論。Weyland（2023）的書評指出，在部分國家，獨立機關與法院反而是防線；這與台灣的情況較接近，所以本站不採用續作中削弱反多數制度的改革方向。
+
+### 不採用什麼（及理由）
+- **四項威權行為指標、守門人、互相容忍**：這些是針對政治人物與政黨的判斷，與 AGENTS.md「不對人物或政黨評分、不推定動機」衝突，所以不進觀測台評分。只考慮用在明示虛構的教材情境（見 GAME-DESIGN.md 同日紀錄）。
+- **專家評分式指標**：Little 與 Meng（2024）指出專家評分可能受評分者觀感影響，客觀指標與專家評分的退化趨勢不一致。本站優先可由官方文件驗證的客觀指標，並保留未知。
+- **直接套用美國經驗**：書以美國總統制與兩黨制為主，Parker（2018）、Rosenfeld（2023）等書評也對其解釋框架提出不同看法。台灣是半總統制、多黨競爭，概念只作比較參考。
+
+### 落地到觀測台的部分（2026-12-15）
+- 機關現況快照新增「低於法定人數／決議門檻的期間」與每個機關的人事與規則變更時間線（[institutions.json](docs/observatory/institutions.json)）。
+- 全國法規資料庫的「沿革」頁拒絕自動抓取（2026-12-15），只能讀到現行版本日期；更早的修正日期與內容標為未知，需人工查閱或對照立法院公報。
+- 立法程序繞行指標（未經委員會審查、逕付二讀等）只登記為候選。2026-12-15 試讀 ID20 JSON 失敗（網站的自動存取規則無法讀取），議案狀態欄位的可能值仍未實測，所以尚未寫判斷規則。下一步是在可連到 data.ly.gov.tw 的環境取得 ID20 小樣本，列出 billStatus 實際值，再決定規則；同時記住 ID46 查無某案可能只是資料缺口。
+
+### 來源（皆為 2026-12-15 讀取原頁；書本身未取得全文，第 23–24 頁四項指標細項未核對）
+- Levitsky & Ziblatt 書摘：[Pomona College Magazine](https://magazine.pomona.edu/2020/spring-summer/how-democracies-die/)
+- 作者訪談：[California Magazine（2018）](https://alumni.berkeley.edu/california-magazine/online/qa-daniel-ziblatt-trump-and-how-democracies-die/)、[LARB（2018）](https://lareviewofbooks.org/blog/interviews/trump-symptom-much-cause-talking-steven-levitsky/)、[WPR（2022）](https://wpr.org/killing-democracy-theres-playbook)、[Harvard Gazette（2023）](https://news.harvard.edu/gazette/story/2023/09/scholars-warn-of-danger-in-an-outdated-constitution-democracy-tyranny-of-the-minority)、[PBS NewsHour（2023）](https://www.pbs.org/newshour/show/tyranny-of-the-minority-writers-say-constitution-not-strong-enough-to-protect-democracy)
+- 書評與學術：[Rozenshtein, Lawfare（2018）](https://www.lawfaremedia.org/whimper-not-bang)、[Parker, Perspectives on Politics（2018）](https://www.polisci.washington.edu/sites/polisci/files/documents/news/parker_discussion_of_steven_levitsky_and_daniel_ziblatts_how_democracies_die.pdf)、[Rosenfeld, The New Republic（2023）](https://newrepublic.com/article/176821/democracy-peril-just-not-way-thought)、[Weyland, ReVista（2023）](https://revista.drclas.harvard.edu/a-review-of-tyranny-of-the-minority-why-american-democracy-reached-the-breaking-point)、[Patriquin, LSE USAPP（2023）](https://blogs.lse.ac.uk/usappblog/2023/12/10/book-review-tyranny-of-the-minority-how-to-reverse-an-authoritarian-turn-and-forge-a-democracy-for-all)、[Shewan, Review of Democracy（2024）](https://revdem.ceu.edu/2024/11/14/tyranny-minority/)、[Bermeo, Journal of Democracy（2016）](https://www.journalofdemocracy.org/articles/on-democratic-backsliding/)、[Little & Meng（2024，SSRN 摘要）](https://papers.ssrn.com/abstract=4327307)、[Tushnet（2004）](https://hls.harvard.edu/bibliography/constitutional-hardball)
