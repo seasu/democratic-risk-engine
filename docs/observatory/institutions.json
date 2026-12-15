@@ -12,35 +12,46 @@
           "value": "9 至 11 人（任期 4 年，得連任一次）",
           "status": "真實",
           "asOf": "2026-12-04",
-          "evidenceIds": ["cec-organisation-law-2026-12"]
+          "evidenceIds": [
+            "cec-organisation-law-2026-12"
+          ]
         },
         {
           "label": "官網列出的委員",
           "value": "8 人（主任委員 1、委員 7；未列副主任委員）",
           "status": "真實",
           "asOf": "2026-12-15",
-          "evidenceIds": ["cec-commissioners-listed-2026-12", "cec-appointments-2026-04"]
+          "evidenceIds": [
+            "cec-commissioners-listed-2026-12",
+            "cec-appointments-2026-04"
+          ]
         },
         {
           "label": "下一批任期屆滿",
           "value": "2027-11-03（4 人，依提名文件所載任期推估）",
           "status": "假設",
           "asOf": "2026-12-15",
-          "evidenceIds": ["cec-nomination-terms-2023"]
+          "evidenceIds": [
+            "cec-nomination-terms-2023"
+          ]
         },
         {
           "label": "一般會議門檻",
           "value": "全體委員 1/2 以上出席、出席委員過半數同意",
           "status": "真實",
           "asOf": "2026-12-04",
-          "evidenceIds": ["cec-organisation-law-2026-12"]
+          "evidenceIds": [
+            "cec-organisation-law-2026-12"
+          ]
         },
         {
           "label": "重大爭議案件門檻",
           "value": "全體委員 2/3 以上出席、委員總額過半數同意",
           "status": "真實",
           "asOf": "2026-12-04",
-          "evidenceIds": ["cec-organisation-law-2026-12"]
+          "evidenceIds": [
+            "cec-organisation-law-2026-12"
+          ]
         },
         {
           "label": "「全體委員」以法定或在任人數計算",
@@ -61,35 +72,56 @@
           "value": "15 人（任期 8 年，個別計算，不得連任）",
           "status": "真實",
           "asOf": "2026-12-04",
-          "evidenceIds": ["court-constitution-seats"]
+          "evidenceIds": [
+            "court-constitution-seats"
+          ]
         },
         {
-          "label": "現任大法官人數",
-          "value": "查不到 2026 年 12 月的官方名冊；最近一筆官方數字是 2025-12-19 判決摘要所載的 8 人",
+          "label": "在任大法官人數（官方最近一筆）",
+          "value": "8 人（2024 年 11 月至 2026 年 7 月）",
+          "status": "真實",
+          "asOf": "2026-07-31",
+          "evidenceIds": [
+            "court-justices-count-2026-07",
+            "court-judgment-114-1"
+          ]
+        },
+        {
+          "label": "現任大法官人數（2026 年 8 月以後）",
+          "value": "查不到 2026 年 8 月以後的官方人數",
           "status": "未知",
           "asOf": null,
-          "evidenceIds": ["court-current-count-unknown", "court-judgment-114-1"]
+          "evidenceIds": [
+            "court-current-count-unknown"
+          ]
         },
         {
           "label": "憲法訴訟法第 30 條條文",
           "value": "現有總額 2/3 以上參與評議、過半數同意；參與評議不得低於 10 人、宣告違憲不得低於 9 人",
           "status": "真實",
           "asOf": "2026-12-04",
-          "evidenceIds": ["court-procedure-act-art30"]
+          "evidenceIds": [
+            "court-procedure-act-art30"
+          ]
         },
         {
           "label": "114 年憲判字第 1 號",
           "value": "2025-12-19 發布，主文宣告第 30 條第 2 項等規定違憲、自判決公告日起失效",
           "status": "真實",
           "asOf": "2025-12-19",
-          "evidenceIds": ["court-judgment-114-1"]
+          "evidenceIds": [
+            "court-judgment-114-1"
+          ]
         },
         {
           "label": "目前實際適用的評議門檻",
           "value": "條文與判決並存，各方見解不同；本站不判斷何者適用",
           "status": "未知",
           "asOf": null,
-          "evidenceIds": ["court-procedure-act-art30", "court-judgment-114-1"]
+          "evidenceIds": [
+            "court-procedure-act-art30",
+            "court-judgment-114-1"
+          ]
         }
       ]
     },
@@ -103,28 +135,37 @@
           "value": "7 人（任期 4 年，得連任一次）",
           "status": "真實",
           "asOf": "2026-12-04",
-          "evidenceIds": ["ncc-organisation-law"]
+          "evidenceIds": [
+            "ncc-organisation-law"
+          ]
         },
         {
           "label": "在任委員",
           "value": "0 人（NCC 稱自 2026 年 8 月起無委員在任；2026-12-15 委員簡介頁顯示 0 筆）",
           "status": "真實",
           "asOf": "2026-12-15",
-          "evidenceIds": ["ncc-no-commissioners-2026-08", "ncc-commissioner-page-empty"]
+          "evidenceIds": [
+            "ncc-no-commissioners-2026-08",
+            "ncc-commissioner-page-empty"
+          ]
         },
         {
           "label": "委員會議決議門檻",
           "value": "委員總額過半數同意",
           "status": "真實",
           "asOf": "2026-12-04",
-          "evidenceIds": ["ncc-organisation-law"]
+          "evidenceIds": [
+            "ncc-organisation-law"
+          ]
         },
         {
           "label": "目前機關代表",
           "value": "行政院 2026-08-13 指派主任秘書為機關代表人，維持基本運作（NCC 新聞稿所述）",
           "status": "真實",
           "asOf": "2026-08-17",
-          "evidenceIds": ["ncc-no-commissioners-2026-08"]
+          "evidenceIds": [
+            "ncc-no-commissioners-2026-08"
+          ]
         }
       ]
     },
@@ -138,14 +179,18 @@
           "value": "可讀取；第 11 屆第 5 會期樣本回傳 dataList，欄位含屆別、會期、會議編號、議案編號、案由與文件連結",
           "status": "真實",
           "asOf": "2026-12-15",
-          "evidenceIds": ["ly-opendata-id46-sample"]
+          "evidenceIds": [
+            "ly-opendata-id46-sample"
+          ]
         },
         {
           "label": "授權",
           "value": "政府資料開放授權條款第 1 版（需顯名）",
           "status": "真實",
           "asOf": "2026-12-15",
-          "evidenceIds": ["ly-opendata-id46-sample"]
+          "evidenceIds": [
+            "ly-opendata-id46-sample"
+          ]
         },
         {
           "label": "議案編號匹配率與缺值",
@@ -166,7 +211,9 @@
           "value": "NCC 稱 8 至 12 月「基本行政工作維持」經費 5,782.3 萬元遭全數刪除（機關說法，未比對預算書）",
           "status": "假設",
           "asOf": "2026-08-17",
-          "evidenceIds": ["ncc-budget-claim-2026-08"]
+          "evidenceIds": [
+            "ncc-budget-claim-2026-08"
+          ]
         }
       ]
     }
@@ -321,7 +368,9 @@
       "limitations": [
         "資料庫頁面未註記失效，但 114 年憲判字第 1 號判決宣告部分規定失效；兩者並存，本站不判斷何者適用。"
       ],
-      "counterEvidenceIds": ["court-judgment-114-1"],
+      "counterEvidenceIds": [
+        "court-judgment-114-1"
+      ],
       "supersedes": null
     },
     {
@@ -343,20 +392,45 @@
         "只核對判決摘要，未逐段核對判決全文與意見書。",
         "這份判決的評議方式與效力在公開討論中有不同見解；本站記錄正式決定的存在，不作法律結論。"
       ],
-      "counterEvidenceIds": ["court-procedure-act-art30"],
+      "counterEvidenceIds": [
+        "court-procedure-act-art30"
+      ],
+      "supersedes": null
+    },
+    {
+      "id": "court-justices-count-2026-07",
+      "kind": "fact",
+      "claim": "司法院憲法法庭「案件收結統計月報」（統計至 115 年 7 月）記載：111 年 1 月至 113 年 10 月大法官人數維持法定總額 15 人；113 年 11 月至 115 年 7 月大法官人數僅為 8 人。",
+      "asOf": "2026-07-31",
+      "verification": "source_checked",
+      "source": {
+        "url": "https://cons.judicial.gov.tw/download/download.aspx?id=509351",
+        "publisher": "司法院憲法法庭",
+        "retrievedOn": "2026-12-15",
+        "locator": "憲法法庭案件收結統計月報（統計期間 111 年 1 月至 115 年 7 月）",
+        "version": null,
+        "publishedOn": null,
+        "license": null
+      },
+      "limitations": [
+        "透過網頁抓取工具讀到該檔的存放副本，抓取時間未標示；憲法法庭網站本身在 2026-12-15 連線逾時，無法開啟原頁面再核對。",
+        "月報只到 2026 年 7 月，8 月以後的人數另列為未知。",
+        "政治人物與新聞的公開說法只當搜尋線索，這筆人數以司法院統計月報為準。"
+      ],
+      "counterEvidenceIds": [],
       "supersedes": null
     },
     {
       "id": "court-current-count-unknown",
       "kind": "fact",
-      "claim": "截至 2026-12-15，本站未能取得司法院公布的現任大法官名冊，因此 2026 年 12 月的在任人數標為未知。",
+      "claim": "截至 2026-12-15，本站找不到 2026 年 8 月以後司法院公布的大法官人數，因此這段期間標為未知。",
       "asOf": null,
       "verification": "unknown",
       "source": null,
       "limitations": [
-        "2026-12-15 嘗試讀取司法院憲法法庭網站（cons.judicial.gov.tw）的大法官介紹頁，連線逾時；網頁抓取工具也無法讀取該站。",
-        "搜尋司法院與總統府網站 2026 年大法官提名或任命消息，只找到 2023 至 2025 年的資料。",
-        "最近一筆官方數字是 114 年憲判字第 1 號判決摘要所載的 8 人（2025-12-19），之後是否有變動未核實。"
+        "2026-12-15 嘗試開啟司法院憲法法庭網站（cons.judicial.gov.tw）的大法官介紹頁，連線逾時。",
+        "搜尋司法院、總統府網站與 2026 年新聞，未找到 2026 年 8 月以後有大法官任命或卸任的官方消息；查不到不等於沒有變動。",
+        "最近一筆官方數字是憲法法庭統計月報所載 2026 年 7 月的 8 人。"
       ],
       "counterEvidenceIds": [],
       "supersedes": null

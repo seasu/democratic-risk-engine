@@ -44,9 +44,11 @@ test('every snapshot row is labelled real, assumed or unknown and real rows rest
   }
 });
 
-test('an unverifiable current justice count stays unknown instead of being filled in', () => {
+test('justice counts after the latest official report stay unknown instead of being filled in', () => {
   const court = snapshot.organs.find(organ => organ.id === 'court');
-  const row = court.rows.find(r => r.label === '現任大法官人數');
+  const latest = court.rows.find(r => r.label.startsWith('在任大法官人數'));
+  assert.equal(latest.status, '真實');
+  const row = court.rows.find(r => r.label.startsWith('現任大法官人數'));
   assert.equal(row.status, '未知');
   const record = snapshot.evidence.find(r => r.id === 'court-current-count-unknown');
   assert.equal(record.source, null);
